@@ -539,6 +539,24 @@
               "en"
             ]
           },
+          "badge": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
           "message": {
             "type": "object",
             "properties": {

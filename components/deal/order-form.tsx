@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, CreditCard, FileSignature, Loader2, Ruler } from "lucide-react";
+import { Check, CreditCard, FileSignature, Landmark, Loader2, Ruler } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -40,6 +40,7 @@ export function OrderForm({ plots, initialRecordId, onCreated }: { plots: PlotOp
   const [products, setProducts] = React.useState<ProductCode[]>(["TITLE_REPORT_30Y", "GROUND_SURVEY"]);
   const [buyer, setBuyer] = React.useState({ name: "", phone: "", email: "" });
   const [consent, setConsent] = React.useState<ConsentState>(emptyConsent);
+  const [escrow, setEscrow] = React.useState(500_000);
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
@@ -54,7 +55,7 @@ export function OrderForm({ plots, initialRecordId, onCreated }: { plots: PlotOp
     setBusy(true);
     setError(null);
     try {
-      const r = await api<{ order: Order }>("/api/orders", { body: { recordId, products, buyer, consent: consentPayload(consent) } });
+      const r = await api<{ order: Order }>("/api/orders", { body: { recordId, products, buyer, consent: consentPayload(consent), escrowTokenAmount: escrow } });
       onCreated(r.order);
       setConsent(emptyConsent());
     } catch (err) {
@@ -121,11 +122,38 @@ export function OrderForm({ plots, initialRecordId, onCreated }: { plots: PlotOp
         </div>
       </div>
 
+      <fieldset className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+        <legend className="flex items-center gap-2 px-1 text-sm font-semibold text-brand-800">
+          <Landmark className="size-4 text-brand-500" /> Token escrow vault <span className="font-normal text-muted-foreground">(optional)</span>
+        </legend>
+        <p className="text-xs text-muted-foreground">
+          Park the seller&apos;s token with a regulated escrow partner instead of paying it directly. It is released only when the title is cleared, the deed is
+          registered and your name is certified on the record.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Token amount">
+          {[0, 100_000, 500_000, 1_000_000].map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={escrow === v}
+              onClick={() => setEscrow(v)}
+              className={cn(
+                "num h-9 rounded-full border px-3.5 text-sm font-medium transition",
+                escrow === v ? "border-brand-700 bg-brand-700 text-white" : "border-slate-200 bg-white text-brand-800 hover:border-brand-300",
+              )}
+            >
+              {v === 0 ? "No escrow" : formatINR(v)}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
       <DpdpConsent value={consent} onChange={setConsent} />
 
-      <div className="flex flex-col gap-3 rounded-xl bg-brand-700 p-4 text-white sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl bg-brand-800 p-4 text-white shadow-md shadow-brand-900/20 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs text-brand-200">Total (incl. GST) · fixed fee, no commission</p>
+          <p className="text-xs text-brand-200">Total (incl. GST) · fixed fee, no commission{escrow > 0 ? " · token is escrowed separately" : ""}</p>
           <p className="num text-2xl font-bold">{formatINR(total)}</p>
         </div>
         <Button type="submit" variant="secondary" size="lg" disabled={!valid || busy}>

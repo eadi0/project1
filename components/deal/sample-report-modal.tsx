@@ -95,7 +95,7 @@ export function SampleReportModal() {
         <div id="print-area" className="p-6 sm:p-8">
           <DialogHeader className="border-b pb-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-500">Sample · Report on Title (30 years)</p>
-            <DialogTitle className="font-serif text-2xl">Gat No. 1123/2, Village Wagholi, Taluka Haveli, Pune</DialogTitle>
+            <DialogTitle className="font-display text-2xl">Gat No. 1123/2, Village Wagholi, Taluka Haveli, Pune</DialogTitle>
             <DialogDescription>
               {SAMPLE.certificateNo} · {SAMPLE.date} · ULPIN {SAMPLE.property.ulpin} · Prepared for the buyer only
             </DialogDescription>
@@ -164,7 +164,7 @@ export function SampleReportModal() {
 
           <section className="mt-6 rounded-lg border-2 border-brand-700 bg-[#FFFDF7] p-4">
             <h3 className="text-sm font-semibold text-brand-700">5. Opinion</h3>
-            <p className="mt-2 font-serif leading-relaxed text-brand-900">{SAMPLE.opinion}</p>
+            <p className="mt-2 font-display leading-relaxed text-brand-900">{SAMPLE.opinion}</p>
             <div className="mt-4 flex flex-wrap items-end justify-between gap-3 text-xs">
               <div>
                 <p className="font-semibold text-brand-700">Adv. Meera S. Kulkarni</p>

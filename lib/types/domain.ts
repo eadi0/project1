@@ -207,4 +207,107 @@ export interface Order {
   documents: UploadedDocument[];
   registration: { documentNo: string; sro: string; registeredAt: string } | null;
   mutation: MutationProgress | null;
+  /** Token money held with a regulated escrow partner; released only when all gates are TRUE. */
+  escrow: EscrowVault | null;
+  /** Post-sale "24/7 Land Watchdog" subscription. */
+  watchdog: WatchdogSubscription | null;
+  /** Append-only audit trail of every state change. */
+  audit: AuditEntry[];
+}
+
+export interface EscrowVault {
+  tokenAmount: number;
+  provider: string;
+  accountRef: string;
+  openedAt: string;
+}
+
+export type EscrowGateKey = "TITLE_CLEARED" | "DEED_REGISTERED" | "MUTATION_CERTIFIED";
+
+export interface WatchdogSubscription {
+  enabled: boolean;
+  plan: "ANNUAL";
+  feePerYear: number;
+  since: string;
+  renewsOn: string;
+  /** What is re-queried on every scan. */
+  monitors: string[];
+}
+
+export type AuditActor = "BUYER" | "ADVOCATE" | "SURVEYOR" | "SYSTEM";
+
+export interface AuditEntry {
+  at: string;
+  actor: AuditActor;
+  action: string;
+  detail: string;
+}
+
+/* ───────────────────────── Plot intelligence ───────────────────────── */
+
+/**
+ * Status of a person in the seller's family tree.
+ * - ON_RECORD: name is on the current Record of Rights.
+ * - VERIFIED: rights traced and released/settled by a registered or certified instrument.
+ * - MISSING_RELEASE: has a legal claim (Class-I heir / co-owner) but no release deed
+ *   (Hakka Sod Patra) or consent on record — the buyer's biggest hidden risk.
+ * - DECEASED: predecessor in title; rights devolved.
+ * - ENTITY: company / LLP / firm (no succession).
+ */
+export type HeirStatus = "ON_RECORD" | "VERIFIED" | "MISSING_RELEASE" | "DECEASED" | "ENTITY";
+
+export interface FamilyNode {
+  id: string;
+  name: string;
+  relation: Localized;
+  /** Parent node in the tree (generation above). */
+  parentId?: string;
+  /** Rendered beside this node (spouse / partner). */
+  spouseOf?: string;
+  status: HeirStatus;
+  /** Share on the Record of Rights, when the person is on it. */
+  share?: string;
+  /** Evidence: mutation / deed / court reference. */
+  evidence?: string;
+  note?: Localized;
+}
+
+export interface Encroachment {
+  /** Index of the polygon edge (vertex i → i+1) that has moved inward. */
+  edge: number;
+  /** Inward depth in metres. */
+  depthM: number;
+  by: Localized;
+}
+
+export interface BoundaryIntel {
+  /** Source of the ground boundary shown in the 3D twin. */
+  groundSource: Localized;
+  encroachments: Encroachment[];
+  /** Approximate terrain relief across the parcel, metres (drives the 3D mesh). */
+  reliefM: number;
+}
+
+export type HazardStatus = "CLEAR" | "WATCH" | "AFFECTED";
+
+export interface HazardOverlay {
+  id: "RING_ROAD" | "FLOOD" | "RESERVATION";
+  name: Localized;
+  /** Shortest distance from the parcel boundary, metres (0 = intersects). */
+  distanceM: number;
+  /** Statutory / planning buffer that applies, metres. */
+  bufferM: number;
+  /** Compass bearing from the parcel to the feature, degrees. */
+  bearingDeg: number;
+  status: HazardStatus;
+  source: string;
+  note: Localized;
+}
+
+export interface PlotIntel {
+  recordId: string;
+  familyTree: FamilyNode[];
+  boundary: BoundaryIntel;
+  hazards: HazardOverlay[];
+  appreciation: { score: number; drivers: Localized[]; drags: Localized[] };
 }

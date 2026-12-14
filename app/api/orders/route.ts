@@ -14,6 +14,8 @@ const Body = z.object({
     purposes: z.array(z.string().max(60)).max(10),
     declined: z.array(z.string().max(60)).max(10),
   }),
+  /** Optional token amount to hold in milestone escrow (₹). */
+  escrowTokenAmount: z.number().int().min(0).max(100_000_000).optional(),
 });
 
 /** GET /api/orders — list orders (buyer & partner views share this in the demo). */

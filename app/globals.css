@@ -39,19 +39,63 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
   }
+  /* Authoritative headings: Plus Jakarta Sans, tight tracking. Devanagari falls through to Noto Sans
+     Devanagari with the same line-height, so switching language does not reflow the layout. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: theme("fontFamily.display");
+    letter-spacing: -0.02em;
+  }
+  :lang(mr) h1,
+  :lang(mr) h2,
+  :lang(mr) h3,
+  :lang(hi) h1,
+  :lang(hi) h2,
+  :lang(hi) h3 {
+    letter-spacing: 0;
+  }
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
 
 @layer components {
+  .bg-hero-mesh {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(31, 107, 102, 0.16), transparent 60%),
+      radial-gradient(40rem 26rem at -10% 10%, rgba(4, 120, 87, 0.10), transparent 60%),
+      linear-gradient(180deg, #F8FAFC 0%, #F1F6F5 100%);
+  }
   .bg-shield-grid {
     background-image: linear-gradient(rgba(15, 61, 62, 0.05) 1px, transparent 1px),
       linear-gradient(90deg, rgba(15, 61, 62, 0.05) 1px, transparent 1px);
     background-size: 28px 28px;
   }
+  /* Survey numbers, ULPINs and Rupee figures: JetBrains Mono, tabular. */
   .num {
+    font-family: theme("fontFamily.mono");
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .glass {
+    @apply border border-white/60 bg-white/70 shadow-glass backdrop-blur-xl supports-[backdrop-filter]:bg-white/55;
+  }
+  .surface {
+    @apply rounded-xl border border-slate-200/80 bg-card shadow-sm transition-shadow duration-200 hover:shadow-md;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-500;
   }
   .term-underline {
     @apply cursor-help underline decoration-brand-400/60 decoration-dotted underline-offset-4 hover:decoration-brand-600;

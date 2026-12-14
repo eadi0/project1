@@ -371,6 +371,57 @@ export const GLOSSARY: GlossaryTerm[] = [
       hi: "ZameenCheck एक तकनीकी मंच है, वकालत नहीं करता। कानूनी राय अधिवक्ता अपने नाम से देते हैं।",
     },
   },
+  {
+    id: "hakka-sod-patra",
+    term: { en: "Hakka Sod Patra (Release Deed)", mr: "हक्कसोड पत्र", hi: "हक्कसोड पत्र (त्याग विलेख)" },
+    aka: "Release deed, Relinquishment deed",
+    states: ["ALL"],
+    short: {
+      en: "A registered deed by which an heir or co-owner gives up their share in favour of the others.",
+      mr: "नोंदणीकृत दस्त ज्याद्वारे वारस किंवा सहमालक आपला हिस्सा इतरांच्या नावे सोडतो.",
+      hi: "पंजीकृत विलेख जिससे वारिस या सह-मालिक अपना हिस्सा दूसरों के पक्ष में छोड़ देता है।",
+    },
+    detail: {
+      en: "Since the 2005 amendment to the Hindu Succession Act, daughters are coparceners with equal rights. If any Class-I heir neither signs the sale deed nor executes a registered release deed, they can later sue to set the sale aside for their share.",
+      mr: "२००५ च्या हिंदू वारसा कायदा सुधारणेनंतर मुलींना समान हक्क आहेत. कोणत्याही वर्ग-१ वारसाने विक्रीखतावर सही केली नाही किंवा नोंदणीकृत हक्कसोड पत्र दिले नाही, तर तो/ती नंतर आपल्या हिश्श्यासाठी विक्री रद्द करण्याचा दावा करू शकतो/ते.",
+      hi: "2005 के हिंदू उत्तराधिकार संशोधन के बाद बेटियों को समान अधिकार हैं। यदि कोई वर्ग-1 वारिस न बिक्री विलेख पर हस्ताक्षर करे न पंजीकृत त्याग विलेख दे, तो वह बाद में अपने हिस्से के लिए बिक्री रद्द करने का दावा कर सकता है।",
+    },
+    buyerTip: {
+      en: "Insist that every heir in the family tree either signs the sale deed or registers a release deed before you pay the token.",
+      mr: "टोकन देण्यापूर्वी वंशवृक्षातील प्रत्येक वारसाने विक्रीखतावर सही करावी किंवा हक्कसोड पत्र नोंदवावे असा आग्रह धरा.",
+      hi: "टोकन देने से पहले आग्रह करें कि वंशवृक्ष का हर वारिस बिक्री विलेख पर हस्ताक्षर करे या त्याग विलेख पंजीकृत कराए।",
+    },
+  },
+  {
+    id: "rajakaluve",
+    term: { en: "Rajakaluve (storm-water drain)", mr: "राजकालुवे (पावसाळी नाला)", hi: "राजकालुवे (बरसाती नाला)" },
+    states: ["KA"],
+    short: {
+      en: "Bengaluru's network of primary, secondary and tertiary storm-water drains linking its lakes.",
+      mr: "बंगळुरूच्या तलावांना जोडणारे प्राथमिक, दुय्यम व तृतीयक पावसाळी नाले.",
+      hi: "बेंगलुरु की झीलों को जोड़ने वाले प्राथमिक, द्वितीयक व तृतीयक बरसाती नाले।",
+    },
+    detail: {
+      en: "The Revised Master Plan 2015 zoning regulations keep a no-build buffer from the drain edge — 50 m for primary, 25 m for secondary and 15 m for tertiary drains. Plots inside a buffer can face demolition and are hard to finance.",
+      mr: "सुधारित बृहत आराखडा २०१५ नुसार नाल्याच्या कडेपासून बांधकाम-निषिद्ध बफर — प्राथमिक ५० मी, दुय्यम २५ मी, तृतीयक १५ मी. बफरमधील भूखंडावर पाडकामाचा धोका असतो.",
+      hi: "संशोधित मास्टर प्लान 2015 के अनुसार नाले के किनारे से निर्माण-निषेध बफ़र — प्राथमिक 50 मी, द्वितीयक 25 मी, तृतीयक 15 मी। बफ़र के भीतर भूखंडों पर तोड़फोड़ का जोखिम है।",
+    },
+  },
+  {
+    id: "flood-lines",
+    term: { en: "Blue & red flood lines", mr: "निळी व लाल पूररेषा", hi: "नीली व लाल बाढ़ रेखा" },
+    states: ["MH"],
+    short: {
+      en: "River flood limits marked by the Water Resources Department: blue = 25-year flood, red = 100-year flood.",
+      mr: "जलसंपदा विभागाने आखलेल्या पूरमर्यादा: निळी = २५ वर्षांचा पूर, लाल = १०० वर्षांचा पूर.",
+      hi: "जल संसाधन विभाग द्वारा अंकित बाढ़ सीमाएँ: नीली = 25-वर्षीय बाढ़, लाल = 100-वर्षीय बाढ़।",
+    },
+    detail: {
+      en: "Construction is prohibited inside the blue line and restricted between the blue and red lines. Check the latest flood-line map with the planning authority before buying near a river or nala.",
+      mr: "निळ्या रेषेच्या आत बांधकाम निषिद्ध आणि निळ्या-लाल रेषेदरम्यान मर्यादित. नदी/नाल्याजवळ खरेदीपूर्वी नियोजन प्राधिकरणाकडे ताजा नकाशा तपासा.",
+      hi: "नीली रेखा के भीतर निर्माण निषिद्ध और नीली-लाल के बीच सीमित। नदी/नाले के पास खरीदने से पहले योजना प्राधिकरण से ताज़ा नक्शा जाँचें।",
+    },
+  },
 ];
 
 export const GLOSSARY_BY_ID: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((g) => [g.id, g]));

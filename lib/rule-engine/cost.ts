@@ -7,6 +7,9 @@ export const PRICING = {
   GROUND_SURVEY: 3499,
 } as const;
 
+/** 24/7 Land Watchdog — post-sale monitoring subscription, ₹ per year (incl. GST). */
+export const WATCHDOG_ANNUAL_FEE = 1499;
+
 export const TDS_194IA = { ratePct: 1, threshold: 5_000_000 } as const;
 
 export const CostInputSchema = z.object({

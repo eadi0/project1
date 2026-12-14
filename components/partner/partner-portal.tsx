@@ -75,7 +75,7 @@ export function PartnerPortal({ initialOrderId }: { initialOrderId?: string }) {
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-500">
             <Briefcase className="size-4" /> {t("nav.partner")}
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">{t("partner.title")}</h1>
+          <h1 className="mt-1 font-display text-3xl font-semibold text-brand-700 sm:text-4xl">{t("partner.title")}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("partner.subtitle")}</p>
         </div>
         <Tabs value={role} onValueChange={(v) => { setRole(v as Role); setPartnerIdx(0); setSelectedId(null); }}>

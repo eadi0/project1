@@ -215,7 +215,7 @@ export function AdvocateWorkbench({ order, dossier, onChange }: { order: Order; 
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 Verdict from checklist: <VerdictBadge verdict={verdict} />
               </div>
-              <Textarea value={opinion} onChange={(e) => setOpinion(e.target.value)} rows={5} placeholder="Reasoned title opinion…" className="font-serif" />
+              <Textarea value={opinion} onChange={(e) => setOpinion(e.target.value)} rows={5} placeholder="Reasoned title opinion…" className="font-display" />
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" size="sm" onClick={draftOpinion} disabled={!dossier}>
                   <PenLine /> Insert draft opinion

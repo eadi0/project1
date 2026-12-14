@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "paths": {
+      "@/*": ["./*"],
+      "next/link": ["./static-demo/shims/next-link.tsx"],
+      "next/navigation": ["./static-demo/shims/next-navigation.ts"],
+      "next/server": ["./static-demo/shims/next-server.ts"]
+    },
+    "plugins": []
+  },
+  "include": ["./**/*.ts", "./**/*.tsx", "../next-env.d.ts"],
+  "exclude": ["vite.config.ts"]
+}

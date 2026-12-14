@@ -6,6 +6,7 @@ import {
   issueCertificate,
   recordRegistration,
   setChecklistAnswer,
+  setWatchdog,
   submitSurvey,
   updateMutation,
   verifyCertificate,
@@ -50,6 +51,7 @@ const Action = z.discriminatedUnion("action", [
     status: z.enum(["APPLIED", "NOTICE_ISSUED", "CERTIFIED"]),
   }),
   z.object({ action: z.literal("WITHDRAW_CONSENT") }),
+  z.object({ action: z.literal("SET_WATCHDOG"), enabled: z.boolean() }),
 ]);
 
 /** GET /api/orders/:id — order + certificate signature verification. */
@@ -93,6 +95,9 @@ export async function PATCH(req: Request, ctx: Ctx) {
         break;
       case "WITHDRAW_CONSENT":
         order = withdrawConsent(id);
+        break;
+      case "SET_WATCHDOG":
+        order = setWatchdog(id, a.enabled);
         break;
     }
     return json({ order, certificateValid: order.certificate ? verifyCertificate(order) : null });

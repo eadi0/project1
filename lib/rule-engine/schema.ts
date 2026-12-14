@@ -82,6 +82,8 @@ export const EligibilityRuleSchema = z.object({
   when: ConditionSchema,
   severity: z.enum(["PASS", "ACTION", "BLOCK"]),
   title: LocalizedSchema,
+  /** Short (≤ 28 chars) risk label for compact UI such as plot cards, e.g. "Missing Co-Heir Alert". Falls back to title. */
+  badge: LocalizedSchema.optional(),
   message: LocalizedSchema,
   remedy: LocalizedSchema.optional(),
   legalRef: z.string(),

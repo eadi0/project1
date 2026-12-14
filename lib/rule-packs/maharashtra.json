@@ -107,6 +107,7 @@
       "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
       "severity": "BLOCK",
       "title": { "en": "NRIs / OCIs cannot buy agricultural land", "mr": "अनिवासी भारतीय / OCI शेतजमीन खरेदी करू शकत नाहीत", "hi": "NRI / OCI कृषि भूमि नहीं खरीद सकते" },
+      "badge": { "en": "NRI Restricted", "mr": "NRI साठी प्रतिबंधित", "hi": "NRI के लिए प्रतिबंधित" },
       "message": {
         "en": "Under FEMA, an NRI or OCI cardholder cannot purchase agricultural land, plantation property or a farmhouse in India. Such land can only come to you by inheritance.",
         "mr": "FEMA अंतर्गत अनिवासी भारतीय किंवा OCI कार्डधारक भारतात शेतजमीन, मळा किंवा फार्महाऊस खरेदी करू शकत नाहीत. अशी जमीन फक्त वारसाहक्काने मिळू शकते.",
@@ -127,6 +128,7 @@
       "when": { "fact": "land.class", "op": "neq", "value": "AGRICULTURAL" },
       "severity": "PASS",
       "title": { "en": "NRI / OCI may buy this non-agricultural property", "mr": "NRI / OCI ही बिगरशेती मालमत्ता खरेदी करू शकतात", "hi": "NRI / OCI यह गैर-कृषि संपत्ति खरीद सकते हैं" },
+      "badge": { "en": "NRI Eligible", "mr": "NRI पात्र", "hi": "NRI पात्र" },
       "message": {
         "en": "Residential and commercial (NA) property is permitted. Pay only through NRE / NRO / FCNR accounts or inward remittance — never in cash.",
         "mr": "निवासी व व्यावसायिक (NA) मालमत्ता खरेदी करण्यास परवानगी आहे. पैसे फक्त NRE / NRO / FCNR खात्यातून द्या.",
@@ -147,6 +149,7 @@
       },
       "severity": "BLOCK",
       "title": { "en": "Non-agriculturists cannot buy this farmland", "mr": "बिगरशेतकरी ही शेतजमीन खरेदी करू शकत नाहीत", "hi": "गैर-किसान यह कृषि भूमि नहीं खरीद सकते" },
+      "badge": { "en": "Farmers Only", "mr": "फक्त शेतकरी", "hi": "केवल किसान" },
       "message": {
         "en": "In Maharashtra, agricultural land outside a development zone can be bought only by an agriculturist. A sale to a non-agriculturist without the Collector's permission is invalid.",
         "mr": "महाराष्ट्रात विकास क्षेत्राबाहेरील शेतजमीन फक्त शेतकरीच खरेदी करू शकतो. जिल्हाधिकाऱ्यांच्या परवानगीशिवाय बिगरशेतकऱ्याला केलेली विक्री अवैध ठरते.",
@@ -172,6 +175,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "Deemed NA conversion route available", "mr": "मानीव NA रूपांतरणाचा मार्ग उपलब्ध", "hi": "डीम्ड NA रूपांतरण का रास्ता उपलब्ध" },
+      "badge": { "en": "Deemed-NA Route", "mr": "मानीव NA मार्ग", "hi": "डीम्ड-NA मार्ग" },
       "message": {
         "en": "The land is still agricultural on the 7/12, but it sits in a residential/commercial zone of the Development / Regional Plan. Under the 2026 simplified process it can be converted online by paying conversion tax — no separate NA permission is needed.",
         "mr": "७/१२ वर जमीन अजून शेती आहे, पण ती विकास/प्रादेशिक आराखड्यातील निवासी/व्यावसायिक क्षेत्रात आहे. २०२६ च्या सोप्या प्रक्रियेनुसार रूपांतरण कर भरून ऑनलाइन रूपांतरण करता येते — वेगळ्या NA परवानगीची गरज नाही.",
@@ -197,6 +201,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "Prove agriculturist status first", "mr": "आधी शेतकरी असल्याचा पुरावा द्या", "hi": "पहले किसान होने का प्रमाण दें" },
+      "badge": { "en": "Prove Farmer Status", "mr": "शेतकरी दर्जा सिद्ध करा", "hi": "किसान दर्जा साबित करें" },
       "message": {
         "en": "You can buy this farmland only if you are an agriculturist — i.e. you (or your family, by inheritance) already hold agricultural land on a 7/12 anywhere in India. If you cannot prove this, the purchase is barred.",
         "mr": "आपण शेतकरी असाल तरच ही शेतजमीन खरेदी करू शकता — म्हणजे आपल्या नावावर (किंवा वारसाहक्काने) भारतात कुठेही ७/१२ असावा. पुरावा नसल्यास खरेदी करता येत नाही.",
@@ -217,6 +222,7 @@
       "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
       "severity": "PASS",
       "title": { "en": "Eligible to buy as an agriculturist", "mr": "शेतकरी म्हणून खरेदीस पात्र", "hi": "किसान के रूप में खरीदने योग्य" },
+      "badge": { "en": "Agriculturist Eligible", "mr": "शेतकरी पात्र", "hi": "किसान पात्र" },
       "message": {
         "en": "As an agriculturist you may buy agricultural land in Maharashtra. Keep your own 7/12 handy — the Sub-Registrar will ask for it.",
         "mr": "शेतकरी म्हणून आपण महाराष्ट्रात शेतजमीन खरेदी करू शकता. दुय्यम निबंधक आपला ७/१२ मागतील.",
@@ -237,6 +243,7 @@
       },
       "severity": "BLOCK",
       "title": { "en": "Tukde Bandi: plot is below the standard area", "mr": "तुकडेबंदी: क्षेत्र प्रमाणभूत क्षेत्रापेक्षा कमी", "hi": "तुकड़ाबंदी: प्लॉट मानक क्षेत्र से छोटा है" },
+      "badge": { "en": "Tukde Bandi Fragment", "mr": "तुकडेबंदी तुकडा", "hi": "टुकड़ेबंदी टुकड़ा" },
       "message": {
         "en": "This agricultural piece is smaller than the minimum 'standard area' for the district. Selling such a fragment separately is void under the Tukde Bandi law, and the Sub-Registrar may refuse to register it.",
         "mr": "हा शेत तुकडा जिल्ह्याच्या किमान प्रमाणभूत क्षेत्रापेक्षा लहान आहे. तुकडेबंदी कायद्यानुसार असा तुकडा स्वतंत्र विकणे अवैध आहे आणि दुय्यम निबंधक नोंदणी नाकारू शकतात.",
@@ -256,6 +263,7 @@
       "when": { "fact": "land.tenure", "op": "eq", "value": "OCCUPANT_CLASS_II" },
       "severity": "BLOCK",
       "title": { "en": "Restricted tenure: Occupant Class-II (Bhogwatdar Varg-2)", "mr": "प्रतिबंधित धारणा: भोगवटादार वर्ग-२", "hi": "प्रतिबंधित धारणा: भोगवटादार वर्ग-2" },
+      "badge": { "en": "Class-II Tenure", "mr": "वर्ग-२ धारणा", "hi": "वर्ग-2 धारणा" },
       "message": {
         "en": "Class-II land cannot be sold without the Collector's prior permission and payment of nazrana (premium) to the Government.",
         "mr": "वर्ग-२ जमीन जिल्हाधिकाऱ्यांच्या पूर्वपरवानगीशिवाय व शासनाला नजराणा भरल्याशिवाय विकता येत नाही.",
@@ -275,6 +283,7 @@
       "when": { "fact": "land.tenure", "op": "eq", "value": "GOVT_GRANTED" },
       "severity": "BLOCK",
       "title": { "en": "Government-granted land (non-transferable)", "mr": "शासनाने दिलेली जमीन (हस्तांतरणास बंदी)", "hi": "सरकार द्वारा आवंटित भूमि (अहस्तांतरणीय)" },
+      "badge": { "en": "Govt Grant Land", "mr": "शासकीय अनुदान जमीन", "hi": "सरकारी अनुदान भूमि" },
       "message": {
         "en": "Land granted by Government (e.g. to landless persons or ex-servicemen) usually carries a non-transfer condition.",
         "mr": "शासनाने भूमिहीन किंवा माजी सैनिकांना दिलेल्या जमिनीवर सहसा हस्तांतरणबंदी असते.",
@@ -288,6 +297,7 @@
       "when": { "fact": "land.bankChargeCount", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Bank loan charge (Boja) on the 7/12", "mr": "७/१२ वर बँक कर्जाचा बोजा", "hi": "7/12 पर बैंक ऋण का बोझा" },
+      "badge": { "en": "Bank Charge on 7/12", "mr": "७/१२ वर बँक बोजा", "hi": "7/12 पर बैंक भार" },
       "message": {
         "en": "A bank has a charge on this land in the 'Other Rights' column. Until the loan is repaid and the charge is removed by a mutation, the bank's claim follows the land.",
         "mr": "'इतर हक्क' स्तंभात बँकेचा बोजा आहे. कर्ज फेडून फेरफाराने बोजा कमी होईपर्यंत बँकेचा हक्क जमिनीवर राहतो.",
@@ -307,6 +317,7 @@
       "when": { "fact": "land.courtAttachmentCount", "op": "gt", "value": 0 },
       "severity": "BLOCK",
       "title": { "en": "Court / Government attachment on record", "mr": "न्यायालय / शासन जप्तीची नोंद", "hi": "अदालत / सरकार की कुर्की दर्ज" },
+      "badge": { "en": "Attachment on Record", "mr": "जप्तीची नोंद", "hi": "कुर्की दर्ज" },
       "message": {
         "en": "The land is attached by a court or recovery authority. Any sale during attachment is void against the attaching creditor.",
         "mr": "जमीन न्यायालय किंवा वसुली प्राधिकरणाने जप्त केली आहे. जप्ती असताना केलेली विक्री अवैध ठरते.",
@@ -321,6 +332,7 @@
       "when": { "fact": "land.pendingMutationCount", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Pending Ferfar (uncertified mutation)", "mr": "प्रलंबित फेरफार (प्रमाणित नाही)", "hi": "लंबित फेरफार (अप्रमाणित म्यूटेशन)" },
+      "badge": { "en": "Pending Ferfar", "mr": "प्रलंबित फेरफार", "hi": "लंबित फेरफार" },
       "message": {
         "en": "A mutation entry is still pending certification — often a legal-heir entry after an owner's death. Every heir must sign the sale deed, or one of them can later challenge the sale.",
         "mr": "एक फेरफार अजून प्रमाणित झालेला नाही — बहुधा मृत्यूनंतरची वारस नोंद. सर्व वारसांनी खरेदीखतावर सही करणे आवश्यक आहे.",
@@ -340,6 +352,7 @@
       "when": { "fact": "land.pendingLitigationCount", "op": "gt", "value": 0 },
       "severity": "BLOCK",
       "title": { "en": "Pending litigation found", "mr": "प्रलंबित खटला आढळला", "hi": "लंबित मुकदमा मिला" },
+      "badge": { "en": "Pending Litigation", "mr": "प्रलंबित खटला", "hi": "लंबित मुकदमा" },
       "message": {
         "en": "A civil or revenue case about this land is pending. Under the doctrine of lis pendens, you will be bound by the court's final decision even if you buy now.",
         "mr": "या जमिनीबाबत दिवाणी किंवा महसूल खटला प्रलंबित आहे. 'लिस पेंडन्स' तत्त्वानुसार आता खरेदी केली तरी अंतिम निकाल आपल्यावर बंधनकारक राहील.",
@@ -354,6 +367,7 @@
       "when": { "fact": "land.acquisitionNotified", "op": "isTrue" },
       "severity": "BLOCK",
       "title": { "en": "Land under acquisition / reservation", "mr": "जमीन संपादन / आरक्षणाखाली", "hi": "भूमि अधिग्रहण / आरक्षण के अधीन" },
+      "badge": { "en": "Acquisition Notified", "mr": "भूसंपादन अधिसूचित", "hi": "अधिग्रहण अधिसूचित" },
       "message": {
         "en": "An acquisition notification or DP reservation (road, ring road, public amenity) covers this land.",
         "mr": "या जमिनीवर संपादन अधिसूचना किंवा विकास आराखड्यातील आरक्षण (रस्ता, रिंग रोड, सार्वजनिक सुविधा) आहे.",
@@ -367,6 +381,7 @@
       "when": { "fact": "land.mapMatch", "op": "in", "value": ["PARTIAL", "MISMATCH"] },
       "severity": "ACTION",
       "title": { "en": "Map area does not match the 7/12", "mr": "नकाशातील क्षेत्र ७/१२ शी जुळत नाही", "hi": "नक्शे का क्षेत्र 7/12 से मेल नहीं खाता" },
+      "badge": { "en": "Boundary Mismatch", "mr": "हद्द तफावत", "hi": "सीमा बेमेल" },
       "message": {
         "en": "The area on the cadastral (Bhu-Naksha) map differs from the area on the 7/12. Boundaries may have shifted or part of the land may be encroached.",
         "mr": "भू-नकाशातील क्षेत्र आणि ७/१२ वरील क्षेत्र वेगळे आहे. हद्द बदललेली असू शकते किंवा अतिक्रमण असू शकते.",
@@ -391,6 +406,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "Layout not sanctioned by planning authority", "mr": "लेआउट नियोजन प्राधिकरणाकडून मंजूर नाही", "hi": "लेआउट योजना प्राधिकरण से स्वीकृत नहीं" },
+      "badge": { "en": "Layout Unsanctioned", "mr": "अमंजूर लेआउट", "hi": "अस्वीकृत लेआउट" },
       "message": {
         "en": "The plotted layout is not sanctioned by PMC / PCMC / PMRDA. You may not get a building permission or a home loan.",
         "mr": "प्लॉटिंग लेआउट PMC / PCMC / PMRDA कडून मंजूर नाही. बांधकाम परवानगी किंवा गृहकर्ज मिळणार नाही.",
@@ -405,6 +421,7 @@
       "when": { "fact": "land.reraRegistered", "op": "isFalse" },
       "severity": "BLOCK",
       "title": { "en": "Plotted project not registered with MahaRERA", "mr": "प्लॉटिंग प्रकल्प महारेरा नोंदणीकृत नाही", "hi": "प्लॉटेड प्रोजेक्ट MahaRERA में पंजीकृत नहीं" },
+      "badge": { "en": "No MahaRERA", "mr": "MahaRERA नाही", "hi": "MahaRERA नहीं" },
       "message": {
         "en": "Layouts over 500 sq. m or with more than 8 plots must be registered with MahaRERA before any plot is advertised or sold.",
         "mr": "५०० चौ.मी. पेक्षा मोठे किंवा ८ पेक्षा जास्त प्लॉट असलेले लेआउट विक्रीपूर्वी महारेरा मध्ये नोंदणीकृत असणे आवश्यक आहे.",
@@ -419,6 +436,7 @@
       "when": { "fact": "land.titleChainGaps", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Gap in the 30-year chain of title", "mr": "३० वर्षांच्या मालकी साखळीत खंड", "hi": "30 वर्ष की स्वामित्व श्रृंखला में अंतराल" },
+      "badge": { "en": "Title Chain Gap", "mr": "मालकी साखळीत खंड", "hi": "स्वामित्व शृंखला में अंतराल" },
       "message": {
         "en": "At least one earlier transfer could not be matched to a registered document. The advocate must trace it at the Sub-Registrar's office.",
         "mr": "किमान एक जुना व्यवहार नोंदणीकृत दस्तऐवजाशी जुळत नाही. वकिलांनी दुय्यम निबंधक कार्यालयात शोध घ्यावा.",
@@ -439,6 +457,7 @@
       },
       "severity": "PASS",
       "title": { "en": "No encumbrance, litigation or pending Ferfar on public record", "mr": "सार्वजनिक नोंदीत बोजा, खटला किंवा प्रलंबित फेरफार नाही", "hi": "सार्वजनिक रिकॉर्ड में कोई बोझा, मुकदमा या लंबित फेरफार नहीं" },
+      "badge": { "en": "Clear to Buy", "mr": "खरेदीस स्पष्ट", "hi": "खरीदने हेतु स्पष्ट" },
       "message": {
         "en": "Public records are clean. A 30-year Sub-Registrar search by an advocate is still needed to rule out unregistered or older transactions.",
         "mr": "सार्वजनिक नोंदी स्वच्छ आहेत. तरीही जुने व्यवहार तपासण्यासाठी वकिलामार्फत ३० वर्षांचा शोध आवश्यक आहे.",
@@ -453,6 +472,7 @@
       "when": { "fact": "land.class", "op": "in", "value": ["NA_RESIDENTIAL", "NA_COMMERCIAL", "NA_INDUSTRIAL"] },
       "severity": "PASS",
       "title": { "en": "NA (non-agricultural) use is on record", "mr": "बिगरशेती (NA) वापराची नोंद आहे", "hi": "NA (गैर-कृषि) उपयोग दर्ज है" },
+      "badge": { "en": "NA on Record", "mr": "NA नोंद आहे", "hi": "NA दर्ज है" },
       "message": {
         "en": "The 7/12 records non-agricultural use backed by an NA order / sanad, so any resident Indian can buy it.",
         "mr": "७/१२ वर NA आदेश / सनदेसह बिगरशेती वापराची नोंद आहे, त्यामुळे कोणताही निवासी भारतीय खरेदी करू शकतो.",

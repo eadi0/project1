@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:rules": "tsx scripts/verify-rule-packs.ts",
-    "build:static": "vite build --config static-demo/vite.config.ts"
+    "build:static": "vite build --config static-demo/vite.config.ts",
+    "typecheck:static": "tsc --noEmit -p static-demo/tsconfig.json"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.3",

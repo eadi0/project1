@@ -108,6 +108,7 @@
       "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
       "severity": "BLOCK",
       "title": { "en": "NRIs / OCIs cannot buy agricultural land", "mr": "अनिवासी भारतीय / OCI शेतजमीन खरेदी करू शकत नाहीत", "hi": "NRI / OCI कृषि भूमि नहीं खरीद सकते" },
+      "badge": { "en": "NRI Restricted", "mr": "NRI साठी प्रतिबंधित", "hi": "NRI के लिए प्रतिबंधित" },
       "message": {
         "en": "Under FEMA, an NRI or OCI cardholder cannot purchase agricultural land, plantation property or a farmhouse anywhere in India — Karnataka's 2020 liberalisation does not change this.",
         "mr": "FEMA अंतर्गत NRI / OCI भारतात कुठेही शेतजमीन, मळा किंवा फार्महाऊस खरेदी करू शकत नाहीत — कर्नाटकातील २०२० च्या सुधारणांनी यात बदल होत नाही.",
@@ -128,6 +129,7 @@
       "when": { "fact": "land.class", "op": "neq", "value": "AGRICULTURAL" },
       "severity": "PASS",
       "title": { "en": "NRI / OCI may buy this converted property", "mr": "NRI / OCI ही रूपांतरित मालमत्ता खरेदी करू शकतात", "hi": "NRI / OCI यह परिवर्तित संपत्ति खरीद सकते हैं" },
+      "badge": { "en": "NRI Eligible", "mr": "NRI पात्र", "hi": "NRI पात्र" },
       "message": {
         "en": "Converted (non-agricultural) residential or commercial property is permitted. Pay through NRE / NRO / FCNR accounts only.",
         "mr": "रूपांतरित निवासी / व्यावसायिक मालमत्ता खरेदीस परवानगी आहे. फक्त NRE / NRO / FCNR खात्यातून पैसे द्या.",
@@ -147,6 +149,7 @@
       },
       "severity": "PASS",
       "title": { "en": "Non-agriculturists may buy farmland in Karnataka", "mr": "कर्नाटकात बिगरशेतकरी शेतजमीन खरेदी करू शकतात", "hi": "कर्नाटक में गैर-किसान कृषि भूमि खरीद सकते हैं" },
+      "badge": { "en": "Open to Non-Farmers", "mr": "बिगर-शेतकऱ्यांसाठी खुले", "hi": "गैर-किसानों हेतु खुला" },
       "message": {
         "en": "Since the 2020 amendment removed Sections 79A and 79B, any resident Indian can buy agricultural land, within the land-ceiling limits. You still cannot build a house on it until it is converted.",
         "mr": "२०२० च्या सुधारणेने कलम ७९अ व ७९ब रद्द झाल्याने कोणताही निवासी भारतीय कमाल धारणा मर्यादेत शेतजमीन खरेदी करू शकतो. मात्र रूपांतरणाशिवाय घर बांधता येत नाही.",
@@ -167,6 +170,7 @@
       "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
       "severity": "PASS",
       "title": { "en": "Eligible to buy agricultural land", "mr": "शेतजमीन खरेदीस पात्र", "hi": "कृषि भूमि खरीदने योग्य" },
+      "badge": { "en": "Agriculturist Eligible", "mr": "शेतकरी पात्र", "hi": "किसान पात्र" },
       "message": {
         "en": "Agriculturists can buy agricultural land in Karnataka within the ceiling limits.",
         "mr": "शेतकरी कमाल धारणा मर्यादेत कर्नाटकात शेतजमीन खरेदी करू शकतात.",
@@ -180,6 +184,7 @@
       "when": { "fact": "land.isGrantedSCSTLand", "op": "isTrue" },
       "severity": "BLOCK",
       "title": { "en": "PTCL: SC/ST granted land — transfer prohibited", "mr": "PTCL: अनुसूचित जाती/जमातीला दिलेली जमीन — हस्तांतरण प्रतिबंधित", "hi": "PTCL: SC/ST को दी गई भूमि — हस्तांतरण वर्जित" },
+      "badge": { "en": "PTCL Granted Land", "mr": "PTCL अनुदान जमीन", "hi": "PTCL अनुदान भूमि" },
       "message": {
         "en": "This land was granted to a Scheduled Caste / Scheduled Tribe family. Any sale without prior Government permission is void, and the land can be restored to the original grantee even years later.",
         "mr": "ही जमीन अनुसूचित जाती / जमातीच्या कुटुंबाला दिलेली आहे. शासनाच्या पूर्वपरवानगीशिवाय विक्री अवैध असून अनेक वर्षांनंतरही जमीन मूळ लाभार्थ्याला परत दिली जाऊ शकते.",
@@ -204,6 +209,7 @@
       },
       "severity": "BLOCK",
       "title": { "en": "Government-granted land with non-alienation clause", "mr": "हस्तांतरण बंदी असलेली शासकीय अनुदानित जमीन", "hi": "अहस्तांतरण शर्त वाली सरकारी अनुदानित भूमि" },
+      "badge": { "en": "Non-Alienation Grant", "mr": "अहस्तांतरणीय अनुदान", "hi": "अहस्तांतरणीय अनुदान" },
       "message": {
         "en": "Granted (darkhast) land usually cannot be sold for 15 years, and only with the Deputy Commissioner's permission after that.",
         "mr": "दरखास्त जमीन सहसा १५ वर्षे विकता येत नाही, त्यानंतरही उपायुक्तांच्या परवानगीनेच.",
@@ -222,6 +228,7 @@
       },
       "severity": "BLOCK",
       "title": { "en": "Revenue site on unconverted farmland", "mr": "रूपांतरण न झालेल्या शेतजमिनीवरील 'रेव्हेन्यू साइट'", "hi": "बिना परिवर्तन वाली कृषि भूमि पर 'रेवेन्यू साइट'" },
+      "badge": { "en": "Revenue Site", "mr": "रेव्हेन्यू साइट", "hi": "रेवेन्यू साइट" },
       "message": {
         "en": "This 'site' has been carved out of agricultural land that was never converted. It has only a B-Khata, cannot get a building plan, and banks will not lend against it.",
         "mr": "ही 'साइट' रूपांतरण न झालेल्या शेतजमिनीतून पाडली आहे. फक्त B-खाता आहे, बांधकाम नकाशा मंजूर होत नाही आणि बँका कर्ज देत नाहीत.",
@@ -246,6 +253,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "B-Khata property", "mr": "B-खाता मालमत्ता", "hi": "B-खाता संपत्ति" },
+      "badge": { "en": "B-Khata", "mr": "बी-खाता", "hi": "बी-खाता" },
       "message": {
         "en": "The property is on the B-register — tax is collected but the layout or building is not fully approved. Home loans and building plan sanction are difficult until it moves to A-Khata.",
         "mr": "मालमत्ता B-रजिस्टरवर आहे — कर घेतला जातो पण मंजुरी पूर्ण नाही. A-खाता होईपर्यंत गृहकर्ज व नकाशा मंजुरी अवघड आहे.",
@@ -271,6 +279,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "Conversion needed before you build", "mr": "बांधकामापूर्वी रूपांतरण आवश्यक", "hi": "निर्माण से पहले रूपांतरण आवश्यक" },
+      "badge": { "en": "Conversion Needed", "mr": "रूपांतरण आवश्यक", "hi": "रूपांतरण आवश्यक" },
       "message": {
         "en": "The land is in a residential/commercial zone of the Master Plan, so it qualifies for the simplified (deemed) conversion under Sec. 95 — but the conversion order must be in hand before construction.",
         "mr": "जमीन मास्टर प्लॅनच्या निवासी/व्यावसायिक क्षेत्रात असल्याने कलम ९५ अंतर्गत सोप्या (मानीव) रूपांतरणास पात्र आहे — पण बांधकामापूर्वी आदेश हवा.",
@@ -285,6 +294,7 @@
       "when": { "fact": "land.bankChargeCount", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Bank charge shown in RTC / EC", "mr": "RTC / EC मध्ये बँकेचा बोजा", "hi": "RTC / EC में बैंक का भार" },
+      "badge": { "en": "Bank Charge in EC", "mr": "EC मध्ये बँक बोजा", "hi": "EC में बैंक भार" },
       "message": {
         "en": "A loan is secured on this land (column 11 of the RTC / mortgage entry in the EC). The charge must be released before or at registration.",
         "mr": "या जमिनीवर कर्जाचा बोजा आहे (RTC स्तंभ ११ / EC मधील गहाण नोंद). नोंदणीपूर्वी बोजा सोडवणे आवश्यक.",
@@ -304,6 +314,7 @@
       "when": { "fact": "land.courtAttachmentCount", "op": "gt", "value": 0 },
       "severity": "BLOCK",
       "title": { "en": "Court / Government attachment on record", "mr": "न्यायालय / शासन जप्तीची नोंद", "hi": "अदालत / सरकार की कुर्की दर्ज" },
+      "badge": { "en": "Attachment on Record", "mr": "जप्तीची नोंद", "hi": "कुर्की दर्ज" },
       "message": {
         "en": "The land is under attachment. A sale during attachment is void against the attaching creditor.",
         "mr": "जमीन जप्तीखाली आहे. जप्ती असताना केलेली विक्री अवैध ठरते.",
@@ -317,6 +328,7 @@
       "when": { "fact": "land.pendingMutationCount", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Pending Mutation Register (MR) entry", "mr": "प्रलंबित MR नोंद", "hi": "लंबित MR प्रविष्टि" },
+      "badge": { "en": "Pending MR Entry", "mr": "प्रलंबित MR नोंद", "hi": "लंबित MR प्रविष्टि" },
       "message": {
         "en": "A mutation is pending (often an inheritance or partition). The RTC may not yet show every person who must sign the sale deed.",
         "mr": "एक म्युटेशन प्रलंबित आहे (बहुधा वारसा किंवा वाटणी). खरेदीखतावर सही करावी लागणारी सर्व नावे RTC वर अजून नसतील.",
@@ -336,6 +348,7 @@
       "when": { "fact": "land.pendingLitigationCount", "op": "gt", "value": 0 },
       "severity": "BLOCK",
       "title": { "en": "Pending litigation found", "mr": "प्रलंबित खटला आढळला", "hi": "लंबित मुकदमा मिला" },
+      "badge": { "en": "Pending Litigation", "mr": "प्रलंबित खटला", "hi": "लंबित मुकदमा" },
       "message": {
         "en": "A civil or revenue case concerning this land is pending. You would be bound by its outcome (lis pendens).",
         "mr": "या जमिनीबाबत खटला प्रलंबित आहे. त्याचा निकाल आपल्यावर बंधनकारक राहील.",
@@ -350,6 +363,7 @@
       "when": { "fact": "land.acquisitionNotified", "op": "isTrue" },
       "severity": "BLOCK",
       "title": { "en": "BDA / KIADB / NHAI acquisition notified", "mr": "BDA / KIADB / NHAI संपादन अधिसूचित", "hi": "BDA / KIADB / NHAI अधिग्रहण अधिसूचित" },
+      "badge": { "en": "Acquisition Notified", "mr": "भूसंपादन अधिसूचित", "hi": "अधिग्रहण अधिसूचित" },
       "message": {
         "en": "An acquisition notification (e.g. Peripheral Ring Road, KIADB industrial area) covers this survey number.",
         "mr": "या सर्वे क्रमांकावर संपादन अधिसूचना (उदा. पेरिफेरल रिंग रोड, KIADB) आहे.",
@@ -363,6 +377,7 @@
       "when": { "fact": "land.mapMatch", "op": "in", "value": ["PARTIAL", "MISMATCH"] },
       "severity": "ACTION",
       "title": { "en": "RTC area does not match the survey sketch", "mr": "RTC क्षेत्र सर्वे नकाशाशी जुळत नाही", "hi": "RTC क्षेत्र सर्वे स्केच से मेल नहीं खाता" },
+      "badge": { "en": "Boundary Mismatch", "mr": "हद्द तफावत", "hi": "सीमा बेमेल" },
       "message": {
         "en": "The area in the RTC differs from the Tippan / Atlas sketch. Hissa (sub-division) may not have been done (podi pending).",
         "mr": "RTC मधील क्षेत्र टिप्पण / अ‍ॅटलस नकाशापेक्षा वेगळे आहे. पोटहिस्सा (पोडी) प्रलंबित असू शकतो.",
@@ -387,6 +402,7 @@
       },
       "severity": "ACTION",
       "title": { "en": "Layout not approved by BDA / BMRDA", "mr": "लेआउट BDA / BMRDA कडून मंजूर नाही", "hi": "लेआउट BDA / BMRDA से स्वीकृत नहीं" },
+      "badge": { "en": "Layout Unapproved", "mr": "अमंजूर लेआउट", "hi": "अस्वीकृत लेआउट" },
       "message": {
         "en": "The layout plan has no BDA / BMRDA / local planning authority approval with relinquished civic-amenity and road areas.",
         "mr": "लेआउटला BDA / BMRDA ची मंजुरी नाही.",
@@ -401,6 +417,7 @@
       "when": { "fact": "land.reraRegistered", "op": "isFalse" },
       "severity": "BLOCK",
       "title": { "en": "Plotted project not registered with K-RERA", "mr": "प्लॉटिंग प्रकल्प K-RERA मध्ये नोंदणीकृत नाही", "hi": "प्लॉटेड प्रोजेक्ट K-RERA में पंजीकृत नहीं" },
+      "badge": { "en": "No K-RERA", "mr": "K-RERA नाही", "hi": "K-RERA नहीं" },
       "message": {
         "en": "Plotted developments over 500 sq. m or more than 8 plots must be registered with Karnataka RERA.",
         "mr": "५०० चौ.मी. पेक्षा मोठे किंवा ८ पेक्षा जास्त प्लॉटचे प्रकल्प K-RERA मध्ये नोंदणीकृत असावेत.",
@@ -415,6 +432,7 @@
       "when": { "fact": "land.titleChainGaps", "op": "gt", "value": 0 },
       "severity": "ACTION",
       "title": { "en": "Gap in the 30-year chain of title", "mr": "३० वर्षांच्या मालकी साखळीत खंड", "hi": "30 वर्ष की स्वामित्व श्रृंखला में अंतराल" },
+      "badge": { "en": "Title Chain Gap", "mr": "मालकी साखळीत खंड", "hi": "स्वामित्व शृंखला में अंतराल" },
       "message": {
         "en": "An earlier transfer could not be linked to a registered document on Kaveri. The advocate must trace it manually.",
         "mr": "एक जुना व्यवहार कावेरीवरील नोंदणीकृत दस्ताशी जुळत नाही. वकिलांनी स्वतः शोध घ्यावा.",
@@ -435,6 +453,7 @@
       },
       "severity": "PASS",
       "title": { "en": "No encumbrance, litigation or pending MR on public record", "mr": "सार्वजनिक नोंदीत बोजा, खटला किंवा प्रलंबित MR नाही", "hi": "सार्वजनिक रिकॉर्ड में कोई भार, मुकदमा या लंबित MR नहीं" },
+      "badge": { "en": "Clear to Buy", "mr": "खरेदीस स्पष्ट", "hi": "खरीदने हेतु स्पष्ट" },
       "message": {
         "en": "Public records are clean. A 30-year Kaveri EC (Form 15) and advocate search are still required.",
         "mr": "सार्वजनिक नोंदी स्वच्छ आहेत. तरीही ३० वर्षांचा EC आणि वकिलांचा शोध आवश्यक.",
@@ -449,6 +468,7 @@
       "when": { "fact": "land.class", "op": "in", "value": ["NA_RESIDENTIAL", "NA_COMMERCIAL", "NA_INDUSTRIAL"] },
       "severity": "PASS",
       "title": { "en": "DC conversion order on record", "mr": "DC रूपांतरण आदेश नोंदीत", "hi": "DC रूपांतरण आदेश दर्ज" },
+      "badge": { "en": "DC Converted", "mr": "DC रूपांतरित", "hi": "DC रूपांतरित" },
       "message": {
         "en": "The land has been converted to non-agricultural use by the Deputy Commissioner.",
         "mr": "उपायुक्तांनी जमीन बिगरशेती वापरासाठी रूपांतरित केली आहे.",

@@ -4,7 +4,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  Box,
   Building2,
+  GitFork,
+  LayoutDashboard,
+  Radar,
   Calculator,
   CheckCircle2,
   Clock,
@@ -28,10 +32,13 @@ import { AreaConverter } from "./area-converter";
 import { EligibilityChecker } from "./eligibility-checker";
 import { FindingCard } from "./finding-card";
 import { ParcelShape } from "./parcel-shape";
+import { BoundaryTwinPanel } from "@/components/intel/boundary-twin";
+import { FamilyTreeGraph } from "@/components/intel/family-tree";
+import { HazardRadarPanel } from "@/components/intel/hazard-radar";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { LandClass, Tenure } from "@/lib/types/domain";
 import { useI18n } from "@/lib/i18n/context";
-import { formatDate, formatINR, formatINRCompact, formatNumber } from "@/lib/utils";
+import { cn, formatDate, formatINR, formatINRCompact, formatNumber } from "@/lib/utils";
 
 const CLASS_LABEL: Record<LandClass, string> = {
   AGRICULTURAL: "Agricultural",
@@ -46,9 +53,13 @@ const TENURE_LABEL: Record<Tenure, string> = {
   FREEHOLD: "Freehold",
 };
 
-export function QuickReport({ data }: { data: LookupResponse }) {
+export type WorkspaceTab = "overview" | "twin" | "family" | "hazard";
+
+export function QuickReport({ data, initialTab = "overview" }: { data: LookupResponse; initialTab?: WorkspaceTab }) {
   const { t, L } = useI18n();
-  const { record, context, propertyCheck } = data;
+  const { record, context, propertyCheck, intel } = data;
+  const missingHeirs = intel.familyTree.filter((n) => n.status === "MISSING_RELEASE").length;
+  const hazardHits = intel.hazards.filter((h) => h.status !== "CLEAR").length;
   const survey = record.hissa ? `${record.surveyNo}/${record.hissa}` : record.surveyNo;
   const variance = ((record.mapMatch.mapAreaSqm - record.mapMatch.recordAreaSqm) / record.mapMatch.recordAreaSqm) * 100;
   const rorTerm = record.stateCode === "KA" ? "rtc" : "seven-twelve";
@@ -58,15 +69,20 @@ export function QuickReport({ data }: { data: LookupResponse }) {
     <div className="container py-8">
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-500">
+          <p className="eyebrow flex items-center gap-2">
             <FileSearch className="size-4" /> {t("report.title")} · {L(context.stateName)}
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">
+          <h1 className="mt-1.5 text-3xl font-extrabold text-brand-900 sm:text-4xl">
             {record.village}, {record.taluka}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {L(context.terminology.surveyNumberLabel)} <span className="font-semibold text-brand-700">{survey}</span> · {record.district} district ·{" "}
-            <Term id="ulpin">ULPIN</Term> <span className="font-mono">{record.ulpin}</span>
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+            <span>
+              {L(context.terminology.surveyNumberLabel)} <span className="num rounded-md bg-slate-100 px-1.5 py-0.5 font-semibold text-brand-800">{survey}</span>
+            </span>
+            <span>{record.district} district</span>
+            <span>
+              <Term id="ulpin">ULPIN</Term> <span className="num rounded-md bg-slate-100 px-1.5 py-0.5 text-brand-800">{record.ulpin}</span>
+            </span>
           </p>
         </div>
         <div className="flex flex-wrap gap-2 no-print">
@@ -83,7 +99,7 @@ export function QuickReport({ data }: { data: LookupResponse }) {
         </div>
       </motion.div>
 
-      <div className="mt-6">
+      <div className="mt-6 min-h-[10.8125rem] sm:min-h-[8.0625rem] xl:min-h-0">
         <VerdictBanner verdict={propertyCheck.verdict}>
           <p className="mt-2 text-xs text-muted-foreground">
             {propertyCheck.counts.BLOCK} red flag · {propertyCheck.counts.ACTION} needs action · {propertyCheck.counts.PASS} clear — evaluated against the{" "}
@@ -92,7 +108,40 @@ export function QuickReport({ data }: { data: LookupResponse }) {
         </VerdictBanner>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+      <Tabs defaultValue={initialTab} className="mt-6">
+        <div className="sticky top-16 z-20 -mx-5 border-b border-slate-200/70 bg-background/85 px-5 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+          <TabsList className="no-scrollbar flex h-11 w-full justify-start gap-1 overflow-x-auto rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70 sm:w-auto sm:justify-center">
+            <WsTab value="overview" icon={LayoutDashboard} label={t("ws.overview")} />
+            <WsTab value="twin" icon={Box} label={t("ws.twin")} dot={intel.boundary.encroachments.length ? "flag" : record.mapMatch.status !== "MATCH" ? "action" : undefined} />
+            <WsTab value="family" icon={GitFork} label={t("ws.family")} dot={missingHeirs ? "flag" : undefined} />
+            <WsTab value="hazard" icon={Radar} label={t("ws.hazard")} dot={intel.hazards.some((h) => h.status === "AFFECTED") ? "flag" : hazardHits ? "action" : undefined} />
+          </TabsList>
+        </div>
+
+        <TabsContent value="twin" className="mt-6">
+          <BoundaryTwinPanel record={record} intel={intel} />
+        </TabsContent>
+        <TabsContent value="family" className="mt-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <GitFork className="size-5" /> {t("ws.family")}
+              </CardTitle>
+              <CardDescription>
+                Everyone with a legal claim on this land — owners on the <Term id={rorTerm}>{L(context.terminology.recordOfRights)}</Term>, their heirs and predecessors.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <FamilyTreeGraph nodes={intel.familyTree} stateCode={record.stateCode} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="hazard" className="mt-6">
+          <HazardRadarPanel record={record} intel={intel} />
+        </TabsContent>
+
+        <TabsContent value="overview" className="mt-6">
+      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         <div className="space-y-6">
           <Card>
             <CardHeader>
@@ -301,7 +350,23 @@ export function QuickReport({ data }: { data: LookupResponse }) {
           </Card>
         </div>
       </div>
+        </TabsContent>
+      </Tabs>
     </div>
+  );
+}
+
+function WsTab({ value, icon: Icon, label, dot }: { value: string; icon: typeof MapPin; label: string; dot?: "flag" | "action" }) {
+  return (
+    <TabsTrigger value={value} className="relative h-9 shrink-0 rounded-lg px-3 text-[13px] data-[state=active]:font-semibold">
+      <Icon /> {label}
+      {dot && (
+        <span className="relative ml-0.5 flex size-2">
+          <span className={cn("absolute inset-0 animate-pulse-ring rounded-full", dot === "flag" ? "bg-flag" : "bg-amber-500")} />
+          <span className={cn("relative size-2 rounded-full", dot === "flag" ? "bg-flag" : "bg-amber-500")} />
+        </span>
+      )}
+    </TabsTrigger>
   );
 }
 

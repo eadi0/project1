@@ -18,32 +18,32 @@ import { useI18n } from "@/lib/i18n/context";
 import { isValidUlpin, normaliseUlpin } from "@/lib/units";
 import { cn } from "@/lib/utils";
 
-export function PlotSearch({ packs, upcoming }: { packs: RulePackSummary[]; upcoming: UpcomingState[] }) {
+export function PlotSearch({ packs, upcoming, variant = "wide" }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; variant?: "wide" | "dock" }) {
   const { t, L } = useI18n();
   const router = useRouter();
   const go = React.useCallback((r: LookupResponse) => router.push(`/report/quick?id=${encodeURIComponent(r.record.id)}`), [router]);
 
   return (
     <Tabs defaultValue="hierarchy" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
-        <TabsTrigger value="hierarchy">
-          <Landmark /> <span className="hidden sm:inline">{t("home.mode.hierarchy")}</span>
+      <TabsList className="grid h-11 w-full grid-cols-3 rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70">
+        <TabsTrigger value="hierarchy" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+          <Landmark /> <span className="hidden truncate sm:inline">{t("home.mode.hierarchy")}</span>
           <span className="sm:hidden">Gat No.</span>
         </TabsTrigger>
-        <TabsTrigger value="ulpin">
-          <Fingerprint /> <span className="hidden sm:inline">{t("home.mode.ulpin")}</span>
+        <TabsTrigger value="ulpin" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+          <Fingerprint /> <span className="hidden truncate sm:inline">{variant === "dock" ? t("home.ulpinLabel") : t("home.mode.ulpin")}</span>
           <span className="sm:hidden">ULPIN</span>
         </TabsTrigger>
-        <TabsTrigger value="map">
-          <MapIcon /> <span className="hidden sm:inline">{t("home.mode.map")}</span>
+        <TabsTrigger value="map" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+          <MapIcon /> <span className="hidden truncate sm:inline">{t("home.mode.map")}</span>
           <span className="sm:hidden">Map</span>
         </TabsTrigger>
       </TabsList>
       <TabsContent value="hierarchy">
-        <HierarchySearch packs={packs} upcoming={upcoming} onFound={go} />
+        <HierarchySearch packs={packs} upcoming={upcoming} onFound={go} dock={variant === "dock"} />
       </TabsContent>
       <TabsContent value="ulpin">
-        <UlpinSearch onFound={go} />
+        <UlpinSearch onFound={go} dock={variant === "dock"} />
       </TabsContent>
       <TabsContent value="map">
         <MapPinPicker onResult={go} />
@@ -56,7 +56,7 @@ export function PlotSearch({ packs, upcoming }: { packs: RulePackSummary[]; upco
   );
 }
 
-function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; onFound: (r: LookupResponse) => void }) {
+function HierarchySearch({ packs, upcoming, onFound, dock }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; onFound: (r: LookupResponse) => void; dock: boolean }) {
   const { t, L } = useI18n();
   const [state, setState] = React.useState(packs[0]?.stateCode ?? "MH");
   const [tree, setTree] = React.useState<GeoNode[]>([]);
@@ -93,7 +93,11 @@ function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit) {
+      const missing = [!district && t("home.district"), !taluka && t("home.taluka"), !village && t("home.village"), !survey.trim() && t("home.survey")].filter(Boolean);
+      setError(`${t("home.fillIn")}: ${missing.join(", ")}`);
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -107,7 +111,7 @@ function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className={cn("grid gap-3 sm:grid-cols-2", !dock && "lg:grid-cols-5")}>
         <Field label={t("home.state")}>
           <NativeSelect value={state} onChange={(e) => setState(e.target.value)}>
             {packs.map((p) => (
@@ -140,7 +144,7 @@ function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[
             {villages.map((d) => <option key={d.name}>{d.name}</option>)}
           </NativeSelect>
         </Field>
-        <Field label={pack ? L(pack.terminology.surveyNumberLabel) : t("home.survey")}>
+        <Field label={pack ? L(pack.terminology.surveyNumberLabel) : t("home.survey")} className={dock ? "sm:col-span-2" : undefined}>
           <Input
             value={survey}
             disabled={!village}
@@ -149,17 +153,18 @@ function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[
             placeholder={surveys[0]?.name ?? "e.g. 245"}
             inputMode="text"
             autoComplete="off"
+            className="num"
           />
           <datalist id="survey-options">
             {surveys.map((s) => <option key={s.name} value={s.name} />)}
           </datalist>
         </Field>
       </div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className={cn("flex flex-col gap-3", !dock && "sm:flex-row sm:items-center sm:justify-between")}>
         <p className="text-xs text-muted-foreground">
-          Same as on the <Term id={state === "KA" ? "rtc" : "seven-twelve"} /> — include the Hissa (e.g. <span className="font-mono">1123/2</span>).
+          Same as on the <Term id={state === "KA" ? "rtc" : "seven-twelve"} /> — include the Hissa (e.g. <span className="num">1123/2</span>).
         </p>
-        <Button type="submit" size="lg" disabled={!canSubmit || loading}>
+        <Button type="submit" size="lg" disabled={loading} aria-disabled={!canSubmit} className={dock ? "h-12 w-full bg-brand-800 text-base hover:bg-brand-700" : undefined}>
           {loading ? <Loader2 className="animate-spin" /> : <Search />} {t("home.search")}
         </Button>
       </div>
@@ -168,7 +173,7 @@ function HierarchySearch({ packs, upcoming, onFound }: { packs: RulePackSummary[
   );
 }
 
-function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
+function UlpinSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; dock: boolean }) {
   const { t } = useI18n();
   const [value, setValue] = React.useState("");
   const [loading, setLoading] = React.useState(false);
@@ -178,7 +183,10 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!valid) return;
+    if (!valid) {
+      setError(t("home.ulpinHelp"));
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -194,7 +202,7 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
       <Label htmlFor="ulpin" className="flex items-center gap-1">
         {t("home.ulpinLabel")} — <Term id="ulpin" icon>Bhu-Aadhaar</Term>
       </Label>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className={cn("flex flex-col gap-3", !dock && "sm:flex-row")}>
         <div className="relative flex-1">
           <Input
             id="ulpin"
@@ -202,7 +210,7 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
             onChange={(e) => setValue(e.target.value.toUpperCase())}
             maxLength={20}
             placeholder="MH25PN0WGH1123"
-            className="h-12 font-mono text-lg tracking-[0.2em]"
+            className="num h-12 text-lg tracking-[0.18em]"
             autoComplete="off"
             spellCheck={false}
             aria-describedby="ulpin-help"
@@ -211,7 +219,7 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
             {norm.length}/14
           </span>
         </div>
-        <Button type="submit" size="lg" className="h-12" disabled={!valid || loading}>
+        <Button type="submit" size="lg" className={cn("h-12", dock && "w-full bg-brand-800 text-base hover:bg-brand-700")} disabled={loading} aria-disabled={!valid}>
           {loading ? <Loader2 className="animate-spin" /> : <Search />} {t("home.search")}
         </Button>
       </div>
@@ -220,7 +228,7 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
         {["MH25PN1HJW0245", "KA20BU1CDP0453"].map((u, i) => (
           <React.Fragment key={u}>
             {i > 0 && " or "}
-            <button type="button" className="font-mono text-brand-600 underline underline-offset-2" onClick={() => setValue(u)}>
+            <button type="button" className="num text-brand-600 underline underline-offset-2" onClick={() => setValue(u)}>
               {u}
             </button>
           </React.Fragment>
@@ -232,9 +240,9 @@ function UlpinSearch({ onFound }: { onFound: (r: LookupResponse) => void }) {
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className="space-y-1.5">
+    <div className={cn("space-y-1.5", className)}>
       <Label className="text-xs uppercase tracking-wide text-muted-foreground">{label}</Label>
       {children}
     </div>

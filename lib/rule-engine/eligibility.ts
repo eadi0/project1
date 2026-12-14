@@ -8,6 +8,8 @@ export interface Finding {
   category: RuleCategory;
   severity: Severity;
   title: Localized;
+  /** Short risk label for compact UI (falls back to title). */
+  badge: Localized;
   message: Localized;
   remedy?: Localized;
   legalRef: string;
@@ -54,6 +56,7 @@ export function evaluateEligibility(record: LandRecord, pack: RulePack, buyerPro
       category: rule.category,
       severity: rule.severity,
       title: rule.title,
+      badge: rule.badge ?? rule.title,
       message: rule.message,
       remedy: rule.remedy,
       legalRef: rule.legalRef,

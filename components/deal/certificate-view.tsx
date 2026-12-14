@@ -29,7 +29,7 @@ export function CertificateView({ orderId, certificate }: { orderId: string; cer
         </div>
         <VerdictBadge verdict={certificate.verdict} />
       </div>
-      <p className="mt-3 font-serif text-[15px] leading-relaxed text-brand-900">&ldquo;{certificate.opinion}&rdquo;</p>
+      <p className="mt-3 font-display text-[15px] leading-relaxed text-brand-900">&ldquo;{certificate.opinion}&rdquo;</p>
       <div className="mt-4 grid gap-3 border-t pt-3 text-xs sm:grid-cols-2">
         <div>
           <p className="font-semibold text-brand-700">{certificate.advocate.name}</p>

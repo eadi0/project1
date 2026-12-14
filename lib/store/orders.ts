@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import type {
+  AuditActor,
   ChecklistAnswer,
   ConsentRecord,
   Order,
@@ -16,7 +17,7 @@ import { CHECKLIST } from "@/lib/data/checklist";
 import { REQUIRED_CONSENT_IDS } from "@/lib/data/consent";
 import { advocateFor, surveyorFor } from "@/lib/data/partners";
 import { getRecordById } from "@/lib/data/land-records";
-import { PRICING } from "@/lib/rule-engine/cost";
+import { PRICING, WATCHDOG_ANNUAL_FEE } from "@/lib/rule-engine/cost";
 
 /**
  * Order repository.
@@ -37,6 +38,19 @@ export class OrderError extends Error {
 }
 
 const now = () => new Date().toISOString();
+
+/** Append-only audit trail (mirrors the production `audit_logs` table: INSERT-only, no UPDATE/DELETE). */
+function audit(order: Order, actor: AuditActor, action: string, detail = "") {
+  order.audit.push({ at: now(), actor, action, detail: detail.slice(0, 300) });
+}
+
+/** Back-fill fields added after an order was first stored (e.g. orders persisted by older builds). */
+function normalise(order: Order): Order {
+  order.escrow ??= null;
+  order.watchdog ??= null;
+  order.audit ??= [];
+  return order;
+}
 const newId = (prefix: string) => `${prefix}-${randomBytes(5).toString("hex").toUpperCase()}`;
 
 function emptyChecklist(): Order["checklist"] {
@@ -132,6 +146,8 @@ export interface CreateOrderInput {
   products: ProductCode[];
   buyer: { name: string; phone: string; email: string };
   consent: { purposes: string[]; declined: string[] };
+  /** Token amount the buyer parks in milestone escrow (0 / omitted = no escrow). */
+  escrowTokenAmount?: number;
 }
 
 export function createOrder(input: CreateOrderInput): Order {
@@ -172,7 +188,22 @@ export function createOrder(input: CreateOrderInput): Order {
     documents: [],
     registration: null,
     mutation: null,
+    escrow:
+      input.escrowTokenAmount && input.escrowTokenAmount > 0
+        ? {
+            tokenAmount: Math.round(input.escrowTokenAmount),
+            provider: "RBI-regulated escrow partner (sandbox)",
+            accountRef: newId("ESC"),
+            openedAt: now(),
+          }
+        : null,
+    watchdog: null,
+    audit: [],
   };
+  audit(order, "BUYER", "ORDER_CREATED", `${input.products.join(" + ")} · ₹${amount}`);
+  audit(order, "BUYER", "CONSENT_GRANTED", `${consent.noticeVersion}: ${consent.purposes.join(", ")}`);
+  if (order.escrow) audit(order, "SYSTEM", "ESCROW_OPENED", `${order.escrow.accountRef} · ₹${order.escrow.tokenAmount} locked`);
+  audit(order, "SYSTEM", "RECORDS_FETCHED", record.lastFetchedFrom);
   order.stages = recomputeStages(order);
   store.orders.set(order.id, order);
   return order;
@@ -180,12 +211,13 @@ export function createOrder(input: CreateOrderInput): Order {
 
 export function listOrders(): Order[] {
   seed();
-  return Array.from(store.orders.values()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return Array.from(store.orders.values()).map(normalise).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export function getOrder(id: string): Order | undefined {
   seed();
-  return store.orders.get(id);
+  const o = store.orders.get(id);
+  return o ? normalise(o) : undefined;
 }
 
 function mustGet(id: string): Order {
@@ -210,6 +242,7 @@ export function setChecklistAnswer(id: string, itemId: string, answer: Checklist
   if (order.certificate) throw new OrderError("Certificate already issued; the checklist is locked.", 409);
   if (!CHECKLIST.some((c) => c.id === itemId)) throw new OrderError("Unknown checklist item");
   order.checklist[itemId] = { answer, note: note.slice(0, 1000) };
+  audit(order, "ADVOCATE", "CHECKLIST_SET", `${itemId} = ${answer ?? "cleared"}`);
   return save(order);
 }
 
@@ -231,6 +264,8 @@ export function issueCertificate(id: string, opinion: string): Order {
   };
   const digest = sign(canonicalCertificatePayload(order, base));
   order.certificate = { ...base, digest, signatureAlgorithm: "HMAC-SHA256 platform seal + advocate eSign (CCA-licensed ESP)" };
+  audit(order, "ADVOCATE", "CERTIFICATE_ISSUED", `${base.certificateNo} · ${verdict} · sha256-hmac ${digest.slice(0, 12)}…`);
+  if (order.escrow && verdict === "CLEAR") audit(order, "SYSTEM", "ESCROW_GATE_UNLOCKED", "Gate 1 — title cleared");
   return save(order);
 }
 
@@ -238,6 +273,7 @@ export function submitSurvey(id: string, report: Omit<SurveyReport, "submittedAt
   const order = mustGet(id);
   if (!order.assignedSurveyor) throw new OrderError("This order has no survey component.", 409);
   order.survey = { ...report, submittedAt: now(), surveyor: order.assignedSurveyor };
+  audit(order, "SURVEYOR", "SURVEY_SUBMITTED", `${report.measuredAreaSqm} sq.m · encroachment ${report.encroachmentFound ? "found" : "none"}`);
   return save(order);
 }
 
@@ -246,6 +282,7 @@ export function addDocument(id: string, doc: Omit<UploadedDocument, "id" | "uplo
   assertConsentActive(order);
   if (order.documents.length >= 20) throw new OrderError("Document limit reached for this order", 409);
   order.documents.push({ ...doc, id: newId("doc"), uploadedAt: now() });
+  audit(order, doc.uploadedBy, "DOCUMENT_ADDED", `${doc.kind} · sha256 ${doc.sha256.slice(0, 12)}…`);
   return save(order);
 }
 
@@ -260,6 +297,8 @@ export function recordRegistration(id: string, reg: { documentNo: string; sro: s
     status: "APPLIED",
     updatedAt: now(),
   };
+  audit(order, "BUYER", "DEED_REGISTERED", `${reg.documentNo} at ${reg.sro}`);
+  if (order.escrow) audit(order, "SYSTEM", "ESCROW_GATE_UNLOCKED", "Gate 2 — deed registered");
   return save(order);
 }
 
@@ -272,6 +311,8 @@ export function updateMutation(id: string, update: { entryNumber?: string; statu
     status: update.status,
     updatedAt: now(),
   };
+  audit(order, "BUYER", "MUTATION_UPDATED", `${order.mutation.entryNumber}: ${update.status}`);
+  if (order.escrow && update.status === "CERTIFIED") audit(order, "SYSTEM", "ESCROW_RELEASED", "Gate 3 — mutation certified; funds released to seller");
   return save(order);
 }
 
@@ -280,10 +321,42 @@ export function withdrawConsent(id: string): Order {
   order.consent = { ...order.consent, withdrawnAt: now() };
   // DPDP Sec. 6(6): cease processing and erase personal documents unless retention is legally required.
   order.documents = order.documents.filter((d) => d.kind === "PROPERTY_DOCUMENT" && d.uploadedBy !== "BUYER");
+  audit(order, "BUYER", "CONSENT_WITHDRAWN", "Processing stopped; buyer documents erased");
+  return save(order);
+}
+
+export function setWatchdog(id: string, enabled: boolean): Order {
+  const order = mustGet(id);
+  if (enabled && !order.registration) throw new OrderError("The Land Watchdog starts after your sale deed is registered.", 409);
+  if (enabled) {
+    const since = new Date();
+    const renews = new Date(since);
+    renews.setFullYear(renews.getFullYear() + 1);
+    order.watchdog = {
+      enabled: true,
+      plan: "ANNUAL",
+      feePerYear: WATCHDOG_ANNUAL_FEE,
+      since: since.toISOString(),
+      renewsOn: renews.toISOString(),
+      monitors: ["Record of Rights mutations", "Sub-Registrar index (EC)", "e-Courts filings", "Encumbrance / bank charges"],
+    };
+  } else if (order.watchdog) {
+    order.watchdog = { ...order.watchdog, enabled: false };
+  }
+  audit(order, "BUYER", enabled ? "WATCHDOG_ON" : "WATCHDOG_OFF", enabled ? `₹${WATCHDOG_ANNUAL_FEE}/yr` : "");
   return save(order);
 }
 
 /* ───────────────────────────── demo seed ───────────────────────────── */
+
+const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString();
+
+/** Seed-only: give back-dated demo orders a plausible, ordered audit timeline. */
+function spreadAudit(order: Order, fromIso: string, toIso: string) {
+  const from = new Date(fromIso).getTime();
+  const step = (new Date(toIso).getTime() - from) / Math.max(1, order.audit.length - 1);
+  order.audit.forEach((e, i) => (e.at = new Date(from + i * step).toISOString()));
+}
 
 function seed() {
   if (store.seeded) return;
@@ -296,23 +369,34 @@ function seed() {
     products: ["TITLE_REPORT_30Y", "GROUND_SURVEY"],
     buyer: demoBuyer,
     consent: { purposes: all, declined: ["PRODUCT_UPDATES"] },
+    escrowTokenAmount: 500_000,
   });
-  a.createdAt = new Date(Date.now() - 3 * 86400000).toISOString();
-  a.checklist["owner-id-match"] = { answer: "PASS", note: "Aadhaar of Lata & Ganesh Sakhare verified against 7/12." };
-  a.checklist["chain-30y"] = { answer: "PASS", note: "Chain from 1989 traced; inheritance-based, no sale breaks." };
-  a.checklist["nil-ec"] = { answer: "PASS", note: "Index-II 1996–2026: no registered charge." };
-  a.checklist["mutation-certified"] = { answer: "FAIL", note: "Heirship Ferfar 9921 pending; 2 daughters to be added." };
+  a.createdAt = daysAgo(3);
+  setChecklistAnswer(a.id, "owner-id-match", "PASS", "Aadhaar of Lata & Ganesh Sakhare verified against 7/12.");
+  setChecklistAnswer(a.id, "chain-30y", "PASS", "Chain from 1989 traced; inheritance-based, no sale breaks.");
+  setChecklistAnswer(a.id, "nil-ec", "PASS", "Index-II 1996–2026: no registered charge.");
+  setChecklistAnswer(a.id, "mutation-certified", "FAIL", "Heirship Ferfar 9921 pending; 2 daughters to be added.");
   addDocument(a.id, { name: "7-12_Hinjewadi_245.pdf", kind: "PROPERTY_DOCUMENT", sizeBytes: 182_330, sha256: createHash("sha256").update("demo-a").digest("hex"), uploadedBy: "BUYER" });
+  spreadAudit(a, a.createdAt, daysAgo(1));
 
   const b = createOrder({
     recordId: "MH-PUN-HAV-WAGHOLI-1123-2",
     products: ["TITLE_REPORT_30Y"],
     buyer: { ...demoBuyer, name: "Arjun Mehta", email: "arjun.demo@example.com" },
     consent: { purposes: all, declined: [] },
+    escrowTokenAmount: 300_000,
   });
-  b.createdAt = new Date(Date.now() - 12 * 86400000).toISOString();
+  b.createdAt = daysAgo(12);
   for (const c of CHECKLIST) b.checklist[c.id] = { answer: c.id === "rera-check" ? "NA" : "PASS", note: "" };
+  audit(b, "ADVOCATE", "CHECKLIST_COMPLETED", "12/12 checks answered");
   issueCertificate(b.id, "Title of Suresh R. Pawar is clear and marketable. NA order and 30-year chain verified; no encumbrance or litigation found.");
-  recordRegistration(b.id, { documentNo: "HVL3-14522/2026", sro: "Sub-Registrar Haveli No. 3, Pune", registeredAt: new Date(Date.now() - 5 * 86400000).toISOString() });
+  // Re-seal the demo certificate with its historical issue date so the SLA reads as met.
+  const cert = b.certificate!;
+  const { digest: _d, signatureAlgorithm, ...rest } = cert;
+  void _d;
+  const backdated = { ...rest, issuedAt: daysAgo(8) };
+  b.certificate = { ...backdated, digest: sign(canonicalCertificatePayload(b, backdated)), signatureAlgorithm };
+  recordRegistration(b.id, { documentNo: "HVL3-14522/2026", sro: "Sub-Registrar Haveli No. 3, Pune", registeredAt: daysAgo(5) });
   updateMutation(b.id, { entryNumber: "Ferfar 24410", status: "NOTICE_ISSUED" });
+  spreadAudit(b, b.createdAt, daysAgo(2));
 }

@@ -100,7 +100,7 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-500">
             <Calculator className="size-4" /> {t("nav.calculator")}
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-brand-700 sm:text-4xl">{t("calc.title")}</h1>
+          <h1 className="mt-1 font-display text-3xl font-semibold text-brand-700 sm:text-4xl">{t("calc.title")}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("calc.subtitle")}</p>
         </div>
         {prefill.plotLabel && (

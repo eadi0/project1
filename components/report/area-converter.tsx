@@ -30,24 +30,36 @@ export function AreaConverter({ areaSqm, stateCode }: { areaSqm: number; stateCo
         {DISPLAY_UNITS.map((u) => {
           const v = convertArea(sqm, "sqm", u);
           return (
-            <button
-              type="button"
+            <div
               key={u}
-              onClick={() => {
-                setUnit(u);
-                setValue(v.toFixed(u === "sqft" ? 2 : 4));
-                setHighlight(u);
-              }}
               className={cn(
-                "rounded-lg border bg-card p-3 text-left transition hover:border-brand-300",
+                "relative rounded-lg border bg-card p-3 text-left transition hover:border-brand-300",
                 highlight === u && "border-brand-500 bg-brand-50 ring-1 ring-brand-500",
               )}
             >
               <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                {u === "guntha" ? <Term id="guntha">{AREA_UNITS[u].label}</Term> : AREA_UNITS[u].label}
+                {u === "guntha" ? (
+                  <Term id="guntha" className="relative z-10">
+                    {AREA_UNITS[u].label}
+                  </Term>
+                ) : (
+                  AREA_UNITS[u].label
+                )}
               </p>
-              <p className="num mt-1 text-lg font-semibold text-brand-700">{formatNumber(v, u === "sqft" ? 0 : 3)}</p>
-            </button>
+              {/* The stretched button makes the whole tile clickable without nesting the glossary button inside it. */}
+              <button
+                type="button"
+                onClick={() => {
+                  setUnit(u);
+                  setValue(v.toFixed(u === "sqft" ? 2 : 4));
+                  setHighlight(u);
+                }}
+                aria-label={`Convert from ${AREA_UNITS[u].label}`}
+                className="num mt-1 block text-lg font-semibold text-brand-700 after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring"
+              >
+                {formatNumber(v, u === "sqft" ? 0 : 3)}
+              </button>
+            </div>
           );
         })}
       </div>
