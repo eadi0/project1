@@ -1,0 +1,759 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "stateCode": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 2
+    },
+    "stateName": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mr": {
+          "type": "string"
+        },
+        "hi": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "en"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "effectiveFrom": {
+      "type": "string"
+    },
+    "lastReviewed": {
+      "type": "string"
+    },
+    "reviewedBy": {
+      "type": "string"
+    },
+    "launchCities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "terminology": {
+      "type": "object",
+      "properties": {
+        "recordOfRights": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        },
+        "mutation": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        },
+        "surveyNumberLabel": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        },
+        "circleRate": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        },
+        "encumbranceSource": {
+          "type": "string"
+        },
+        "landRecordsPortal": {
+          "type": "string"
+        },
+        "registrationPortal": {
+          "type": "string"
+        },
+        "municipalRecord": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        }
+      },
+      "required": [
+        "recordOfRights",
+        "mutation",
+        "surveyNumberLabel",
+        "circleRate",
+        "encumbranceSource",
+        "landRecordsPortal",
+        "registrationPortal",
+        "municipalRecord"
+      ]
+    },
+    "stampDuty": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "type": "string",
+          "const": "HIGHER_OF_CONSIDERATION_AND_CIRCLE_RATE"
+        },
+        "genderConcession": {
+          "type": "object",
+          "properties": {
+            "femaleSoleRebatePct": {
+              "type": "number",
+              "minimum": 0
+            },
+            "jointWithFemaleRebatePct": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mr": {
+                  "type": "string"
+                },
+                "hi": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "en"
+              ]
+            }
+          },
+          "required": [
+            "femaleSoleRebatePct",
+            "jointWithFemaleRebatePct",
+            "note"
+          ]
+        },
+        "registrationFee": {
+          "type": "object",
+          "properties": {
+            "ratePct": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cap": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "ratePct",
+            "cap",
+            "min"
+          ]
+        },
+        "documentHandlingCharges": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mutationFee": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "basis",
+        "genderConcession",
+        "registrationFee",
+        "documentHandlingCharges",
+        "mutationFee"
+      ]
+    },
+    "zones": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "district": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "localBody": {
+            "type": "string",
+            "enum": [
+              "MUNICIPAL_CORPORATION",
+              "MUNICIPAL_COUNCIL",
+              "GRAM_PANCHAYAT",
+              "PLANNING_AUTHORITY"
+            ]
+          },
+          "isRural": {
+            "type": "boolean"
+          },
+          "stampDutySlabs": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "upTo": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ratePct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 20
+                }
+              },
+              "required": [
+                "upTo",
+                "ratePct"
+              ]
+            }
+          },
+          "surcharges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mr": {
+                      "type": "string"
+                    },
+                    "hi": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "en"
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "DUTIABLE_VALUE",
+                    "STAMP_DUTY"
+                  ]
+                },
+                "ratePct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "basis",
+                "ratePct"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "district",
+          "city",
+          "localBody",
+          "isRural",
+          "stampDutySlabs",
+          "surcharges"
+        ]
+      }
+    },
+    "fragmentation": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "actName": {
+          "type": "string"
+        },
+        "standardAreaSqm": {
+          "type": "object",
+          "properties": {
+            "DRY": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "IRRIGATED": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "DRY",
+            "IRRIGATED"
+          ]
+        },
+        "note": {
+          "type": "object",
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mr": {
+              "type": "string"
+            },
+            "hi": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "en"
+          ]
+        }
+      },
+      "required": [
+        "enabled",
+        "actName",
+        "standardAreaSqm",
+        "note"
+      ]
+    },
+    "localAreaUnits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "label": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "sqm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "code",
+          "label",
+          "sqm"
+        ]
+      }
+    },
+    "rules": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "BUYER_ELIGIBILITY",
+              "LAND_USE",
+              "TENURE",
+              "TITLE",
+              "SURVEY",
+              "APPROVALS"
+            ]
+          },
+          "buyerProfiles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "RESIDENT_INDIAN",
+                "NON_FARMER",
+                "AGRICULTURIST",
+                "NRI_OCI"
+              ]
+            }
+          },
+          "when": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "ACTION",
+              "BLOCK"
+            ]
+          },
+          "title": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "remedy": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mr": {
+                "type": "string"
+              },
+              "hi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "en"
+            ]
+          },
+          "legalRef": {
+            "type": "string"
+          },
+          "glossary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "when",
+          "severity",
+          "title",
+          "message",
+          "legalRef"
+        ]
+      }
+    },
+    "disclaimers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mr": {
+            "type": "string"
+          },
+          "hi": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "en"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "stateCode",
+    "stateName",
+    "version",
+    "effectiveFrom",
+    "lastReviewed",
+    "reviewedBy",
+    "launchCities",
+    "terminology",
+    "stampDuty",
+    "zones",
+    "fragmentation",
+    "localAreaUnits",
+    "rules",
+    "disclaimers"
+  ],
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "not"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string",
+              "enum": [
+                "buyer.profile",
+                "land.class",
+                "land.planningZone",
+                "land.tenure",
+                "land.cultivation",
+                "land.areaSqm",
+                "land.khataType",
+                "land.isGrantedSCSTLand",
+                "land.acquisitionNotified",
+                "land.layoutApproved",
+                "land.reraRegistered",
+                "land.mapMatch",
+                "land.encumbranceCount",
+                "land.bankChargeCount",
+                "land.courtAttachmentCount",
+                "land.pendingMutationCount",
+                "land.pendingLitigationCount",
+                "land.ownerCount",
+                "land.belowStandardArea",
+                "land.zoneIsRural",
+                "land.titleChainGaps"
+              ]
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "eq",
+                "neq",
+                "in",
+                "nin",
+                "lt",
+                "lte",
+                "gt",
+                "gte",
+                "isTrue",
+                "isFalse",
+                "isNull"
+              ]
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "fact",
+            "op"
+          ]
+        }
+      ]
+    }
+  }
+}

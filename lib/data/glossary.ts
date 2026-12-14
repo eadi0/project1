@@ -1,0 +1,376 @@
+import type { Localized } from "@/lib/types/domain";
+
+export interface GlossaryTerm {
+  id: string;
+  term: Localized;
+  /** Also known as — local names, abbreviations. */
+  aka?: string;
+  states: Array<"MH" | "KA" | "ALL">;
+  short: Localized;
+  detail: Localized;
+  buyerTip?: Localized;
+}
+
+export const GLOSSARY: GlossaryTerm[] = [
+  {
+    id: "seven-twelve",
+    term: { en: "7/12 Extract (Satbara)", mr: "७/१२ उतारा (सातबारा)", hi: "7/12 उतारा (सातबारा)" },
+    aka: "Satbara Utara, Village Form VII & XII",
+    states: ["MH"],
+    short: {
+      en: "Maharashtra's land 'identity card' — shows who owns the land, its area and what it is used for.",
+      mr: "महाराष्ट्रातील जमिनीचे 'ओळखपत्र' — मालक कोण, क्षेत्र किती आणि वापर काय हे दाखवते.",
+      hi: "महाराष्ट्र में ज़मीन का 'पहचान पत्र' — मालिक कौन है, क्षेत्रफल कितना और उपयोग क्या है।",
+    },
+    detail: {
+      en: "Form VII lists the owner(s), area, tenure class and 'Other Rights' such as bank loans. Form XII records crops. It is a revenue record, not proof of title on its own — it must be read with the sale deeds.",
+      mr: "नमुना ७ मध्ये मालक, क्षेत्र, धारणा वर्ग आणि बँक कर्जासारखे 'इतर हक्क' असतात. नमुना १२ मध्ये पिकांची नोंद असते. हा महसूल अभिलेख आहे, केवळ यावरून मालकी सिद्ध होत नाही.",
+      hi: "फॉर्म VII में मालिक, क्षेत्रफल, धारणा वर्ग और बैंक ऋण जैसे 'अन्य अधिकार' होते हैं। फॉर्म XII में फसलें। यह राजस्व रिकॉर्ड है, अकेले स्वामित्व का प्रमाण नहीं।",
+    },
+    buyerTip: {
+      en: "Always download the digitally-signed 7/12 yourself — never rely on a photocopy from the seller.",
+      mr: "डिजिटल स्वाक्षरी असलेला ७/१२ स्वतः डाउनलोड करा — विक्रेत्याच्या झेरॉक्सवर विसंबू नका.",
+      hi: "डिजिटल हस्ताक्षरित 7/12 खुद डाउनलोड करें — विक्रेता की फोटोकॉपी पर भरोसा न करें।",
+    },
+  },
+  {
+    id: "ferfar",
+    term: { en: "Ferfar (Mutation Entry)", mr: "फेरफार", hi: "फेरफार (म्यूटेशन प्रविष्टि)" },
+    aka: "Form 6, Mutation register",
+    states: ["MH"],
+    short: {
+      en: "The register entry that explains every change in the 7/12 — a sale, an inheritance, a loan.",
+      mr: "७/१२ मधील प्रत्येक बदलाची (विक्री, वारसा, कर्ज) नोंद म्हणजे फेरफार.",
+      hi: "7/12 में हर बदलाव (बिक्री, विरासत, ऋण) की रजिस्टर प्रविष्टि।",
+    },
+    detail: {
+      en: "When land changes hands, the Talathi makes a Ferfar entry, issues a 15-day notice to interested parties, and the Circle Officer then certifies it. Pending or rejected Ferfars are warning signs.",
+      mr: "जमिनीचा व्यवहार झाल्यावर तलाठी फेरफार नोंदवतो, १५ दिवसांची नोटीस देतो आणि मंडळ अधिकारी ती प्रमाणित करतात. प्रलंबित किंवा नाकारलेला फेरफार धोक्याची सूचना आहे.",
+      hi: "ज़मीन का सौदा होने पर तलाठी फेरफार दर्ज करता है, 15 दिन का नोटिस देता है और सर्कल अधिकारी प्रमाणित करता है। लंबित या अस्वीकृत फेरफार चेतावनी है।",
+    },
+  },
+  {
+    id: "mutation",
+    term: { en: "Mutation (Khata / MR transfer)", mr: "म्युटेशन (नावे बदल)", hi: "म्यूटेशन (दाखिल-खारिज)" },
+    states: ["ALL"],
+    short: {
+      en: "Updating the government revenue record to show the new owner after a sale or inheritance.",
+      mr: "विक्री किंवा वारसानंतर शासकीय नोंदीत नवीन मालकाचे नाव लावणे.",
+      hi: "बिक्री या विरासत के बाद सरकारी राजस्व रिकॉर्ड में नए मालिक का नाम दर्ज करना।",
+    },
+    detail: {
+      en: "Registration at the Sub-Registrar transfers ownership; mutation updates the revenue record so that taxes, loans and future sales work smoothly. Buyers must follow up until the mutation is certified.",
+      mr: "दुय्यम निबंधकाकडे नोंदणीने मालकी हस्तांतरित होते; म्युटेशनमुळे महसूल नोंद अद्ययावत होते. प्रमाणित होईपर्यंत पाठपुरावा करा.",
+      hi: "उप-पंजीयक पर रजिस्ट्री से स्वामित्व बदलता है; म्यूटेशन से राजस्व रिकॉर्ड अपडेट होता है। प्रमाणित होने तक फॉलो-अप करें।",
+    },
+  },
+  {
+    id: "ulpin",
+    term: { en: "ULPIN (Bhu-Aadhaar)", mr: "ULPIN (भू-आधार)", hi: "ULPIN (भू-आधार)" },
+    aka: "Unique Land Parcel Identification Number",
+    states: ["ALL"],
+    short: {
+      en: "A 14-character unique ID for every land parcel in India — like Aadhaar, but for land.",
+      mr: "भारतातील प्रत्येक जमिनीच्या तुकड्यासाठी १४-अक्षरी अद्वितीय ओळख क्रमांक — जमिनीचे आधार.",
+      hi: "भारत में हर भूखंड के लिए 14-अक्षर की विशिष्ट पहचान — ज़मीन का आधार।",
+    },
+    detail: {
+      en: "ULPIN is generated from the parcel's geo-coordinates under the Digital India Land Records Modernisation Programme. It links the map, the Record of Rights and registration data.",
+      mr: "डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रमांतर्गत जमिनीच्या भू-निर्देशांकांवरून ULPIN तयार होतो. तो नकाशा, हक्क नोंद आणि नोंदणी जोडतो.",
+      hi: "डिजिटल इंडिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम के तहत भूखंड के भू-निर्देशांक से ULPIN बनता है। यह नक्शा, अधिकार अभिलेख और रजिस्ट्री को जोड़ता है।",
+    },
+  },
+  {
+    id: "encumbrance-certificate",
+    term: { en: "Encumbrance Certificate (EC)", mr: "बोजा प्रमाणपत्र (EC)", hi: "भार प्रमाणपत्र (EC)" },
+    aka: "Index-II search (MH), Form 15/16 (KA)",
+    states: ["ALL"],
+    short: {
+      en: "A list of every registered transaction on the property — sales, mortgages, leases — over a period.",
+      mr: "ठराविक कालावधीतील मालमत्तेवरील सर्व नोंदणीकृत व्यवहारांची (विक्री, गहाण, भाडेपट्टा) यादी.",
+      hi: "एक अवधि में संपत्ति पर हुए सभी पंजीकृत लेन-देन (बिक्री, बंधक, पट्टा) की सूची।",
+    },
+    detail: {
+      en: "A 'Nil EC' means no registered transaction was found. Banks and advocates look for 30 years. In Karnataka it comes from Kaveri (Form 15 = transactions, Form 16 = nil); in Maharashtra from an Index-II search at IGR.",
+      mr: "'निल EC' म्हणजे कोणताही नोंदणीकृत व्यवहार आढळला नाही. वकील ३० वर्षे तपासतात. कर्नाटकात कावेरीवरून, महाराष्ट्रात IGR इंडेक्स-II शोधातून मिळते.",
+      hi: "'निल EC' का अर्थ है कोई पंजीकृत लेन-देन नहीं मिला। वकील 30 वर्ष देखते हैं। कर्नाटक में कावेरी से, महाराष्ट्र में IGR इंडेक्स-II खोज से।",
+    },
+  },
+  {
+    id: "tukde-bandi",
+    term: { en: "Tukde Bandi (Fragmentation Act)", mr: "तुकडेबंदी कायदा", hi: "तुकड़ाबंदी कानून" },
+    states: ["MH"],
+    short: {
+      en: "Maharashtra law that stops farmland from being sold in pieces smaller than a minimum 'standard area'.",
+      mr: "शेतजमीन किमान 'प्रमाणभूत क्षेत्रा'पेक्षा लहान तुकड्यांत विकण्यास बंदी घालणारा महाराष्ट्र कायदा.",
+      hi: "महाराष्ट्र का कानून जो कृषि भूमि को न्यूनतम 'मानक क्षेत्र' से छोटे टुकड़ों में बेचने से रोकता है।",
+    },
+    detail: {
+      en: "Common trap: '1–5 guntha farm plots' sold near cities. Such fragments cannot be registered separately unless the land is in a development zone or the Collector regularises it.",
+      mr: "शहरांजवळ विकले जाणारे '१–५ गुंठे शेत प्लॉट' हा सामान्य सापळा आहे. विकास क्षेत्र किंवा जिल्हाधिकारी नियमितीकरणाशिवाय त्यांची स्वतंत्र नोंदणी होत नाही.",
+      hi: "शहरों के पास बेचे जाने वाले '1–5 गुंठा फार्म प्लॉट' आम जाल हैं। विकास क्षेत्र या कलेक्टर नियमितीकरण के बिना इनकी अलग रजिस्ट्री नहीं होती।",
+    },
+  },
+  {
+    id: "khata",
+    term: { en: "A-Khata / B-Khata", mr: "A-खाता / B-खाता", hi: "A-खाता / B-खाता" },
+    aka: "e-Khata (GBA / BBMP)",
+    states: ["KA"],
+    short: {
+      en: "Bengaluru's municipal property register. A-Khata = fully legal; B-Khata = taxed but not fully approved.",
+      mr: "बंगळुरूचे महानगरपालिका मालमत्ता रजिस्टर. A-खाता = पूर्ण कायदेशीर; B-खाता = कर भरला जातो पण पूर्ण मंजुरी नाही.",
+      hi: "बेंगलुरु का नगर संपत्ति रजिस्टर। A-खाता = पूरी तरह वैध; B-खाता = कर लिया जाता है पर पूरी स्वीकृति नहीं।",
+    },
+    detail: {
+      en: "B-Khata usually means an unapproved layout, no conversion, or a building violation. You may not get a building plan sanction, trade licence or home loan until it is upgraded to A-Khata.",
+      mr: "B-खाता म्हणजे बहुधा मंजूर नसलेला लेआउट, रूपांतरण नाही किंवा बांधकाम उल्लंघन. A-खाता होईपर्यंत नकाशा मंजुरी किंवा गृहकर्ज मिळणे कठीण.",
+      hi: "B-खाता का अर्थ अक्सर अस्वीकृत लेआउट, रूपांतरण नहीं, या निर्माण उल्लंघन। A-खाता होने तक नक्शा स्वीकृति या होम लोन कठिन।",
+    },
+  },
+  {
+    id: "rtc",
+    term: { en: "RTC / Pahani", mr: "RTC / पहाणी", hi: "RTC / पहानी" },
+    aka: "Record of Rights, Tenancy and Crops",
+    states: ["KA"],
+    short: {
+      en: "Karnataka's equivalent of the 7/12 — owner, area, land type and loans, from the Bhoomi portal.",
+      mr: "कर्नाटकातील ७/१२ समतुल्य — मालक, क्षेत्र, जमिनीचा प्रकार आणि कर्जे (भूमी पोर्टल).",
+      hi: "कर्नाटक का 7/12 जैसा रिकॉर्ड — मालिक, क्षेत्र, भूमि प्रकार और ऋण (भूमि पोर्टल)।",
+    },
+    detail: {
+      en: "Column 9 shows the owner, column 11 shows rights of others such as bank charges. If the land is converted, the RTC is closed and the record moves to the municipal Khata.",
+      mr: "स्तंभ ९ मध्ये मालक, स्तंभ ११ मध्ये बँक बोजा सारखे इतरांचे हक्क. रूपांतरणानंतर RTC बंद होऊन नोंद खात्यात जाते.",
+      hi: "कॉलम 9 में मालिक, कॉलम 11 में बैंक भार जैसे अन्य अधिकार। रूपांतरण के बाद RTC बंद होकर रिकॉर्ड खाते में जाता है।",
+    },
+  },
+  {
+    id: "na-conversion",
+    term: { en: "NA Conversion (Non-Agricultural)", mr: "बिगरशेती (NA) रूपांतरण", hi: "NA रूपांतरण (गैर-कृषि)" },
+    states: ["MH"],
+    short: {
+      en: "Official permission to use farmland for houses, shops or factories.",
+      mr: "शेतजमीन घर, दुकान किंवा कारखान्यासाठी वापरण्याची अधिकृत परवानगी.",
+      hi: "कृषि भूमि को घर, दुकान या कारखाने के लिए उपयोग करने की आधिकारिक अनुमति।",
+    },
+    detail: {
+      en: "In Maharashtra, land inside a Development / Regional Plan residential zone gets 'deemed' NA status once conversion tax is paid (MLRC Sec. 42B–42D). Outside such zones, Collector permission is still needed.",
+      mr: "महाराष्ट्रात विकास / प्रादेशिक आराखड्यातील निवासी क्षेत्रातील जमिनीला रूपांतरण कर भरल्यावर 'मानीव' NA दर्जा मिळतो. त्याबाहेर जिल्हाधिकारी परवानगी लागते.",
+      hi: "महाराष्ट्र में विकास / क्षेत्रीय योजना के आवासीय ज़ोन की भूमि को रूपांतरण कर देने पर 'डीम्ड' NA दर्जा मिलता है। बाहर कलेक्टर की अनुमति चाहिए।",
+    },
+  },
+  {
+    id: "dc-conversion",
+    term: { en: "DC Conversion", mr: "DC रूपांतरण", hi: "DC रूपांतरण" },
+    states: ["KA"],
+    short: {
+      en: "Karnataka's Deputy Commissioner order converting agricultural land for non-agricultural use.",
+      mr: "शेतजमीन बिगरशेती वापरासाठी रूपांतरित करणारा कर्नाटकातील उपायुक्तांचा आदेश.",
+      hi: "कृषि भूमि को गैर-कृषि उपयोग के लिए बदलने वाला कर्नाटक के उपायुक्त का आदेश।",
+    },
+    detail: {
+      en: "Granted under Section 95 of the Karnataka Land Revenue Act. Land conforming to the Master Plan qualifies for a simplified, time-bound process.",
+      mr: "कर्नाटक जमीन महसूल कायद्याच्या कलम ९५ अंतर्गत दिला जातो. मास्टर प्लॅनशी सुसंगत जमिनीसाठी सोपी प्रक्रिया आहे.",
+      hi: "कर्नाटक भूमि राजस्व अधिनियम की धारा 95 के तहत। मास्टर प्लान के अनुरूप भूमि के लिए सरल प्रक्रिया।",
+    },
+  },
+  {
+    id: "guntha",
+    term: { en: "Guntha / Gunta", mr: "गुंठा", hi: "गुंठा" },
+    states: ["MH", "KA"],
+    short: {
+      en: "Local land unit: 1 guntha = 1,089 sq. ft. (33 × 33 ft); 40 guntha = 1 acre.",
+      mr: "स्थानिक जमीन मोजमाप: १ गुंठा = १,०८९ चौ. फूट (३३ × ३३ फूट); ४० गुंठे = १ एकर.",
+      hi: "स्थानीय भूमि इकाई: 1 गुंठा = 1,089 वर्ग फुट (33 × 33 फुट); 40 गुंठा = 1 एकड़।",
+    },
+    detail: {
+      en: "Maharashtra's 7/12 writes area in Hectare.Are (e.g. 0.81.00 = 81 are = 2 acres). Karnataka RTCs write Acre-Gunta (e.g. 2-10).",
+      mr: "७/१२ मध्ये क्षेत्र हेक्टर.आर मध्ये लिहिले जाते (उदा. ०.८१.०० = ८१ आर = २ एकर). कर्नाटक RTC मध्ये एकर-गुंठा.",
+      hi: "7/12 में क्षेत्र हेक्टेयर.आर में (जैसे 0.81.00 = 81 आर = 2 एकड़)। कर्नाटक RTC में एकड़-गुंठा।",
+    },
+  },
+  {
+    id: "ready-reckoner",
+    term: { en: "Ready Reckoner / Guidance Value", mr: "रेडी रेकनर / मार्गदर्शक मूल्य", hi: "रेडी रेकनर / गाइडेंस वैल्यू (सर्किल रेट)" },
+    aka: "Circle rate, ASR",
+    states: ["ALL"],
+    short: {
+      en: "The minimum government value of land in an area. Stamp duty is charged on this or the deal price, whichever is higher.",
+      mr: "परिसरातील जमिनीचे किमान शासकीय मूल्य. मुद्रांक शुल्क याच्यावर किंवा व्यवहार किमतीवर (जे जास्त) आकारले जाते.",
+      hi: "क्षेत्र में भूमि का न्यूनतम सरकारी मूल्य। स्टांप शुल्क इस पर या सौदे की कीमत पर (जो अधिक हो) लगता है।",
+    },
+    detail: {
+      en: "Called Ready Reckoner (Annual Statement of Rates) in Maharashtra and Guidance Value in Karnataka. If you pay less than it, the seller can also be taxed on the difference.",
+      mr: "महाराष्ट्रात रेडी रेकनर (वार्षिक दर विवरणपत्र) आणि कर्नाटकात मार्गदर्शक मूल्य म्हणतात.",
+      hi: "महाराष्ट्र में रेडी रेकनर और कर्नाटक में गाइडेंस वैल्यू कहते हैं।",
+    },
+  },
+  {
+    id: "sro",
+    term: { en: "Sub-Registrar Office (SRO)", mr: "दुय्यम निबंधक कार्यालय", hi: "उप-पंजीयक कार्यालय (SRO)" },
+    states: ["ALL"],
+    short: {
+      en: "The government office where the sale deed is registered and stamp duty is paid.",
+      mr: "जिथे खरेदीखत नोंदवले जाते व मुद्रांक शुल्क भरले जाते ते शासकीय कार्यालय.",
+      hi: "सरकारी कार्यालय जहाँ बिक्री विलेख पंजीकृत होता है और स्टांप शुल्क भरा जाता है।",
+    },
+    detail: {
+      en: "Buyer, seller and two witnesses appear with ID; biometrics and photos are captured. Every land sale must be registered here.",
+      mr: "खरेदीदार, विक्रेता आणि दोन साक्षीदार ओळखपत्रासह हजर राहतात; बायोमेट्रिक व फोटो घेतले जातात.",
+      hi: "खरीदार, विक्रेता और दो गवाह पहचान-पत्र के साथ उपस्थित होते हैं; बायोमेट्रिक व फोटो लिए जाते हैं।",
+    },
+  },
+  {
+    id: "chain-of-title",
+    term: { en: "Chain of Title", mr: "मालकी साखळी", hi: "स्वामित्व श्रृंखला" },
+    states: ["ALL"],
+    short: {
+      en: "The unbroken sequence of owners and documents leading to the current seller — usually checked for 30 years.",
+      mr: "सध्याच्या विक्रेत्यापर्यंतच्या मालकांची व दस्तऐवजांची अखंड साखळी — सहसा ३० वर्षे तपासली जाते.",
+      hi: "वर्तमान विक्रेता तक मालिकों और दस्तावेज़ों का अटूट क्रम — आमतौर पर 30 वर्ष तक जांचा जाता है।",
+    },
+    detail: {
+      en: "Every link must be a registered document or a certified mutation. A missing link (e.g. an unregistered GPA sale) is a defect.",
+      mr: "प्रत्येक दुवा नोंदणीकृत दस्त किंवा प्रमाणित फेरफार असावा. गहाळ दुवा (उदा. नोंदणी नसलेला GPA व्यवहार) हा दोष आहे.",
+      hi: "हर कड़ी पंजीकृत दस्तावेज़ या प्रमाणित म्यूटेशन होनी चाहिए। गायब कड़ी (जैसे अपंजीकृत GPA बिक्री) दोष है।",
+    },
+  },
+  {
+    id: "bhu-naksha",
+    term: { en: "Bhu-Naksha (Cadastral Map)", mr: "भू-नकाशा", hi: "भू-नक्शा" },
+    states: ["ALL"],
+    short: {
+      en: "The official digital map showing each survey number's boundary.",
+      mr: "प्रत्येक सर्वे क्रमांकाची हद्द दाखवणारा अधिकृत डिजिटल नकाशा.",
+      hi: "हर सर्वे नंबर की सीमा दिखाने वाला आधिकारिक डिजिटल नक्शा।",
+    },
+    detail: {
+      en: "ZameenCheck compares the map area with the Record of Rights area. A large gap may mean encroachment or an incorrect sub-division.",
+      mr: "ZameenCheck नकाशातील क्षेत्र आणि हक्क नोंदीतील क्षेत्राची तुलना करते. मोठा फरक म्हणजे अतिक्रमण किंवा चुकीचे विभाजन असू शकते.",
+      hi: "ZameenCheck नक्शे और अधिकार अभिलेख के क्षेत्रफल की तुलना करता है। बड़ा अंतर अतिक्रमण या गलत उप-विभाजन हो सकता है।",
+    },
+  },
+  {
+    id: "mojani",
+    term: { en: "Mojani (Govt. Land Measurement)", mr: "मोजणी", hi: "मोजणी (सरकारी नाप)" },
+    aka: "11E sketch / Podi (KA)",
+    states: ["MH", "KA"],
+    short: {
+      en: "Official measurement of land boundaries by the Land Records department.",
+      mr: "भूमी अभिलेख विभागाकडून जमिनीच्या हद्दीची अधिकृत मोजणी.",
+      hi: "भूमि अभिलेख विभाग द्वारा भूमि सीमाओं का आधिकारिक माप।",
+    },
+    detail: {
+      en: "Book it online (e-Mojani in MH, 11E/podi in KA). Combine it with a private licensed survey to check encroachment before paying.",
+      mr: "ऑनलाइन नोंदणी करा (महाराष्ट्रात ई-मोजणी). पैसे देण्यापूर्वी खाजगी सर्वेक्षणासोबत करा.",
+      hi: "ऑनलाइन बुक करें (महाराष्ट्र में ई-मोजणी, कर्नाटक में 11E/पोडी)। भुगतान से पहले निजी सर्वे के साथ कराएं।",
+    },
+  },
+  {
+    id: "ptcl",
+    term: { en: "PTCL Act (Granted SC/ST land)", mr: "PTCL कायदा", hi: "PTCL अधिनियम" },
+    states: ["KA"],
+    short: {
+      en: "Karnataka law that bars the sale of land granted to SC/ST families without Government permission.",
+      mr: "अनुसूचित जाती/जमातीला दिलेली जमीन शासन परवानगीशिवाय विकण्यास बंदी घालणारा कर्नाटक कायदा.",
+      hi: "SC/ST परिवारों को दी गई भूमि को सरकारी अनुमति के बिना बेचने पर रोक लगाने वाला कर्नाटक कानून।",
+    },
+    detail: {
+      en: "Sales in breach are void and the land can be restored to the original grantee even decades later. Always check the grant history in the RTC and mutation records.",
+      mr: "उल्लंघन करून केलेली विक्री शून्य ठरते आणि अनेक दशकांनंतरही जमीन मूळ लाभार्थ्याला परत मिळू शकते.",
+      hi: "उल्लंघन में बिक्री शून्य है और दशकों बाद भी भूमि मूल आवंटी को लौटाई जा सकती है।",
+    },
+  },
+  {
+    id: "rera",
+    term: { en: "RERA Registration", mr: "रेरा नोंदणी", hi: "RERA पंजीकरण" },
+    states: ["ALL"],
+    short: {
+      en: "Mandatory registration of real-estate projects (incl. plotted layouts) with the state RERA authority.",
+      mr: "रिअल इस्टेट प्रकल्पांची (प्लॉटिंगसह) राज्य रेरा प्राधिकरणाकडे अनिवार्य नोंदणी.",
+      hi: "रियल-एस्टेट प्रोजेक्ट (प्लॉटेड लेआउट सहित) का राज्य RERA प्राधिकरण में अनिवार्य पंजीकरण।",
+    },
+    detail: {
+      en: "Applies when the land exceeds 500 sq. m or the project has more than 8 units/plots. Check the number on MahaRERA or K-RERA before paying a developer.",
+      mr: "५०० चौ.मी. पेक्षा जास्त किंवा ८ पेक्षा जास्त युनिट असल्यास लागू. पैसे देण्यापूर्वी महारेरा क्रमांक तपासा.",
+      hi: "500 वर्ग मीटर से अधिक या 8 से अधिक यूनिट होने पर लागू। डेवलपर को भुगतान से पहले नंबर जांचें।",
+    },
+  },
+  {
+    id: "layout-approval",
+    term: { en: "Layout Approval", mr: "लेआउट मंजुरी", hi: "लेआउट स्वीकृति" },
+    states: ["ALL"],
+    short: {
+      en: "Planning authority sanction for dividing land into plots with roads and open spaces.",
+      mr: "रस्ते व मोकळ्या जागांसह जमिनीचे प्लॉट पाडण्यास नियोजन प्राधिकरणाची मंजुरी.",
+      hi: "सड़कों और खुली जगहों के साथ भूमि को प्लॉटों में बांटने की योजना प्राधिकरण की स्वीकृति।",
+    },
+    detail: {
+      en: "PMC / PCMC / PMRDA in Pune; BDA / BMRDA / local planning authorities in Bengaluru. Without it, building permission and home loans are hard to get.",
+      mr: "पुण्यात PMC / PCMC / PMRDA; बंगळुरूमध्ये BDA / BMRDA. त्याशिवाय बांधकाम परवानगी व गृहकर्ज अवघड.",
+      hi: "पुणे में PMC / PCMC / PMRDA; बेंगलुरु में BDA / BMRDA। इसके बिना भवन अनुमति और होम लोन कठिन।",
+    },
+  },
+  {
+    id: "ecourts",
+    term: { en: "e-Courts Litigation Check", mr: "ई-कोर्ट्स खटला तपासणी", hi: "ई-कोर्ट्स मुकदमा जांच" },
+    states: ["ALL"],
+    short: {
+      en: "Searching civil courts, revenue courts and tribunals for any case involving the land or the seller.",
+      mr: "जमीन किंवा विक्रेत्याशी संबंधित खटल्यांसाठी दिवाणी व महसूल न्यायालयांचा शोध.",
+      hi: "भूमि या विक्रेता से जुड़े मामलों के लिए दीवानी, राजस्व अदालतों की खोज।",
+    },
+    detail: {
+      en: "Covers e-Courts services (district & High Court), revenue courts (Tehsildar, SDO, Collector) and DRT. A pending case binds the buyer (lis pendens).",
+      mr: "ई-कोर्ट्स (जिल्हा व उच्च न्यायालय), महसूल न्यायालये (तहसीलदार, उपविभागीय अधिकारी) आणि DRT यांचा समावेश.",
+      hi: "ई-कोर्ट्स (ज़िला व उच्च न्यायालय), राजस्व अदालतें (तहसीलदार, SDO) और DRT शामिल।",
+    },
+  },
+  {
+    id: "tds-194ia",
+    term: { en: "TDS under Section 194-IA", mr: "कलम १९४-IA अंतर्गत TDS", hi: "धारा 194-IA के तहत TDS" },
+    states: ["ALL"],
+    short: {
+      en: "If the property is worth ₹50 lakh or more, the buyer must deduct 1% tax from the seller's payment and deposit it.",
+      mr: "मालमत्ता ₹५० लाख किंवा अधिक असल्यास खरेदीदाराने विक्रेत्याच्या रकमेतून १% कर कापून भरावा.",
+      hi: "संपत्ति ₹50 लाख या अधिक हो तो खरीदार विक्रेता के भुगतान से 1% कर काटकर जमा करे।",
+    },
+    detail: {
+      en: "Deposit with Form 26QB within 30 days from the end of the month of payment, then give the seller Form 16B. Not an extra cost — it is part of the price withheld for the seller's tax.",
+      mr: "देयकाच्या महिन्याच्या शेवटापासून ३० दिवसांत फॉर्म २६QB ने भरा, विक्रेत्याला फॉर्म १६B द्या.",
+      hi: "भुगतान के महीने के अंत से 30 दिनों में फॉर्म 26QB से जमा करें, फिर विक्रेता को फॉर्म 16B दें।",
+    },
+  },
+  {
+    id: "dpdp",
+    term: { en: "DPDP Act 2023", mr: "DPDP कायदा २०२३", hi: "DPDP अधिनियम 2023" },
+    aka: "Digital Personal Data Protection Act",
+    states: ["ALL"],
+    short: {
+      en: "India's data-protection law — we need your clear consent before processing your ID or documents.",
+      mr: "भारताचा डेटा संरक्षण कायदा — आपले ओळखपत्र किंवा कागदपत्रे वापरण्यापूर्वी स्पष्ट संमती आवश्यक.",
+      hi: "भारत का डेटा संरक्षण कानून — आपके पहचान-पत्र या दस्तावेज़ प्रोसेस करने से पहले स्पष्ट सहमति ज़रूरी।",
+    },
+    detail: {
+      en: "You can see what we hold, correct it, withdraw consent or ask for erasure at any time from the Deal Tracker. Data is used only for the purposes you tick.",
+      mr: "आपण कधीही माहिती पाहू, दुरुस्त करू, संमती मागे घेऊ किंवा हटवण्यास सांगू शकता.",
+      hi: "आप कभी भी जानकारी देख, सुधार, सहमति वापस या मिटाने का अनुरोध कर सकते हैं।",
+    },
+  },
+  {
+    id: "empanelled-advocate",
+    term: { en: "Empanelled Advocate", mr: "पॅनेलवरील वकील", hi: "पैनल अधिवक्ता" },
+    states: ["ALL"],
+    short: {
+      en: "An independent, Bar Council-enrolled advocate on ZameenCheck's panel who personally signs your title report.",
+      mr: "ZameenCheck पॅनेलवरील स्वतंत्र, बार कौन्सिल नोंदणीकृत वकील जो आपला टायटल रिपोर्ट स्वतः स्वाक्षरी करतो.",
+      hi: "ZameenCheck पैनल पर स्वतंत्र, बार काउंसिल में नामांकित अधिवक्ता जो आपकी टाइटल रिपोर्ट पर स्वयं हस्ताक्षर करते हैं।",
+    },
+    detail: {
+      en: "ZameenCheck is a technology platform and does not practise law. Legal opinions are given by the advocate in their own name, consistent with Bar Council of India rules.",
+      mr: "ZameenCheck हे तंत्रज्ञान व्यासपीठ आहे, वकिली करत नाही. कायदेशीर मत वकील स्वतःच्या नावाने देतात.",
+      hi: "ZameenCheck एक तकनीकी मंच है, वकालत नहीं करता। कानूनी राय अधिवक्ता अपने नाम से देते हैं।",
+    },
+  },
+];
+
+export const GLOSSARY_BY_ID: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((g) => [g.id, g]));

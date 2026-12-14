@@ -1,0 +1,468 @@
+{
+  "$schema": "./rule-pack.schema.json",
+  "schemaVersion": "1.0",
+  "stateCode": "KA",
+  "stateName": { "en": "Karnataka", "mr": "कर्नाटक", "hi": "कर्नाटक" },
+  "version": "2026.2",
+  "effectiveFrom": "2026-04-01",
+  "lastReviewed": "2026-11-30",
+  "reviewedBy": "ZameenCheck Legal Content Desk (Bengaluru)",
+  "launchCities": ["Bengaluru"],
+  "terminology": {
+    "recordOfRights": { "en": "RTC / Pahani (Record of Rights, Tenancy & Crops)", "mr": "RTC / पहाणी (हक्क नोंद)", "hi": "RTC / पहानी (अधिकार अभिलेख)" },
+    "mutation": { "en": "Mutation Register (MR) entry", "mr": "म्युटेशन रजिस्टर (MR) नोंद", "hi": "म्यूटेशन रजिस्टर (MR) प्रविष्टि" },
+    "surveyNumberLabel": { "en": "Survey (Sy.) No.", "mr": "सर्वे क्र.", "hi": "सर्वे नं." },
+    "circleRate": { "en": "Guidance Value", "mr": "मार्गदर्शक मूल्य (Guidance Value)", "hi": "गाइडेंस वैल्यू (सरकारी मूल्य)" },
+    "encumbranceSource": "Kaveri 2.0 Online EC (Form 15 / 16)",
+    "landRecordsPortal": "Bhoomi (landrecords.karnataka.gov.in)",
+    "registrationPortal": "Kaveri 2.0 (kaveri.karnataka.gov.in)",
+    "municipalRecord": { "en": "e-Khata (A-Khata / B-Khata)", "mr": "ई-खाता (A / B खाता)", "hi": "ई-खाता (A / B खाता)" }
+  },
+  "stampDuty": {
+    "basis": "HIGHER_OF_CONSIDERATION_AND_CIRCLE_RATE",
+    "genderConcession": {
+      "femaleSoleRebatePct": 0,
+      "jointWithFemaleRebatePct": 0,
+      "note": {
+        "en": "Karnataka currently offers no stamp-duty concession based on the buyer's gender.",
+        "mr": "कर्नाटकात सध्या खरेदीदाराच्या लिंगावर आधारित मुद्रांक शुल्क सवलत नाही.",
+        "hi": "कर्नाटक में वर्तमान में खरीदार के लिंग के आधार पर स्टांप शुल्क छूट नहीं है।"
+      }
+    },
+    "registrationFee": { "ratePct": 2, "cap": null, "min": 200 },
+    "documentHandlingCharges": 1000,
+    "mutationFee": 1500
+  },
+  "zones": [
+    {
+      "id": "KA-BLR-GBA",
+      "name": { "en": "Greater Bengaluru Authority (ex-BBMP) limits", "mr": "बृहत बंगळुरू प्राधिकरण (पूर्वी BBMP)", "hi": "ग्रेटर बेंगलुरु प्राधिकरण (पूर्व BBMP)" },
+      "district": "Bengaluru Urban",
+      "city": "Bengaluru",
+      "localBody": "MUNICIPAL_CORPORATION",
+      "isRural": false,
+      "stampDutySlabs": [
+        { "upTo": 2000000, "ratePct": 2 },
+        { "upTo": 4500000, "ratePct": 3 },
+        { "upTo": null, "ratePct": 5 }
+      ],
+      "surcharges": [
+        { "id": "cess", "label": { "en": "Cess (10% of stamp duty)", "mr": "उपकर (मुद्रांक शुल्काच्या १०%)", "hi": "उपकर (स्टांप शुल्क का 10%)" }, "basis": "STAMP_DUTY", "ratePct": 10 },
+        { "id": "surcharge", "label": { "en": "Urban Surcharge (2% of stamp duty)", "mr": "शहरी अधिभार (मुद्रांक शुल्काच्या २%)", "hi": "शहरी अधिभार (स्टांप शुल्क का 2%)" }, "basis": "STAMP_DUTY", "ratePct": 2 }
+      ]
+    },
+    {
+      "id": "KA-BLR-CMC",
+      "name": { "en": "City / Town Municipal Councils (Anekal, Chandapura, Devanahalli)", "mr": "नगर परिषद (अनेकल, चंदापुरा, देवनहळ्ळी)", "hi": "नगर परिषद (अनेकल, चंदापुरा, देवनहल्ली)" },
+      "district": "Bengaluru Urban",
+      "city": "Bengaluru",
+      "localBody": "MUNICIPAL_COUNCIL",
+      "isRural": false,
+      "stampDutySlabs": [
+        { "upTo": 2000000, "ratePct": 2 },
+        { "upTo": 4500000, "ratePct": 3 },
+        { "upTo": null, "ratePct": 5 }
+      ],
+      "surcharges": [
+        { "id": "cess", "label": { "en": "Cess (10% of stamp duty)", "mr": "उपकर (मुद्रांक शुल्काच्या १०%)", "hi": "उपकर (स्टांप शुल्क का 10%)" }, "basis": "STAMP_DUTY", "ratePct": 10 },
+        { "id": "surcharge", "label": { "en": "Surcharge (3% of stamp duty)", "mr": "अधिभार (मुद्रांक शुल्काच्या ३%)", "hi": "अधिभार (स्टांप शुल्क का 3%)" }, "basis": "STAMP_DUTY", "ratePct": 3 }
+      ]
+    },
+    {
+      "id": "KA-BLR-GP",
+      "name": { "en": "Gram Panchayat villages (BMRDA / Bengaluru Rural)", "mr": "ग्रामपंचायत गावे (BMRDA / बंगळुरू ग्रामीण)", "hi": "ग्राम पंचायत गांव (BMRDA / बेंगलुरु ग्रामीण)" },
+      "district": "Bengaluru Rural",
+      "city": "Bengaluru",
+      "localBody": "GRAM_PANCHAYAT",
+      "isRural": true,
+      "stampDutySlabs": [
+        { "upTo": 2000000, "ratePct": 2 },
+        { "upTo": 4500000, "ratePct": 3 },
+        { "upTo": null, "ratePct": 5 }
+      ],
+      "surcharges": [
+        { "id": "cess", "label": { "en": "Cess (10% of stamp duty)", "mr": "उपकर (मुद्रांक शुल्काच्या १०%)", "hi": "उपकर (स्टांप शुल्क का 10%)" }, "basis": "STAMP_DUTY", "ratePct": 10 },
+        { "id": "surcharge", "label": { "en": "Rural Surcharge (3% of stamp duty)", "mr": "ग्रामीण अधिभार (मुद्रांक शुल्काच्या ३%)", "hi": "ग्रामीण अधिभार (स्टांप शुल्क का 3%)" }, "basis": "STAMP_DUTY", "ratePct": 3 }
+      ]
+    }
+  ],
+  "fragmentation": {
+    "enabled": false,
+    "actName": "Karnataka Prevention of Fragmentation and Consolidation of Holdings Act, 1966 (repealed)",
+    "standardAreaSqm": { "DRY": 1, "IRRIGATED": 1 },
+    "note": {
+      "en": "Karnataka has no fragmentation (minimum-area) restriction on agricultural sales.",
+      "mr": "कर्नाटकात शेतजमीन विक्रीवर तुकडेबंदी (किमान क्षेत्र) निर्बंध नाही.",
+      "hi": "कर्नाटक में कृषि भूमि बिक्री पर तुकड़ाबंदी (न्यूनतम क्षेत्र) प्रतिबंध नहीं है।"
+    }
+  },
+  "localAreaUnits": [
+    { "code": "guntha", "label": { "en": "Gunta", "mr": "गुंठा", "hi": "गुंठा" }, "sqm": 101.17 },
+    { "code": "cent", "label": { "en": "Cent", "mr": "सेंट", "hi": "सेंट" }, "sqm": 40.4686 }
+  ],
+  "rules": [
+    {
+      "id": "KA-NRI-AGRI-001",
+      "category": "BUYER_ELIGIBILITY",
+      "buyerProfiles": ["NRI_OCI"],
+      "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
+      "severity": "BLOCK",
+      "title": { "en": "NRIs / OCIs cannot buy agricultural land", "mr": "अनिवासी भारतीय / OCI शेतजमीन खरेदी करू शकत नाहीत", "hi": "NRI / OCI कृषि भूमि नहीं खरीद सकते" },
+      "message": {
+        "en": "Under FEMA, an NRI or OCI cardholder cannot purchase agricultural land, plantation property or a farmhouse anywhere in India — Karnataka's 2020 liberalisation does not change this.",
+        "mr": "FEMA अंतर्गत NRI / OCI भारतात कुठेही शेतजमीन, मळा किंवा फार्महाऊस खरेदी करू शकत नाहीत — कर्नाटकातील २०२० च्या सुधारणांनी यात बदल होत नाही.",
+        "hi": "FEMA के तहत NRI / OCI भारत में कहीं भी कृषि भूमि, बागान या फार्महाउस नहीं खरीद सकते — कर्नाटक का 2020 का उदारीकरण इसे नहीं बदलता।"
+      },
+      "remedy": {
+        "en": "Do not pay any token. Look for a DC-converted plot with an A-Khata instead.",
+        "mr": "कोणतीही इसार रक्कम देऊ नका. त्याऐवजी DC-रूपांतरित, A-खाता प्लॉट पाहा.",
+        "hi": "कोई टोकन न दें। इसके बजाय DC-परिवर्तित, A-खाता प्लॉट देखें।"
+      },
+      "legalRef": "FEMA 1999 r/w FEM (Non-Debt Instruments) Rules, 2019",
+      "glossary": ["dc-conversion", "khata"]
+    },
+    {
+      "id": "KA-NRI-NA-002",
+      "category": "BUYER_ELIGIBILITY",
+      "buyerProfiles": ["NRI_OCI"],
+      "when": { "fact": "land.class", "op": "neq", "value": "AGRICULTURAL" },
+      "severity": "PASS",
+      "title": { "en": "NRI / OCI may buy this converted property", "mr": "NRI / OCI ही रूपांतरित मालमत्ता खरेदी करू शकतात", "hi": "NRI / OCI यह परिवर्तित संपत्ति खरीद सकते हैं" },
+      "message": {
+        "en": "Converted (non-agricultural) residential or commercial property is permitted. Pay through NRE / NRO / FCNR accounts only.",
+        "mr": "रूपांतरित निवासी / व्यावसायिक मालमत्ता खरेदीस परवानगी आहे. फक्त NRE / NRO / FCNR खात्यातून पैसे द्या.",
+        "hi": "परिवर्तित आवासीय / व्यावसायिक संपत्ति की अनुमति है। भुगतान केवल NRE / NRO / FCNR खाते से करें।"
+      },
+      "legalRef": "FEM (Non-Debt Instruments) Rules, 2019"
+    },
+    {
+      "id": "KA-OPEN-AGRI-003",
+      "category": "BUYER_ELIGIBILITY",
+      "buyerProfiles": ["NON_FARMER", "RESIDENT_INDIAN"],
+      "when": {
+        "all": [
+          { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
+          { "fact": "land.isGrantedSCSTLand", "op": "isFalse" }
+        ]
+      },
+      "severity": "PASS",
+      "title": { "en": "Non-agriculturists may buy farmland in Karnataka", "mr": "कर्नाटकात बिगरशेतकरी शेतजमीन खरेदी करू शकतात", "hi": "कर्नाटक में गैर-किसान कृषि भूमि खरीद सकते हैं" },
+      "message": {
+        "en": "Since the 2020 amendment removed Sections 79A and 79B, any resident Indian can buy agricultural land, within the land-ceiling limits. You still cannot build a house on it until it is converted.",
+        "mr": "२०२० च्या सुधारणेने कलम ७९अ व ७९ब रद्द झाल्याने कोणताही निवासी भारतीय कमाल धारणा मर्यादेत शेतजमीन खरेदी करू शकतो. मात्र रूपांतरणाशिवाय घर बांधता येत नाही.",
+        "hi": "2020 संशोधन से धारा 79A व 79B हटने के बाद कोई भी निवासी भारतीय सीलिंग सीमा के भीतर कृषि भूमि खरीद सकता है। परिवर्तन के बिना घर नहीं बना सकते।"
+      },
+      "remedy": {
+        "en": "If you plan to build, budget for DC conversion under Sec. 95 before you sign.",
+        "mr": "बांधकाम करायचे असल्यास कलम ९५ अंतर्गत रूपांतरणाचा खर्च आधीच धरा.",
+        "hi": "निर्माण की योजना हो तो धारा 95 के तहत रूपांतरण का खर्च पहले से जोड़ें।"
+      },
+      "legalRef": "Karnataka Land Reforms (Amendment) Act, 2020; Sec. 63 (ceiling), Karnataka Land Reforms Act, 1961",
+      "glossary": ["dc-conversion", "rtc"]
+    },
+    {
+      "id": "KA-AGRI-ELIGIBLE-004",
+      "category": "BUYER_ELIGIBILITY",
+      "buyerProfiles": ["AGRICULTURIST"],
+      "when": { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
+      "severity": "PASS",
+      "title": { "en": "Eligible to buy agricultural land", "mr": "शेतजमीन खरेदीस पात्र", "hi": "कृषि भूमि खरीदने योग्य" },
+      "message": {
+        "en": "Agriculturists can buy agricultural land in Karnataka within the ceiling limits.",
+        "mr": "शेतकरी कमाल धारणा मर्यादेत कर्नाटकात शेतजमीन खरेदी करू शकतात.",
+        "hi": "किसान सीलिंग सीमा के भीतर कर्नाटक में कृषि भूमि खरीद सकते हैं।"
+      },
+      "legalRef": "Sec. 63, Karnataka Land Reforms Act, 1961"
+    },
+    {
+      "id": "KA-PTCL-005",
+      "category": "TENURE",
+      "when": { "fact": "land.isGrantedSCSTLand", "op": "isTrue" },
+      "severity": "BLOCK",
+      "title": { "en": "PTCL: SC/ST granted land — transfer prohibited", "mr": "PTCL: अनुसूचित जाती/जमातीला दिलेली जमीन — हस्तांतरण प्रतिबंधित", "hi": "PTCL: SC/ST को दी गई भूमि — हस्तांतरण वर्जित" },
+      "message": {
+        "en": "This land was granted to a Scheduled Caste / Scheduled Tribe family. Any sale without prior Government permission is void, and the land can be restored to the original grantee even years later.",
+        "mr": "ही जमीन अनुसूचित जाती / जमातीच्या कुटुंबाला दिलेली आहे. शासनाच्या पूर्वपरवानगीशिवाय विक्री अवैध असून अनेक वर्षांनंतरही जमीन मूळ लाभार्थ्याला परत दिली जाऊ शकते.",
+        "hi": "यह भूमि SC/ST परिवार को आवंटित की गई थी। सरकार की पूर्व अनुमति के बिना बिक्री शून्य है और वर्षों बाद भी भूमि मूल आवंटी को लौटाई जा सकती है।"
+      },
+      "remedy": {
+        "en": "Walk away unless the seller produces a Government sale-permission order under Sec. 4(2) of the PTCL Act.",
+        "mr": "PTCL कायद्याच्या कलम ४(२) अंतर्गत शासकीय परवानगी आदेश नसल्यास व्यवहार करू नका.",
+        "hi": "PTCL अधिनियम की धारा 4(2) के तहत सरकारी अनुमति आदेश न हो तो सौदा न करें।"
+      },
+      "legalRef": "Sec. 4, Karnataka SC & ST (Prohibition of Transfer of Certain Lands) Act, 1978",
+      "glossary": ["ptcl"]
+    },
+    {
+      "id": "KA-GRANT-006",
+      "category": "TENURE",
+      "when": {
+        "all": [
+          { "fact": "land.tenure", "op": "eq", "value": "GOVT_GRANTED" },
+          { "fact": "land.isGrantedSCSTLand", "op": "isFalse" }
+        ]
+      },
+      "severity": "BLOCK",
+      "title": { "en": "Government-granted land with non-alienation clause", "mr": "हस्तांतरण बंदी असलेली शासकीय अनुदानित जमीन", "hi": "अहस्तांतरण शर्त वाली सरकारी अनुदानित भूमि" },
+      "message": {
+        "en": "Granted (darkhast) land usually cannot be sold for 15 years, and only with the Deputy Commissioner's permission after that.",
+        "mr": "दरखास्त जमीन सहसा १५ वर्षे विकता येत नाही, त्यानंतरही उपायुक्तांच्या परवानगीनेच.",
+        "hi": "दरखास्त भूमि आमतौर पर 15 वर्षों तक नहीं बेची जा सकती, उसके बाद भी केवल उपायुक्त की अनुमति से।"
+      },
+      "legalRef": "Karnataka Land Grant Rules, 1969 (Rule 9)"
+    },
+    {
+      "id": "KA-REVENUE-SITE-007",
+      "category": "LAND_USE",
+      "when": {
+        "all": [
+          { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
+          { "fact": "land.khataType", "op": "eq", "value": "B_KHATA" }
+        ]
+      },
+      "severity": "BLOCK",
+      "title": { "en": "Revenue site on unconverted farmland", "mr": "रूपांतरण न झालेल्या शेतजमिनीवरील 'रेव्हेन्यू साइट'", "hi": "बिना परिवर्तन वाली कृषि भूमि पर 'रेवेन्यू साइट'" },
+      "message": {
+        "en": "This 'site' has been carved out of agricultural land that was never converted. It has only a B-Khata, cannot get a building plan, and banks will not lend against it.",
+        "mr": "ही 'साइट' रूपांतरण न झालेल्या शेतजमिनीतून पाडली आहे. फक्त B-खाता आहे, बांधकाम नकाशा मंजूर होत नाही आणि बँका कर्ज देत नाहीत.",
+        "hi": "यह 'साइट' बिना परिवर्तन वाली कृषि भूमि से काटी गई है। केवल B-खाता है, भवन नक्शा पास नहीं होता और बैंक ऋण नहीं देते।"
+      },
+      "remedy": {
+        "en": "Do not pay a token. Ask for the DC conversion order and an approved layout plan first.",
+        "mr": "इसार देऊ नका. आधी DC रूपांतरण आदेश व मंजूर लेआउट मागा.",
+        "hi": "टोकन न दें। पहले DC रूपांतरण आदेश और स्वीकृत लेआउट मांगें।"
+      },
+      "legalRef": "Sec. 95, Karnataka Land Revenue Act, 1964; Karnataka Town & Country Planning Act, 1961",
+      "glossary": ["khata", "dc-conversion"]
+    },
+    {
+      "id": "KA-BKHATA-008",
+      "category": "APPROVALS",
+      "when": {
+        "all": [
+          { "fact": "land.class", "op": "neq", "value": "AGRICULTURAL" },
+          { "fact": "land.khataType", "op": "eq", "value": "B_KHATA" }
+        ]
+      },
+      "severity": "ACTION",
+      "title": { "en": "B-Khata property", "mr": "B-खाता मालमत्ता", "hi": "B-खाता संपत्ति" },
+      "message": {
+        "en": "The property is on the B-register — tax is collected but the layout or building is not fully approved. Home loans and building plan sanction are difficult until it moves to A-Khata.",
+        "mr": "मालमत्ता B-रजिस्टरवर आहे — कर घेतला जातो पण मंजुरी पूर्ण नाही. A-खाता होईपर्यंत गृहकर्ज व नकाशा मंजुरी अवघड आहे.",
+        "hi": "संपत्ति B-रजिस्टर पर है — कर लिया जाता है पर स्वीकृति पूरी नहीं। A-खाता होने तक होम लोन और नक्शा स्वीकृति कठिन है।"
+      },
+      "remedy": {
+        "en": "Negotiate the price down or make the sale conditional on the seller completing B-to-A Khata conversion under the GBA scheme.",
+        "mr": "किंमत कमी करा किंवा विक्रेत्याने GBA योजनेत B ते A खाता रूपांतरण पूर्ण करावे अशी अट घाला.",
+        "hi": "कीमत कम कराएं या शर्त रखें कि विक्रेता GBA योजना में B से A खाता रूपांतरण पूरा करे।"
+      },
+      "legalRef": "Greater Bengaluru Governance Act, 2024; BBMP / GBA e-Khata Rules",
+      "glossary": ["khata"]
+    },
+    {
+      "id": "KA-CONVERSION-009",
+      "category": "LAND_USE",
+      "buyerProfiles": ["NON_FARMER", "RESIDENT_INDIAN", "AGRICULTURIST"],
+      "when": {
+        "all": [
+          { "fact": "land.class", "op": "eq", "value": "AGRICULTURAL" },
+          { "fact": "land.planningZone", "op": "in", "value": ["RESIDENTIAL", "COMMERCIAL", "INDUSTRIAL"] }
+        ]
+      },
+      "severity": "ACTION",
+      "title": { "en": "Conversion needed before you build", "mr": "बांधकामापूर्वी रूपांतरण आवश्यक", "hi": "निर्माण से पहले रूपांतरण आवश्यक" },
+      "message": {
+        "en": "The land is in a residential/commercial zone of the Master Plan, so it qualifies for the simplified (deemed) conversion under Sec. 95 — but the conversion order must be in hand before construction.",
+        "mr": "जमीन मास्टर प्लॅनच्या निवासी/व्यावसायिक क्षेत्रात असल्याने कलम ९५ अंतर्गत सोप्या (मानीव) रूपांतरणास पात्र आहे — पण बांधकामापूर्वी आदेश हवा.",
+        "hi": "भूमि मास्टर प्लान के आवासीय/व्यावसायिक क्षेत्र में है, इसलिए धारा 95 के तहत सरल (डीम्ड) रूपांतरण के योग्य है — पर निर्माण से पहले आदेश ज़रूरी है।"
+      },
+      "legalRef": "Sec. 95, Karnataka Land Revenue Act, 1964 (as amended)",
+      "glossary": ["dc-conversion"]
+    },
+    {
+      "id": "KA-BANK-010",
+      "category": "TITLE",
+      "when": { "fact": "land.bankChargeCount", "op": "gt", "value": 0 },
+      "severity": "ACTION",
+      "title": { "en": "Bank charge shown in RTC / EC", "mr": "RTC / EC मध्ये बँकेचा बोजा", "hi": "RTC / EC में बैंक का भार" },
+      "message": {
+        "en": "A loan is secured on this land (column 11 of the RTC / mortgage entry in the EC). The charge must be released before or at registration.",
+        "mr": "या जमिनीवर कर्जाचा बोजा आहे (RTC स्तंभ ११ / EC मधील गहाण नोंद). नोंदणीपूर्वी बोजा सोडवणे आवश्यक.",
+        "hi": "इस भूमि पर ऋण का भार है (RTC कॉलम 11 / EC में बंधक प्रविष्टि)। रजिस्ट्री से पहले भार हटना चाहिए।"
+      },
+      "remedy": {
+        "en": "Pay the bank directly from your consideration and collect the release deed and the original title documents from the bank.",
+        "mr": "विक्री रकमेतून थेट बँकेला पैसे द्या आणि बोजा मुक्ती दस्त व मूळ कागदपत्रे घ्या.",
+        "hi": "बिक्री राशि से सीधे बैंक को भुगतान करें और रिलीज़ डीड व मूल दस्तावेज़ लें।"
+      },
+      "legalRef": "Sec. 58, Transfer of Property Act, 1882",
+      "glossary": ["encumbrance-certificate", "rtc"]
+    },
+    {
+      "id": "KA-ATTACH-011",
+      "category": "TITLE",
+      "when": { "fact": "land.courtAttachmentCount", "op": "gt", "value": 0 },
+      "severity": "BLOCK",
+      "title": { "en": "Court / Government attachment on record", "mr": "न्यायालय / शासन जप्तीची नोंद", "hi": "अदालत / सरकार की कुर्की दर्ज" },
+      "message": {
+        "en": "The land is under attachment. A sale during attachment is void against the attaching creditor.",
+        "mr": "जमीन जप्तीखाली आहे. जप्ती असताना केलेली विक्री अवैध ठरते.",
+        "hi": "भूमि कुर्की के अधीन है। कुर्की के दौरान बिक्री अमान्य है।"
+      },
+      "legalRef": "Sec. 64, Code of Civil Procedure, 1908"
+    },
+    {
+      "id": "KA-MUTATION-012",
+      "category": "TITLE",
+      "when": { "fact": "land.pendingMutationCount", "op": "gt", "value": 0 },
+      "severity": "ACTION",
+      "title": { "en": "Pending Mutation Register (MR) entry", "mr": "प्रलंबित MR नोंद", "hi": "लंबित MR प्रविष्टि" },
+      "message": {
+        "en": "A mutation is pending (often an inheritance or partition). The RTC may not yet show every person who must sign the sale deed.",
+        "mr": "एक म्युटेशन प्रलंबित आहे (बहुधा वारसा किंवा वाटणी). खरेदीखतावर सही करावी लागणारी सर्व नावे RTC वर अजून नसतील.",
+        "hi": "एक म्यूटेशन लंबित है (अक्सर विरासत या बंटवारा)। RTC पर अभी सभी हस्ताक्षरकर्ता नहीं दिख सकते।"
+      },
+      "remedy": {
+        "en": "Insist on a family tree (vamshavruksha) certificate and make every heir a signatory.",
+        "mr": "वंशवृक्ष प्रमाणपत्र मागा व सर्व वारसांना सही करायला लावा.",
+        "hi": "वंशवृक्ष प्रमाणपत्र मांगें और सभी वारिसों से हस्ताक्षर कराएं।"
+      },
+      "legalRef": "Sec. 128–129, Karnataka Land Revenue Act, 1964",
+      "glossary": ["mutation"]
+    },
+    {
+      "id": "KA-LITIGATION-013",
+      "category": "TITLE",
+      "when": { "fact": "land.pendingLitigationCount", "op": "gt", "value": 0 },
+      "severity": "BLOCK",
+      "title": { "en": "Pending litigation found", "mr": "प्रलंबित खटला आढळला", "hi": "लंबित मुकदमा मिला" },
+      "message": {
+        "en": "A civil or revenue case concerning this land is pending. You would be bound by its outcome (lis pendens).",
+        "mr": "या जमिनीबाबत खटला प्रलंबित आहे. त्याचा निकाल आपल्यावर बंधनकारक राहील.",
+        "hi": "इस भूमि पर मुकदमा लंबित है। इसका परिणाम आप पर लागू होगा।"
+      },
+      "legalRef": "Sec. 52, Transfer of Property Act, 1882",
+      "glossary": ["ecourts"]
+    },
+    {
+      "id": "KA-ACQUISITION-014",
+      "category": "APPROVALS",
+      "when": { "fact": "land.acquisitionNotified", "op": "isTrue" },
+      "severity": "BLOCK",
+      "title": { "en": "BDA / KIADB / NHAI acquisition notified", "mr": "BDA / KIADB / NHAI संपादन अधिसूचित", "hi": "BDA / KIADB / NHAI अधिग्रहण अधिसूचित" },
+      "message": {
+        "en": "An acquisition notification (e.g. Peripheral Ring Road, KIADB industrial area) covers this survey number.",
+        "mr": "या सर्वे क्रमांकावर संपादन अधिसूचना (उदा. पेरिफेरल रिंग रोड, KIADB) आहे.",
+        "hi": "इस सर्वे नंबर पर अधिग्रहण अधिसूचना (जैसे पेरिफेरल रिंग रोड, KIADB) है।"
+      },
+      "legalRef": "BDA Act, 1976; KIAD Act, 1966; RFCTLARR Act, 2013"
+    },
+    {
+      "id": "KA-MAP-015",
+      "category": "SURVEY",
+      "when": { "fact": "land.mapMatch", "op": "in", "value": ["PARTIAL", "MISMATCH"] },
+      "severity": "ACTION",
+      "title": { "en": "RTC area does not match the survey sketch", "mr": "RTC क्षेत्र सर्वे नकाशाशी जुळत नाही", "hi": "RTC क्षेत्र सर्वे स्केच से मेल नहीं खाता" },
+      "message": {
+        "en": "The area in the RTC differs from the Tippan / Atlas sketch. Hissa (sub-division) may not have been done (podi pending).",
+        "mr": "RTC मधील क्षेत्र टिप्पण / अ‍ॅटलस नकाशापेक्षा वेगळे आहे. पोटहिस्सा (पोडी) प्रलंबित असू शकतो.",
+        "hi": "RTC का क्षेत्र टिप्पण / एटलस स्केच से अलग है। हिस्सा (पोडी) लंबित हो सकता है।"
+      },
+      "remedy": {
+        "en": "Book a licensed surveyor and apply for 11E sketch / podi through the Survey Settlement & Land Records Department.",
+        "mr": "परवानाधारक सर्वेक्षकाची नेमणूक करा व 11E स्केच / पोडीसाठी अर्ज करा.",
+        "hi": "लाइसेंसधारी सर्वेयर बुक करें और 11E स्केच / पोडी के लिए आवेदन करें।"
+      },
+      "legalRef": "Karnataka Land Revenue Rules, 1966 (Survey)",
+      "glossary": ["bhu-naksha", "mojani"]
+    },
+    {
+      "id": "KA-LAYOUT-016",
+      "category": "APPROVALS",
+      "when": {
+        "all": [
+          { "fact": "land.class", "op": "neq", "value": "AGRICULTURAL" },
+          { "fact": "land.layoutApproved", "op": "isFalse" }
+        ]
+      },
+      "severity": "ACTION",
+      "title": { "en": "Layout not approved by BDA / BMRDA", "mr": "लेआउट BDA / BMRDA कडून मंजूर नाही", "hi": "लेआउट BDA / BMRDA से स्वीकृत नहीं" },
+      "message": {
+        "en": "The layout plan has no BDA / BMRDA / local planning authority approval with relinquished civic-amenity and road areas.",
+        "mr": "लेआउटला BDA / BMRDA ची मंजुरी नाही.",
+        "hi": "लेआउट को BDA / BMRDA की स्वीकृति नहीं है।"
+      },
+      "legalRef": "Karnataka Town & Country Planning Act, 1961, Sec. 17",
+      "glossary": ["layout-approval"]
+    },
+    {
+      "id": "KA-RERA-017",
+      "category": "APPROVALS",
+      "when": { "fact": "land.reraRegistered", "op": "isFalse" },
+      "severity": "BLOCK",
+      "title": { "en": "Plotted project not registered with K-RERA", "mr": "प्लॉटिंग प्रकल्प K-RERA मध्ये नोंदणीकृत नाही", "hi": "प्लॉटेड प्रोजेक्ट K-RERA में पंजीकृत नहीं" },
+      "message": {
+        "en": "Plotted developments over 500 sq. m or more than 8 plots must be registered with Karnataka RERA.",
+        "mr": "५०० चौ.मी. पेक्षा मोठे किंवा ८ पेक्षा जास्त प्लॉटचे प्रकल्प K-RERA मध्ये नोंदणीकृत असावेत.",
+        "hi": "500 वर्ग मीटर से बड़े या 8 से अधिक प्लॉट वाले प्रोजेक्ट K-RERA में पंजीकृत होने चाहिए।"
+      },
+      "legalRef": "Sec. 3, Real Estate (Regulation and Development) Act, 2016",
+      "glossary": ["rera"]
+    },
+    {
+      "id": "KA-CHAIN-018",
+      "category": "TITLE",
+      "when": { "fact": "land.titleChainGaps", "op": "gt", "value": 0 },
+      "severity": "ACTION",
+      "title": { "en": "Gap in the 30-year chain of title", "mr": "३० वर्षांच्या मालकी साखळीत खंड", "hi": "30 वर्ष की स्वामित्व श्रृंखला में अंतराल" },
+      "message": {
+        "en": "An earlier transfer could not be linked to a registered document on Kaveri. The advocate must trace it manually.",
+        "mr": "एक जुना व्यवहार कावेरीवरील नोंदणीकृत दस्ताशी जुळत नाही. वकिलांनी स्वतः शोध घ्यावा.",
+        "hi": "एक पुराना हस्तांतरण कावेरी पर पंजीकृत दस्तावेज़ से नहीं जुड़ा। वकील को खुद खोजना होगा।"
+      },
+      "legalRef": "Sec. 17, Registration Act, 1908",
+      "glossary": ["chain-of-title"]
+    },
+    {
+      "id": "KA-CLEAN-019",
+      "category": "TITLE",
+      "when": {
+        "all": [
+          { "fact": "land.encumbranceCount", "op": "eq", "value": 0 },
+          { "fact": "land.pendingMutationCount", "op": "eq", "value": 0 },
+          { "fact": "land.pendingLitigationCount", "op": "eq", "value": 0 }
+        ]
+      },
+      "severity": "PASS",
+      "title": { "en": "No encumbrance, litigation or pending MR on public record", "mr": "सार्वजनिक नोंदीत बोजा, खटला किंवा प्रलंबित MR नाही", "hi": "सार्वजनिक रिकॉर्ड में कोई भार, मुकदमा या लंबित MR नहीं" },
+      "message": {
+        "en": "Public records are clean. A 30-year Kaveri EC (Form 15) and advocate search are still required.",
+        "mr": "सार्वजनिक नोंदी स्वच्छ आहेत. तरीही ३० वर्षांचा EC आणि वकिलांचा शोध आवश्यक.",
+        "hi": "सार्वजनिक रिकॉर्ड साफ है। फिर भी 30 वर्ष का EC और वकील की खोज ज़रूरी है।"
+      },
+      "legalRef": "Public record pull: Bhoomi RTC, MR register, Kaveri EC",
+      "glossary": ["encumbrance-certificate"]
+    },
+    {
+      "id": "KA-CONVERTED-020",
+      "category": "LAND_USE",
+      "when": { "fact": "land.class", "op": "in", "value": ["NA_RESIDENTIAL", "NA_COMMERCIAL", "NA_INDUSTRIAL"] },
+      "severity": "PASS",
+      "title": { "en": "DC conversion order on record", "mr": "DC रूपांतरण आदेश नोंदीत", "hi": "DC रूपांतरण आदेश दर्ज" },
+      "message": {
+        "en": "The land has been converted to non-agricultural use by the Deputy Commissioner.",
+        "mr": "उपायुक्तांनी जमीन बिगरशेती वापरासाठी रूपांतरित केली आहे.",
+        "hi": "उपायुक्त द्वारा भूमि गैर-कृषि उपयोग के लिए परिवर्तित की गई है।"
+      },
+      "legalRef": "Sec. 95, Karnataka Land Revenue Act, 1964",
+      "glossary": ["dc-conversion"]
+    }
+  ],
+  "disclaimers": [
+    {
+      "en": "Rates and rules are indicative. Confirm the final duty, cess and registration fee on Kaveri 2.0 before payment.",
+      "mr": "दर व नियम सूचक आहेत. पैसे भरण्यापूर्वी कावेरी 2.0 वर अंतिम शुल्क तपासा.",
+      "hi": "दरें और नियम सांकेतिक हैं। भुगतान से पहले कावेरी 2.0 पर अंतिम शुल्क की पुष्टि करें।"
+    }
+  ]
+}

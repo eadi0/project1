@@ -1,0 +1,210 @@
+/**
+ * ZameenCheck core domain model.
+ * Everything state-specific lives in a State Rule Pack (lib/rule-packs/*.json);
+ * these types are deliberately state-agnostic.
+ */
+
+export type Lang = "en" | "mr" | "hi";
+
+/** A string with optional Marathi / Hindi translations. English is mandatory and is the fallback. */
+export interface Localized {
+  en: string;
+  mr?: string;
+  hi?: string;
+}
+
+export const BUYER_PROFILES = ["RESIDENT_INDIAN", "NON_FARMER", "AGRICULTURIST", "NRI_OCI"] as const;
+export type BuyerProfile = (typeof BUYER_PROFILES)[number];
+
+export const LAND_CLASSES = ["AGRICULTURAL", "NA_RESIDENTIAL", "NA_COMMERCIAL", "NA_INDUSTRIAL"] as const;
+export type LandClass = (typeof LAND_CLASSES)[number];
+
+export type Tenure = "OCCUPANT_CLASS_I" | "OCCUPANT_CLASS_II" | "GOVT_GRANTED" | "FREEHOLD";
+export type PlanningZone = "RESIDENTIAL" | "COMMERCIAL" | "INDUSTRIAL" | "AGRICULTURAL" | "GREEN_BELT" | "NONE";
+export type KhataType = "A_KHATA" | "B_KHATA" | "NONE";
+export type CultivationType = "DRY" | "IRRIGATED" | "NOT_APPLICABLE";
+export type MapMatchStatus = "MATCH" | "PARTIAL" | "MISMATCH";
+
+/** Traffic-light verdict used everywhere in the UI. */
+export type Verdict = "CLEAR" | "NEEDS_ACTION" | "RED_FLAG";
+/** Severity of an individual rule finding. */
+export type Severity = "PASS" | "ACTION" | "BLOCK";
+
+export interface Owner {
+  name: string;
+  /** Share as a fraction string from the RoR, e.g. "1/2". */
+  share: string;
+  /** Mutation entry (Ferfar / MR number) through which this owner's name came on record. */
+  viaMutation: string;
+  /** e.g. "Deceased — heirship mutation pending" */
+  remark?: string;
+}
+
+export interface MutationEntry {
+  number: string;
+  date: string; // ISO date
+  type: string; // Sale, Heirship, Partition, Loan charge, NA order...
+  status: "CERTIFIED" | "PENDING" | "REJECTED";
+  summary: string;
+}
+
+export interface Encumbrance {
+  kind: "BANK_CHARGE" | "COURT_ATTACHMENT" | "GOVT_DUES" | "TENANCY" | "EASEMENT";
+  holder: string;
+  amount?: number;
+  since: string; // ISO date
+  note: string;
+}
+
+export interface LitigationCase {
+  forum: string; // Civil Court / Tehsildar / SDO / High Court
+  caseNumber: string;
+  status: "PENDING" | "DISPOSED";
+  summary: string;
+}
+
+export interface TitleLink {
+  year: number;
+  instrument: string; // Sale Deed, Gift Deed, Partition, Will, Heirship...
+  from: string;
+  to: string;
+  documentRef: string; // Doc no. / SRO
+  verified: boolean;
+}
+
+export interface LandRecord {
+  id: string;
+  stateCode: string; // must match a rule pack's stateCode
+  district: string;
+  taluka: string;
+  village: string;
+  surveyNo: string; // Gat / Survey / Sy. No.
+  hissa?: string;
+  /** 14-character alphanumeric Unique Land Parcel Identification Number (Bhu-Aadhaar). */
+  ulpin: string;
+  /** Rule-pack zone used for stamp duty (links the record to the cost calculator). */
+  zoneId: string;
+  owners: Owner[];
+  landClass: LandClass;
+  planningZone: PlanningZone;
+  tenure: Tenure;
+  cultivation: CultivationType;
+  areaSqm: number;
+  /** Ready Reckoner / Guidance value in ₹ per sq. metre. */
+  circleRatePerSqm: number;
+  khataType: KhataType;
+  isGrantedSCSTLand: boolean;
+  acquisitionNotified: boolean;
+  layoutApproved: boolean | null;
+  reraRegistered: boolean | null;
+  naOrderRef?: string;
+  mapMatch: { status: MapMatchStatus; recordAreaSqm: number; mapAreaSqm: number; note: string };
+  encumbrances: Encumbrance[];
+  mutations: MutationEntry[];
+  litigation: LitigationCase[];
+  titleChain: TitleLink[];
+  /** WGS84 centroid. */
+  coords: { lat: number; lng: number };
+  /** Simplified parcel polygon in the same projection as coords (for the map). */
+  polygon: Array<[number, number]>;
+  lastFetchedFrom: string;
+  lastUpdated: string;
+}
+
+/* ───────────────────────── Orders / Deal tracker ───────────────────────── */
+
+export type ProductCode = "TITLE_REPORT_30Y" | "GROUND_SURVEY";
+
+export const STAGE_KEYS = [
+  "PUBLIC_RECORD_PULL",
+  "EC_SEARCH_30Y",
+  "ECOURTS_CHECK",
+  "ADVOCATE_SIGNOFF",
+  "SRO_REGISTRATION",
+  "MUTATION_TRACKER",
+] as const;
+export type StageKey = (typeof STAGE_KEYS)[number];
+export type StageStatus = "DONE" | "ACTIVE" | "PENDING" | "BLOCKED";
+
+export interface Stage {
+  key: StageKey;
+  status: StageStatus;
+  completedAt?: string;
+  note?: string;
+}
+
+export type ChecklistAnswer = "PASS" | "FAIL" | "NA";
+
+export interface ChecklistEntry {
+  answer: ChecklistAnswer | null;
+  note: string;
+}
+
+export interface ConsentRecord {
+  noticeVersion: string;
+  purposes: string[];
+  grantedAt: string;
+  /** Optional purposes the principal declined. */
+  declined: string[];
+  withdrawnAt?: string;
+}
+
+export interface UploadedDocument {
+  id: string;
+  name: string;
+  kind: "ID_PROOF" | "PROPERTY_DOCUMENT" | "SURVEY_SKETCH" | "OTHER";
+  sizeBytes: number;
+  sha256: string;
+  uploadedAt: string;
+  uploadedBy: "BUYER" | "ADVOCATE" | "SURVEYOR";
+}
+
+export interface TitleCertificate {
+  certificateNo: string;
+  issuedAt: string;
+  verdict: Verdict;
+  opinion: string;
+  advocate: { name: string; enrolmentNo: string; barCouncil: string };
+  /** SHA-256 over the canonical certificate payload. */
+  digest: string;
+  signatureAlgorithm: string;
+}
+
+export interface SurveyReport {
+  submittedAt: string;
+  surveyor: { name: string; licenceNo: string };
+  measuredAreaSqm: number;
+  boundaryMatch: boolean;
+  encroachmentFound: boolean;
+  accessRoad: boolean;
+  remarks: string;
+}
+
+export interface MutationProgress {
+  entryNumber: string;
+  appliedAt: string;
+  status: "APPLIED" | "NOTICE_ISSUED" | "CERTIFIED";
+  updatedAt: string;
+}
+
+export interface Order {
+  id: string;
+  createdAt: string;
+  recordId: string;
+  plotLabel: string;
+  stateCode: string;
+  products: ProductCode[];
+  amountPaid: number;
+  paymentRef: string;
+  buyer: { name: string; phone: string; email: string };
+  consent: ConsentRecord;
+  stages: Stage[];
+  assignedAdvocate: { name: string; enrolmentNo: string; barCouncil: string } | null;
+  assignedSurveyor: { name: string; licenceNo: string } | null;
+  checklist: Record<string, ChecklistEntry>;
+  certificate: TitleCertificate | null;
+  survey: SurveyReport | null;
+  documents: UploadedDocument[];
+  registration: { documentNo: string; sro: string; registeredAt: string } | null;
+  mutation: MutationProgress | null;
+}

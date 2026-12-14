@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* "The Buyer's Shield" — legal-fintech palette */
+    --background: 210 40% 98%; /* Warm Alabaster #F8FAFC */
+    --foreground: 200 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 30% 12%;
+    --primary: 181 61% 15%; /* Deep Slate Emerald #0F3D3E */
+    --primary-foreground: 180 20% 98%;
+    --secondary: 176 25% 94%;
+    --secondary-foreground: 181 61% 15%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 205 12% 40%;
+    --accent: 172 35% 92%;
+    --accent-foreground: 181 61% 15%;
+    --destructive: 0 72% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 22% 89%;
+    --input: 210 22% 86%;
+    --ring: 181 45% 30%;
+    --radius: 0.7rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .bg-shield-grid {
+    background-image: linear-gradient(rgba(15, 61, 62, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 61, 62, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .term-underline {
+    @apply cursor-help underline decoration-brand-400/60 decoration-dotted underline-offset-4 hover:decoration-brand-600;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Print only the sample title report when requested */
+@media print {
+  body.printing-report * {
+    visibility: hidden !important;
+  }
+  body.printing-report #print-area,
+  body.printing-report #print-area * {
+    visibility: visible !important;
+  }
+  body.printing-report [data-print-dialog] {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    transform: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+}
