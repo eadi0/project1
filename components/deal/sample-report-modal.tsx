@@ -180,14 +180,16 @@ export function SampleReportModal() {
             ZameenCheck is a technology platform and does not render legal services.
           </p>
         </div>
-        <div className="no-print sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card px-6 py-3">
-          <Button variant="outline" onClick={downloadJson}>
-            <Download /> JSON
-          </Button>
-          <Button onClick={print}>
-            <Printer /> Print / Save as PDF
-          </Button>
-        </div>
+        {process.env.NEXT_PUBLIC_ZC_STATIC !== "1" && (
+          <div className="no-print sticky bottom-0 flex flex-wrap justify-end gap-2 border-t bg-card px-6 py-3">
+            <Button variant="outline" onClick={downloadJson}>
+              <Download /> JSON
+            </Button>
+            <Button onClick={print}>
+              <Printer /> Print / Save as PDF
+            </Button>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

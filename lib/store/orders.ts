@@ -1,4 +1,4 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import type {
   ChecklistAnswer,
   ConsentRecord,
@@ -37,7 +37,7 @@ export class OrderError extends Error {
 }
 
 const now = () => new Date().toISOString();
-const newId = (prefix: string) => `${prefix}_${randomBytes(5).toString("hex").toUpperCase()}`;
+const newId = (prefix: string) => `${prefix}-${randomBytes(5).toString("hex").toUpperCase()}`;
 
 function emptyChecklist(): Order["checklist"] {
   return Object.fromEntries(CHECKLIST.map((c) => [c.id, { answer: null, note: "" }]));
@@ -119,7 +119,10 @@ export function verifyCertificate(order: Order): boolean {
   const { digest, signatureAlgorithm: _alg, ...rest } = order.certificate;
   void _alg;
   const expected = sign(canonicalCertificatePayload(order, rest));
-  return expected.length === digest.length && timingSafeEqual(Buffer.from(expected), Buffer.from(digest));
+  if (expected.length !== digest.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ digest.charCodeAt(i);
+  return diff === 0;
 }
 
 /* ───────────────────────────── public API ───────────────────────────── */
@@ -155,7 +158,7 @@ export function createOrder(input: CreateOrderInput): Order {
     stateCode: record.stateCode,
     products: input.products,
     amountPaid: amount,
-    paymentRef: newId("pay_test"),
+    paymentRef: newId("pay-test"),
     buyer: input.buyer,
     consent,
     stages: [],
