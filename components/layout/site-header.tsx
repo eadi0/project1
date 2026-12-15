@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, Calculator, ClipboardCheck, Map as MapIcon, Menu, Search, ShieldCheck, Scale, X } from "lucide-react";
+import { BookOpenText, Calculator, Landmark, ClipboardCheck, Map as MapIcon, Menu, Search, ShieldCheck, Scale, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/brand/logo";
@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 const NAV: { href: string; key: DictKey; icon: React.ComponentType<{ className?: string }> }[] = [
   { href: "/", key: "nav.home", icon: Search },
   { href: "/map", key: "nav.map", icon: MapIcon },
+  { href: "/state-rules", key: "sr.nav", icon: Landmark },
   { href: "/report/quick", key: "nav.quick", icon: ShieldCheck },
   { href: "/calculator", key: "nav.calculator", icon: Calculator },
   { href: "/deal-tracker", key: "nav.tracker", icon: ClipboardCheck },
@@ -43,30 +44,30 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="ml-2 hidden items-center gap-0.5 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={cn(
-                "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "relative whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors",
                 isActive(n.href) ? "text-brand-700" : "text-muted-foreground hover:text-brand-700",
               )}
             >
               {t(n.key)}
               {isActive(n.href) && (
-                <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-brand-700" />
+                <motion.span layoutId="nav-underline" className="absolute inset-x-2.5 -bottom-[13px] h-0.5 rounded-full bg-brand-700" />
               )}
             </Link>
           ))}
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => openTerm()} className="hidden sm:inline-flex">
-            <BookOpenText /> {t("nav.glossary")}
+          <Button variant="ghost" size="sm" onClick={() => openTerm()} className="hidden sm:inline-flex" aria-label={t("nav.glossary")}>
+            <BookOpenText /> <span className="2xl:inline xl:hidden">{t("nav.glossary")}</span>
           </Button>
           <LanguageToggle className="hidden sm:flex" />
-          <Button variant="outline" size="icon" className="lg:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
+          <Button variant="outline" size="icon" className="xl:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
             {mobileOpen ? <X /> : <Menu />}
           </Button>
         </div>
@@ -78,7 +79,7 @@ export function SiteHeader() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t bg-card lg:hidden"
+            className="overflow-hidden border-t bg-card xl:hidden"
           >
             <nav className="container grid gap-1 py-3" aria-label="Mobile">
               {NAV.map((n) => (
@@ -96,7 +97,7 @@ export function SiteHeader() {
               <div className="mt-2 flex items-center justify-between gap-2 border-t pt-3">
                 <LanguageToggle />
                 <Button variant="ghost" size="sm" onClick={() => openTerm()}>
-                  <BookOpenText /> {t("nav.glossary")}
+                  <BookOpenText /> <span className="2xl:inline xl:hidden">{t("nav.glossary")}</span>
                 </Button>
               </div>
             </nav>

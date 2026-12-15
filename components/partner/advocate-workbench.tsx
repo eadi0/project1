@@ -16,6 +16,8 @@ import { checklistHints } from "./hints";
 import { api } from "@/lib/api/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import { CHECKLIST } from "@/lib/data/checklist";
+import { useStateTerminology } from "@/lib/state-rules/client";
+import { localiseChecklistLabel, localiseChecklistText } from "@/lib/state-rules/checklist";
 import type { ChecklistAnswer, Order, Verdict } from "@/lib/types/domain";
 import { useI18n } from "@/lib/i18n/context";
 import { cn, formatINRCompact } from "@/lib/utils";
@@ -32,6 +34,8 @@ function previewVerdict(order: Order): Verdict {
 }
 
 export function AdvocateWorkbench({ order, dossier, onChange }: { order: Order; dossier: LookupResponse | null; onChange: (o: Order) => void }) {
+  // Checklist wording follows the plot's state: "7/12 Satbara", "RTC (Pahani)", "Ferfar", "MR"…
+  const terms = useStateTerminology(dossier?.record.lgd?.stateCode);
   const { t, L } = useI18n();
   const [saving, setSaving] = React.useState<string | null>(null);
   const [error, setError] = React.useState<string | null>(null);
@@ -152,9 +156,10 @@ export function AdvocateWorkbench({ order, dossier, onChange }: { order: Order; 
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-brand-800">
-                      {i + 1}. {L(c.label)} {c.critical && <Badge variant="outline" className="ml-1 text-[10px]">critical</Badge>}
+                      {i + 1}. {L(localiseChecklistLabel(c.label, terms))} {c.critical && <Badge variant="outline" className="ml-1 text-[10px]">critical</Badge>}
                     </p>
-                    <p className="text-xs text-muted-foreground">{c.guidance}</p>
+                    <p className="text-xs text-muted-foreground">{localiseChecklistText(c.guidance, terms)}</p>
+                    <p className="mt-0.5 text-[11px] text-muted-foreground/80">{c.sources.map((src) => localiseChecklistText(src, terms)).join(" · ")}</p>
                     {hint && (
                       <p className={cn("mt-1 flex items-start gap-1 text-xs", hint.tone === "warn" ? "text-action" : "text-clear")}>
                         <Info className="mt-0.5 size-3 shrink-0" /> {hint.text}

@@ -12,6 +12,8 @@ import { Term } from "@/components/glossary/term";
 import { api } from "@/lib/api/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import { LocationSelector } from "@/components/locations/location-selector";
+import { StateRulesPanel } from "@/components/state-rules/state-rules-drawer";
+import { useStateTerminology } from "@/lib/state-rules/client";
 import { LIVE_STATES, QUICK_HUBS, type LocationSelection } from "@/lib/locations";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import { useI18n } from "@/lib/i18n/context";
@@ -74,6 +76,9 @@ interface LgdMiss {
 function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; dock: boolean }) {
   const { t } = useI18n();
   const [selection, setSelection] = React.useState<LocationSelection | null>(null);
+  const [stateCode, setStateCode] = React.useState<number | null>(null);
+  const terms = useStateTerminology(stateCode);
+  const submitLabel = terms.isLocal ? t("sr.verify").replace("{ror}", terms.recordOfRights.short).replace("{mut}", terms.mutationRecord.short) : t("loc.check");
   const [survey, setSurvey] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -126,9 +131,9 @@ function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; do
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate>
-      <LocationSelector onChange={onSelection} survey={survey} onSurveyChange={setSurvey} dense={dock} idPrefix="lgd" />
+      <LocationSelector onChange={onSelection} onStateChange={setStateCode} survey={survey} onSurveyChange={setSurvey} dense={dock} idPrefix="lgd" />
       <Button type="submit" size="lg" disabled={loading} aria-disabled={!selection?.surveyNumber} className={cn(dock ? "h-12 w-full bg-brand-800 text-base hover:bg-brand-700" : "sm:float-right")}>
-        {loading ? <Loader2 className="animate-spin" /> : <Search />} {t("loc.check")}
+        {loading ? <Loader2 className="animate-spin" /> : <Search />} <span className="truncate">{submitLabel}</span>
       </Button>
       {error && <p className="clear-both rounded-md bg-flag-soft px-3 py-2 text-sm text-flag" role="alert">{error}</p>}
       {miss && (
@@ -168,6 +173,7 @@ function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; do
           )}
         </div>
       )}
+      <StateRulesPanel stateCode={stateCode} className="clear-both" />
     </form>
   );
 }

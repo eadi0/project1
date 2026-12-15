@@ -5,7 +5,8 @@ export interface GlossaryTerm {
   term: Localized;
   /** Also known as — local names, abbreviations. */
   aka?: string;
-  states: Array<"MH" | "KA" | "ALL">;
+  /** Rule-pack codes (MH, KA) or short state labels; "ALL" for pan-India terms. */
+  states: string[];
   short: Localized;
   detail: Localized;
   buyerTip?: Localized;
@@ -421,6 +422,69 @@ export const GLOSSARY: GlossaryTerm[] = [
       mr: "निळ्या रेषेच्या आत बांधकाम निषिद्ध आणि निळ्या-लाल रेषेदरम्यान मर्यादित. नदी/नाल्याजवळ खरेदीपूर्वी नियोजन प्राधिकरणाकडे ताजा नकाशा तपासा.",
       hi: "नीली रेखा के भीतर निर्माण निषिद्ध और नीली-लाल के बीच सीमित। नदी/नाले के पास खरीदने से पहले योजना प्राधिकरण से ताज़ा नक्शा जाँचें।",
     },
+  },
+  {
+    id: "akarbandh",
+    term: { en: "Akarbandh & Tippan (Survey Sketch)", mr: "आकारबंद व टिप्पण (मोजणी नकाशा)", hi: "आकारबंद व टिप्पण (सर्वे नक्शा)" },
+    aka: "Akarband, Tippan, 11E sketch, Dishaank",
+    states: ["KA"],
+    short: { en: "Karnataka's official survey sketch and area statement for a survey number.", mr: "कर्नाटकातील सर्वे क्रमांकाचा अधिकृत मोजणी नकाशा व क्षेत्र विवरण.", hi: "कर्नाटक में सर्वे नंबर का आधिकारिक सर्वे नक्शा और क्षेत्रफल विवरण।" },
+    detail: { en: "The Tippan is the original field sketch with measurements; the Akarbandh records the official area and assessment of each survey number and hissa. A sub-divided plot needs an 11E sketch. If the RTC area differs from the Akarbandh, the boundary or the record is wrong.", mr: "टिप्पण हा मूळ मोजमापांचा नकाशा असतो; आकारबंदमध्ये प्रत्येक सर्वे क्रमांक व हिस्स्याचे अधिकृत क्षेत्र असते. पोटहिस्स्यासाठी 11E नकाशा लागतो. RTC व आकारबंदमधील क्षेत्र वेगळे असल्यास हद्द किंवा नोंद चुकीची आहे.", hi: "टिप्पण मूल माप वाला नक्शा है; आकारबंद में हर सर्वे नंबर और हिस्से का आधिकारिक क्षेत्रफल होता है। उप-विभाजित भूखंड के लिए 11E नक्शा चाहिए। RTC और आकारबंद का क्षेत्रफल अलग हो तो सीमा या रिकॉर्ड गलत है।" },
+    buyerTip: { en: "Ask for the Akarbandh and the 11E sketch along with the RTC, and compare the areas before paying a token.", mr: "RTC सोबत आकारबंद व 11E नकाशा मागा आणि इसार देण्यापूर्वी क्षेत्र जुळवा.", hi: "RTC के साथ आकारबंद और 11E नक्शा माँगें और टोकन देने से पहले क्षेत्रफल मिलाएँ।" },
+  },
+  {
+    id: "jamabandi",
+    term: { en: "Jamabandi", mr: "जमाबंदी", hi: "जमाबंदी" },
+    aka: "Fard, Record of Rights (Punjab, Haryana, Himachal, Rajasthan, Bihar, Assam)",
+    states: ["PB", "HR", "HP", "RJ", "BR", "AS", "J&K"],
+    short: { en: "The Record of Rights in North India: who owns and who cultivates each khasra.", mr: "उत्तर भारतातील हक्क नोंद: प्रत्येक खसऱ्याचा मालक व कसणारा कोण.", hi: "उत्तर भारत का अधिकार अभिलेख: हर खसरे का मालिक और काश्तकार कौन है।" },
+    detail: { en: "Prepared by the Patwari (usually every 4–5 years in Punjab and Haryana), the Jamabandi lists owners, their shares, cultivators and the land revenue for each khasra / killa. A certified copy is called a 'Fard'. Changes in between appear as Intkal (mutation) entries.", mr: "पटवारी जमाबंदी तयार करतो; त्यात प्रत्येक खसरा / किल्ल्याचे मालक, हिस्से, कसणारे व महसूल असतो. प्रमाणित प्रतीला 'फर्द' म्हणतात. मधले बदल इंतकाल (फेरफार) म्हणून येतात.", hi: "पटवारी जमाबंदी बनाता है; इसमें हर खसरा / किला के मालिक, हिस्से, काश्तकार और लगान होता है। प्रमाणित प्रति को 'फर्द' कहते हैं। बीच के बदलाव इंतकाल के रूप में दर्ज होते हैं।" },
+    buyerTip: { en: "Match the seller's share in the latest Jamabandi with every Intkal since then.", mr: "नवीनतम जमाबंदीतील विक्रेत्याचा हिस्सा नंतरच्या सर्व इंतकालांशी जुळवा.", hi: "नवीनतम जमाबंदी में विक्रेता का हिस्सा उसके बाद के सभी इंतकाल से मिलाएँ।" },
+  },
+  {
+    id: "intkal",
+    term: { en: "Intkal (Mutation)", mr: "इंतकाल (फेरफार)", hi: "इंतकाल (दाखिल-खारिज)" },
+    aka: "Inteqal, Mutation register (North India)",
+    states: ["PB", "HR", "HP", "J&K"],
+    short: { en: "The mutation entry that records a sale or inheritance in the Jamabandi.", mr: "जमाबंदीत विक्री किंवा वारसा नोंदवणारी फेरफार नोंद.", hi: "जमाबंदी में बिक्री या विरासत दर्ज करने वाली म्यूटेशन प्रविष्टि।" },
+    detail: { en: "After a registered sale, the Patwari enters an Intkal and the Revenue Officer sanctions it. Until it is sanctioned, the buyer's name does not appear in the next Jamabandi.", mr: "नोंदणीकृत विक्रीनंतर पटवारी इंतकाल नोंदवतो आणि महसूल अधिकारी मंजूर करतो. मंजुरीपर्यंत खरेदीदाराचे नाव पुढील जमाबंदीत येत नाही.", hi: "पंजीकृत बिक्री के बाद पटवारी इंतकाल दर्ज करता है और राजस्व अधिकारी स्वीकृत करता है। स्वीकृति तक खरीदार का नाम अगली जमाबंदी में नहीं आता।" },
+    buyerTip: { en: "A pending or rejected Intkal in the seller's chain is a red flag.", mr: "विक्रेत्याच्या साखळीतील प्रलंबित किंवा नाकारलेला इंतकाल धोक्याची सूचना आहे.", hi: "विक्रेता की श्रृंखला में लंबित या अस्वीकृत इंतकाल खतरे का संकेत है।" },
+  },
+  {
+    id: "khatauni",
+    term: { en: "Khatauni", mr: "खतौनी", hi: "खतौनी" },
+    aka: "Record of Rights (Uttar Pradesh, Uttarakhand, Delhi)",
+    states: ["UP", "UK", "DL"],
+    short: { en: "The Record of Rights in UP and Uttarakhand, listing every khata and its holders.", mr: "उत्तर प्रदेश व उत्तराखंडमधील हक्क नोंद: प्रत्येक खाते व धारक.", hi: "उत्तर प्रदेश व उत्तराखंड का अधिकार अभिलेख: हर खाता और उसके धारक।" },
+    detail: { en: "The Khatauni groups all khasra (gata) numbers held by a person or family under one khata and shows the class of tenure (bhumidhar with transferable rights, etc.). Mutations are recorded through Dakhil-Kharij.", mr: "खतौनीत एका व्यक्ती / कुटुंबाचे सर्व खसरा (गाटा) एका खात्याखाली असतात आणि धारणा वर्ग दाखवला जातो. फेरफार दाखिल-खारिजने नोंदवला जातो.", hi: "खतौनी में एक व्यक्ति / परिवार के सभी खसरा (गाटा) एक खाते में होते हैं और धारणा श्रेणी दिखती है। बदलाव दाखिल-खारिज से दर्ज होते हैं।" },
+    buyerTip: { en: "Check that the seller is a 'bhumidhar with transferable rights' and not an asami or patta holder.", mr: "विक्रेता 'हस्तांतरणीय हक्क असलेला भूमिधर' आहे, आसामी किंवा पट्टाधारक नाही, हे तपासा.", hi: "जाँचें कि विक्रेता 'संक्रमणीय अधिकार वाला भूमिधर' है, असामी या पट्टाधारक नहीं।" },
+  },
+  {
+    id: "khatian",
+    term: { en: "Khatian (Record of Rights)", mr: "खतियान (हक्क नोंद)", hi: "खतियान (अधिकार अभिलेख)" },
+    aka: "Porcha, Register-II (West Bengal, Odisha, Jharkhand, Bihar, Tripura)",
+    states: ["WB", "OD", "JH", "BR", "TR"],
+    short: { en: "The Record of Rights in eastern India, listing each raiyat's plots (dag) and shares.", mr: "पूर्व भारतातील हक्क नोंद: प्रत्येक रैयताचे भूखंड (दाग) व हिस्से.", hi: "पूर्वी भारत का अधिकार अभिलेख: हर रैयत के भूखंड (दाग) और हिस्से।" },
+    detail: { en: "A khatian lists the raiyat, the plots (dag / plot numbers), their classification and shares. In Jharkhand the khatian also shows community status, which decides whether CNT / SPT Act restrictions apply.", mr: "खतियानमध्ये रैयत, भूखंड (दाग क्रमांक), वर्गीकरण व हिस्से असतात. झारखंडमध्ये यात समुदायाची नोंदही असते, ज्यावर CNT / SPT कायद्याचे निर्बंध ठरतात.", hi: "खतियान में रैयत, भूखंड (दाग नंबर), वर्गीकरण और हिस्से होते हैं। झारखंड में इसमें समुदाय की स्थिति भी होती है, जिससे CNT / SPT अधिनियम के प्रतिबंध तय होते हैं।" },
+    buyerTip: { en: "Compare the latest (LR) khatian with older survey records to spot changed plot numbers.", mr: "बदललेले भूखंड क्रमांक ओळखण्यासाठी नवीनतम (LR) खतियान जुन्या सर्वे नोंदींशी जुळवा.", hi: "बदले हुए भूखंड नंबर पकड़ने के लिए नवीनतम (LR) खतियान को पुराने सर्वे रिकॉर्ड से मिलाएँ।" },
+  },
+  {
+    id: "patta-chitta",
+    term: { en: "Patta & Chitta", mr: "पट्टा व चिट्टा", hi: "पट्टा व चिट्टा" },
+    aka: "A-Register, Tamil Nadu / Puducherry Record of Rights",
+    states: ["TN", "PY"],
+    short: { en: "Tamil Nadu's ownership record (Patta) and land-classification register (Chitta).", mr: "तमिळनाडूची मालकी नोंद (पट्टा) व जमीन वर्गीकरण नोंदवही (चिट्टा).", hi: "तमिलनाडु का स्वामित्व रिकॉर्ड (पट्टा) और भूमि-वर्गीकरण रजिस्टर (चिट्टा)।" },
+    detail: { en: "The Patta names the owner of each survey number; the Chitta shows its area and whether it is wet (nanjai) or dry (punjai) land; the A-Register shows the original classification, which reveals poramboke or assigned land. They are now issued together online.", mr: "पट्टा प्रत्येक सर्वे क्रमांकाचा मालक दाखवतो; चिट्टा क्षेत्र व ओली (नंजई) / कोरडी (पुंजई) जमीन दाखवतो; A-रजिस्टर मूळ वर्गीकरण दाखवते.", hi: "पट्टा हर सर्वे नंबर का मालिक दिखाता है; चिट्टा क्षेत्रफल और गीली (नंजई) / सूखी (पुंजई) भूमि दिखाता है; A-रजिस्टर मूल वर्गीकरण दिखाता है।" },
+    buyerTip: { en: "Check the A-Register for 'poramboke' or 'assigned' classification before trusting a patta.", mr: "पट्ट्यावर विसंबण्यापूर्वी A-रजिस्टरमध्ये 'पोरंबोके' किंवा 'असाइन्ड' वर्गीकरण तपासा.", hi: "पट्टे पर भरोसा करने से पहले A-रजिस्टर में 'पोरम्बोके' या 'असाइन्ड' वर्गीकरण जाँचें।" },
+  },
+  {
+    id: "adangal",
+    term: { en: "Adangal / Pahani & ROR 1-B", mr: "अडंगल / पहाणी व ROR 1-B", hi: "अडंगल / पहाणी व ROR 1-B" },
+    aka: "Pattadar Passbook, Meebhoomi, Bhu Bharati (Andhra Pradesh, Telangana)",
+    states: ["AP", "TS"],
+    short: { en: "The village account of each survey number in Andhra Pradesh and Telangana: owner, possession and crop.", mr: "आंध्र प्रदेश व तेलंगणातील प्रत्येक सर्वे क्रमांकाचा गाव लेखा: मालक, ताबा व पीक.", hi: "आंध्र प्रदेश व तेलंगाना में हर सर्वे नंबर का ग्राम लेखा: मालिक, कब्ज़ा और फसल।" },
+    detail: { en: "The Adangal (Pahani in Telangana) records the pattadar, the person in possession, the land type and crops each year. The ROR 1-B is the Record of Rights extract; the Pattadar Passbook is the owner's copy.", mr: "अडंगल (तेलंगणात पहाणी) मध्ये पट्टादार, ताबेदार, जमीन प्रकार व दरवर्षीचे पीक असते. ROR 1-B हा हक्क नोंदीचा उतारा; पट्टादार पासबुक मालकाची प्रत असते.", hi: "अडंगल (तेलंगाना में पहाणी) में पट्टादार, कब्ज़ेदार, भूमि प्रकार और हर साल की फसल होती है। ROR 1-B अधिकार अभिलेख का अंश है; पट्टादार पासबुक मालिक की प्रति है।" },
+    buyerTip: { en: "Make sure the possession column names the seller, and that the survey number is not on the prohibited (22A) list.", mr: "ताबा स्तंभात विक्रेत्याचे नाव आहे आणि सर्वे क्रमांक प्रतिबंधित (22A) यादीत नाही हे तपासा.", hi: "सुनिश्चित करें कि कब्ज़ा कॉलम में विक्रेता का नाम है और सर्वे नंबर निषिद्ध (22A) सूची में नहीं है।" },
   },
 ];
 

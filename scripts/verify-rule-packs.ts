@@ -10,6 +10,9 @@ import { RulePackSchema } from "@/lib/rule-engine/schema";
 import { evaluateEligibility } from "@/lib/rule-engine/eligibility";
 import { calculateLandedCost } from "@/lib/rule-engine/cost";
 import { LAND_RECORDS, getRecordById } from "@/lib/data/land-records";
+import { StateLandRulesFile, TERM_KEYS } from "@/lib/state-rules/types";
+import { evaluateStateEligibility, type EligibilityAnswers } from "@/lib/state-rules/engine";
+import { GLOSSARY_BY_ID } from "@/lib/data/glossary";
 
 const dir = join(process.cwd(), "lib/rule-packs");
 let failures = 0;
@@ -63,6 +66,42 @@ check(blr.valueBasis === "CIRCLE_RATE" && blr.appliedStampDutyRatePct === 3, "Ka
 check(blr.tds.applicable === false, "No TDS below ₹50 lakh");
 const rural = calculateLandedCost(KA, { ...blr.input, zoneId: "KA-BLR-GP", landType: "AGRICULTURAL", dealPrice: 9_000_000, circleValue: 0 });
 check(rural.tds.applicable === false, "Rural agricultural land exempt from 194-IA");
+
+/* ───────────── State Land Rules dataset (data/state-land-rules.json) ───────────── */
+console.log("\nState Land Rules dataset");
+{
+  const rulesPath = join(process.cwd(), "data/state-land-rules.json");
+  const parsed = StateLandRulesFile.safeParse(JSON.parse(readFileSync(rulesPath, "utf8")));
+  check(parsed.success, `state-land-rules.json matches schema${parsed.success ? "" : ": " + parsed.error.issues.slice(0, 5).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
+  writeFileSync(join(process.cwd(), "data/state-land-rules.schema.json"), JSON.stringify(z.toJSONSchema(StateLandRulesFile), null, 2) + "\n");
+  if (parsed.success) {
+    const file = parsed.data;
+    const lgd = JSON.parse(readFileSync(join(process.cwd(), "public/data/locations/states.json"), "utf8")) as { c: number; ut: boolean }[];
+    const codes = new Set(file.states.map((s) => s.stateCode));
+    check(codes.size === file.states.length, "no duplicate state codes");
+    check(lgd.every((s) => codes.has(s.c)) && codes.size === lgd.length, `covers all ${lgd.length} LGD States / UTs (28 states + 8 UTs)`);
+    check(file.states.filter((s) => s.type === "UT").length === 8 && lgd.every((s) => file.states.find((x) => x.stateCode === s.c)!.type === (s.ut ? "UT" : "STATE")), "State / UT types match LGD");
+    const glossMiss = file.states.flatMap((s) => TERM_KEYS.map((k) => s.localTerminology[k].glossaryId).filter((g): g is string => !!g && !GLOSSARY_BY_ID[g]));
+    check(glossMiss.length === 0, `every glossaryId exists${glossMiss.length ? ": missing " + [...new Set(glossMiss)].join(", ") : ""}`);
+    check(file.states.filter((s) => s.coverage === "DETAILED").map((s) => s.stateCode).sort().join() === "27,29", "MH and KA carry detailed rulebooks");
+
+    const get = (c: number) => file.states.find((s) => s.stateCode === c)!;
+    const v = (c: number, a: EligibilityAnswers) => evaluateStateEligibility(get(c), a, file.general).verdict;
+    check(v(27, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PERMISSION", "MH: non-agriculturist farmland needs s.63 permission");
+    check(v(27, { buyer: "RESIDENT_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PERMITTED", "MH: agriculturist may buy farmland");
+    check(v(27, { buyer: "RESIDENT_AGRICULTURIST", land: "AGRICULTURAL", purpose: "RESIDENTIAL" }) === "PERMISSION", "MH: building a home on farmland needs NA conversion");
+    check(v(29, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PERMITTED", "KA: non-agriculturist may buy farmland since 2020");
+    for (const c of [27, 29, 8, 33]) check(v(c, { buyer: "NRI_OCI", land: "AGRICULTURAL", purpose: "FARMING" }) === "PROHIBITED", `${get(c).stateName}: NRI farmland prohibited (FEMA)`);
+    check(v(29, { buyer: "NRI_OCI", land: "NON_AGRICULTURAL", purpose: "RESIDENTIAL" }) === "PERMITTED", "KA: NRI may buy a residential plot");
+    check(v(2, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "NON_AGRICULTURAL", purpose: "RESIDENTIAL" }) === "PERMISSION", "HP: s.118 permission even for a house plot");
+    check(v(5, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PROHIBITED", "UK: outsiders barred from farmland in hill districts");
+    check(v(13, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "NON_AGRICULTURAL", purpose: "RESIDENTIAL" }) === "PROHIBITED", "Nagaland: outsiders cannot buy land (Art. 371A)");
+    check(v(8, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PERMITTED", "RJ: open to non-agriculturists");
+    check(v(24, { buyer: "RESIDENT_NON_AGRICULTURIST", land: "AGRICULTURAL", purpose: "FARMING" }) === "PERMISSION", "GJ: non-agriculturists need s.63 permission");
+    check(file.states.every((s) => v(s.stateCode, { buyer: "RESIDENT_AGRICULTURIST", land: "PROTECTED", purpose: "FARMING" }) === "PROHIBITED"), "Protected land is high-risk in every state");
+    check(v(33, { buyer: "COMPANY_TRUST", land: "NON_AGRICULTURAL", purpose: "COMMERCIAL" }) === "PERMISSION", "TN: plotted development needs layout + RERA");
+  }
+}
 
 if (failures) {
   console.error(`\n${failures} check(s) failed`);

@@ -18,6 +18,7 @@ import {
   Landmark,
   MapPin,
   Ruler,
+  Scale,
   ShieldCheck,
   Users,
   XCircle,
@@ -35,6 +36,8 @@ import { ParcelShape } from "./parcel-shape";
 import { BoundaryTwinPanel } from "@/components/intel/boundary-twin";
 import { FamilyTreeGraph } from "@/components/intel/family-tree";
 import { HazardRadarPanel } from "@/components/intel/hazard-radar";
+import { StateRulesTab } from "@/components/state-rules/state-rules-tab";
+import { useStateTerminology } from "@/lib/state-rules/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { LandClass, Tenure } from "@/lib/types/domain";
 import { useI18n } from "@/lib/i18n/context";
@@ -53,7 +56,7 @@ const TENURE_LABEL: Record<Tenure, string> = {
   FREEHOLD: "Freehold",
 };
 
-export type WorkspaceTab = "overview" | "twin" | "family" | "hazard";
+export type WorkspaceTab = "overview" | "twin" | "family" | "hazard" | "rules";
 
 export function QuickReport({ data, initialTab = "overview" }: { data: LookupResponse; initialTab?: WorkspaceTab }) {
   const { t, L } = useI18n();
@@ -62,8 +65,10 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
   const hazardHits = intel.hazards.filter((h) => h.status !== "CLEAR").length;
   const survey = record.hissa ? `${record.surveyNo}/${record.hissa}` : record.surveyNo;
   const variance = ((record.mapMatch.mapAreaSqm - record.mapMatch.recordAreaSqm) / record.mapMatch.recordAreaSqm) * 100;
-  const rorTerm = record.stateCode === "KA" ? "rtc" : "seven-twelve";
-  const mutTerm = record.stateCode === "KA" ? "mutation" : "ferfar";
+  // Glossary links follow the state's own revenue vocabulary (7/12 & Ferfar, RTC & MR, …).
+  const terms = useStateTerminology(record.lgd?.stateCode);
+  const rorTerm = terms.recordOfRights.glossaryId ?? (record.stateCode === "KA" ? "rtc" : "seven-twelve");
+  const mutTerm = terms.mutationRecord.glossaryId ?? (record.stateCode === "KA" ? "mutation" : "ferfar");
 
   return (
     <div className="container py-8">
@@ -115,6 +120,7 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
             <WsTab value="twin" icon={Box} label={t("ws.twin")} dot={intel.boundary.encroachments.length ? "flag" : record.mapMatch.status !== "MATCH" ? "action" : undefined} />
             <WsTab value="family" icon={GitFork} label={t("ws.family")} dot={missingHeirs ? "flag" : undefined} />
             <WsTab value="hazard" icon={Radar} label={t("ws.hazard")} dot={intel.hazards.some((h) => h.status === "AFFECTED") ? "flag" : hazardHits ? "action" : undefined} />
+            <WsTab value="rules" icon={Scale} label={t("ws.rules")} />
           </TabsList>
         </div>
 
@@ -135,6 +141,9 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
               <FamilyTreeGraph nodes={intel.familyTree} stateCode={record.stateCode} />
             </CardContent>
           </Card>
+        </TabsContent>
+        <TabsContent value="rules" className="mt-6">
+          <StateRulesTab stateCode={record.lgd?.stateCode} />
         </TabsContent>
         <TabsContent value="hazard" className="mt-6">
           <HazardRadarPanel record={record} intel={intel} />

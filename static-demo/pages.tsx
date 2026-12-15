@@ -11,6 +11,7 @@ import { CostCalculator, type CalculatorPrefill } from "@/components/calculator/
 import { DealTracker } from "@/components/deal/deal-tracker";
 import { PartnerPortal } from "@/components/partner/partner-portal";
 import { LandMapViewer } from "@/components/map/land-map-viewer";
+import { StateRulesGuide } from "@/components/state-rules/state-rules-guide";
 import { getLandMapData } from "@/lib/geo/datasets";
 import { LAND_RECORDS, getRecordById } from "@/lib/data/land-records";
 import { rulePackSummaries, UPCOMING_STATES } from "@/lib/rule-packs/registry";
@@ -82,6 +83,7 @@ const TITLES: Record<string, string> = {
   "/deal-tracker": "Due Diligence Order & Deal Tracker · ZameenCheck",
   "/partner-portal": "Empanelled Lawyer & Surveyor Workbench · ZameenCheck",
   "/map": "Land Map Explorer · ZameenCheck",
+  "/state-rules": "State Land Rules & Eligibility Guide · ZameenCheck",
 };
 
 function LandMap({ focus }: { focus?: string }) {
@@ -109,6 +111,8 @@ export function RoutePage({ route }: { route: Route }) {
       return <PartnerPortal initialOrderId={route.param} />;
     case "/map":
       return <LandMap focus={route.param} />;
+    case "/state-rules":
+      return <StateRulesGuide initialState={route.param ? Number(route.param) : undefined} />;
     default:
       return <Home />;
   }

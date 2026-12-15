@@ -1,0 +1,3475 @@
+{
+  "$schema": "./state-land-rules.schema.json",
+  "version": "2026.12",
+  "lastReviewed": "2026-12-15",
+  "reviewedBy": "ZameenCheck Legal Content Desk",
+  "disclaimer": "Statutory rules are summarised here for buyer education only. They are not legal advice and can change by notification. Verify every point with a local revenue advocate before you pay a token or sign anything.",
+  "general": {
+    "rera": "Plotted developments above 500 sq m or with more than 8 plots must be registered with the state RERA before sale.",
+    "tds": "A resident buyer of property worth ₹50 lakh or more must deduct 1% TDS (s.194-IA); buying from an NRI seller means TDS under s.195 at the applicable rate.",
+    "benami": "Buying in someone else's name to get round a state restriction is a benami transaction and can lead to confiscation."
+  },
+  "states": [
+    {
+      "stateCode": 35,
+      "stateName": "Andaman and Nicobar Islands",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Andaman and Nicobar Islands Land Revenue and Land Reforms Regulation, 1966",
+          "note": "Transfers to non-residents need Deputy Commissioner permission."
+        },
+        {
+          "name": "Andaman and Nicobar Islands (Protection of Aboriginal Tribes) Regulation, 1956",
+          "note": "Tribal reserves are closed."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "RESTRICTED",
+        "summary": "Land may be transferred to a person from outside the islands only with the Deputy Commissioner's permission, which is limited. Agricultural land cannot be converted freely, and tribal reserves (including all of the Nicobars) are closed.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Deputy Commissioner permission under the 1966 Regulation."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PERMISSION",
+        "company": "PERMISSION",
+        "note": "Outsiders need Deputy Commissioner permission even for house sites."
+      },
+      "protectedLand": "Tribal reserves (Protection of Aboriginal Tribes Regulation); forest; CRZ and island-protection zones.",
+      "landCeilingLimit": "As under the 1966 Regulation.",
+      "naConversionRule": {
+        "name": "Diversion with Deputy Commissioner approval",
+        "summary": "Change of use needs the Deputy Commissioner and APWD / municipal approval.",
+        "authorities": [
+          "Deputy Commissioner",
+          "Port Blair Municipal Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Record of Rights (Khatauni)",
+          "short": "RoR",
+          "glossaryId": "khatauni"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil"
+        },
+        "parcelNumber": {
+          "en": "Survey / Plot No.",
+          "short": "Plot No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5%.",
+        "registration": "About 1%.",
+        "womenConcession": "Check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English",
+        "Bengali",
+        "Tamil"
+      ],
+      "officialPortals": [
+        {
+          "name": "A&N Administration (Revenue)",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "No Deputy Commissioner permission for a sale to an outsider.",
+        "Forest, CRZ or tribal-reserve land."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 28,
+      "stateName": "Andhra Pradesh",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Andhra Pradesh Land Reforms (Ceiling on Agricultural Holdings) Act, 1973"
+        },
+        {
+          "name": "AP Assigned Lands (Prohibition of Transfers) Act, 1977",
+          "note": "Assigned land cannot be sold (2023 amendment permits it after 20 years for some categories)."
+        },
+        {
+          "name": "AP Agricultural Land (Conversion for Non-Agricultural Purposes) Act, 2006 (NALA)"
+        },
+        {
+          "name": "AP Scheduled Areas Land Transfer Regulation, 1959 (1/70)",
+          "note": "No transfer of land in Agency areas to non-tribals."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy patta agricultural land in Andhra Pradesh within the ceiling. Government-assigned land has transfer bars, and in Agency (Scheduled) areas land cannot pass to non-tribals under Regulation 1/70.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Assigned land (D-Form patta); Agency areas (1/70 Regulation); Inam and endowment land; poramboke.",
+      "landCeilingLimit": "10 to 54 acres per family depending on irrigation class.",
+      "naConversionRule": {
+        "name": "NALA conversion",
+        "summary": "The RDO converts agricultural land under NALA on payment of a conversion fee; layout approval from the urban development authority or DTCP follows.",
+        "authorities": [
+          "RDO",
+          "Tahsildar",
+          "APCRDA / UDA / DTCP"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "ROR 1-B / Adangal (Pahani)",
+          "short": "1-B & Adangal",
+          "local": "1-బి / అడంగల్",
+          "glossaryId": "adangal"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Pattadar Passbook update)",
+          "short": "Mutation",
+          "local": "మ్యుటేషన్"
+        },
+        "cadastralMap": {
+          "en": "FMB / Village map",
+          "short": "FMB",
+          "local": "ఎఫ్‌ఎంబి"
+        },
+        "subDivisionUnit": {
+          "en": "Mandal",
+          "short": "Mandal",
+          "local": "మండలం"
+        },
+        "parcelNumber": {
+          "en": "Survey No.",
+          "short": "Survey No.",
+          "local": "సర్వే నంబర్"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "5% plus 1.5% transfer duty.",
+        "registration": "1% of value.",
+        "womenConcession": "No general concession."
+      },
+      "primaryLocalLanguages": [
+        "Telugu",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "MeeBhoomi",
+          "purpose": "1-B, Adangal and village maps",
+          "url": "https://meebhoomi.ap.gov.in"
+        },
+        {
+          "name": "IGRS Andhra Pradesh",
+          "purpose": "EC, market value and registration",
+          "url": "https://registration.ap.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The survey number is in the 22A prohibited-properties list.",
+        "Assigned (D-Form) land.",
+        "Plot in an Agency area."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 12,
+      "stateName": "Arunachal Pradesh",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Arunachal Pradesh (Land Settlement and Records) Act, 2000"
+        },
+        {
+          "name": "Bengal Eastern Frontier Regulation, 1873 (Inner Line Permit)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Land in Arunachal Pradesh is largely customary community land. People who are not Arunachal Pradesh Scheduled Tribes (APST) cannot own land; outsiders need an Inner Line Permit even to visit.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PROHIBITED",
+        "nriOci": "PROHIBITED",
+        "company": "PROHIBITED",
+        "note": "Outsiders cannot own land; leases or government allotment are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "Customary land of APST communities; reserved forests.",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Land Possession Certificate / Record of Rights",
+          "short": "LPC"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "English",
+        "Hindi"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 18,
+      "stateName": "Assam",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Assam Land and Revenue Regulation, 1886 (Chapter X)",
+          "note": "Tribal belts and blocks: non-protected classes cannot acquire land."
+        },
+        {
+          "name": "Assam (Temporarily Settled Districts) Tenancy Act, 1971"
+        },
+        {
+          "name": "Sixth Schedule (Bodoland, Karbi Anglong, Dima Hasao)",
+          "note": "Autonomous councils control land."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Outside tribal belts and blocks and Sixth Schedule areas, any Indian citizen can buy land in Assam. Inside tribal belts and blocks (Chapter X), only protected classes can hold land. Since 2024 the state has required extra verification and permission for land transfers between people of different religious communities.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "Deputy Commissioner permission; autonomous council approval in Sixth Schedule areas."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Urban periodic-patta land is transferable; annual patta (eksonia) and government land are not freely saleable."
+      },
+      "protectedLand": "Tribal belts and blocks (Chapter X); Sixth Schedule council areas; government (khas) and grazing (PGR / VGR) land; annual pattas.",
+      "landCeilingLimit": "50 bighas (about 16.5 acres) per family under the Assam Fixation of Ceiling on Land Holdings Act, 1956.",
+      "naConversionRule": {
+        "name": "Reclassification and building permission",
+        "summary": "Agricultural (Kheti) land needs reclassification by the Deputy Commissioner before building; GMDA / municipal permission follows.",
+        "authorities": [
+          "Deputy Commissioner",
+          "Circle Officer",
+          "GMDA / municipal board"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi / Chitha",
+          "short": "Jamabandi",
+          "local": "জমাবন্দী",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Namjari (Mutation)",
+          "short": "Namjari",
+          "local": "নামজাৰি"
+        },
+        "cadastralMap": {
+          "en": "Cadastral map (Dag map)",
+          "short": "Dag map"
+        },
+        "subDivisionUnit": {
+          "en": "Revenue Circle",
+          "short": "Circle",
+          "local": "চক্ৰ"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No.",
+          "local": "দাগ নং"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 8.25% (including surcharges); lower for women.",
+        "registration": "About 8.5% combined in some districts; check the current notification.",
+        "womenConcession": "Lower duty for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Assamese",
+        "Bodo",
+        "Bengali",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Dharitree",
+          "purpose": "Jamabandi and Namjari"
+        }
+      ],
+      "redFlags": [
+        "The village falls within a tribal belt or block.",
+        "Annual (eksonia) patta land, or khas / PGR / VGR land.",
+        "An inter-community transfer without the required clearance."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 10,
+      "stateName": "Bihar",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Bihar Land Reforms (Fixation of Ceiling Area and Acquisition of Surplus Land) Act, 1961"
+        },
+        {
+          "name": "Bihar Agricultural Land (Conversion for Non-Agricultural Purposes) Act, 2010"
+        },
+        {
+          "name": "Bihar Land Mutation Act, 2011"
+        },
+        {
+          "name": "Bihar Special Survey and Settlement Act, 2011",
+          "note": "Ongoing re-survey changes khesra numbers."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Bihar; the ceiling applies. Since 2019 the seller's name generally has to be on the online Jamabandi for the sale to register. The ongoing special survey is renumbering plots, so match old and new khesra numbers.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Land settled with landless / SC-ST families (bhoodan, parcha land) has transfer restrictions; Gair Mazarua (government) land cannot be bought.",
+      "landCeilingLimit": "15 to 45 acres per family depending on land class.",
+      "naConversionRule": {
+        "name": "Conversion under the Bihar Agricultural Land (Conversion) Act, 2010",
+        "summary": "Apply to the SDO for conversion and pay the conversion fee before building.",
+        "authorities": [
+          "SDO",
+          "Circle Officer (Anchal Adhikari)"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi Register / Khatiyan",
+          "short": "Jamabandi",
+          "local": "जमाबंदी पंजी / खतियान",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Dakhil-Kharij (Mutation)",
+          "short": "Dakhil-Kharij",
+          "local": "दाखिल-खारिज"
+        },
+        "cadastralMap": {
+          "en": "Survey map (Cadastral / Revisional survey)",
+          "short": "Survey map",
+          "local": "नक्शा"
+        },
+        "subDivisionUnit": {
+          "en": "Block / Anchal (Circle)",
+          "short": "Anchal",
+          "local": "अंचल"
+        },
+        "parcelNumber": {
+          "en": "Khesra / Khata No.",
+          "short": "Khesra No.",
+          "local": "खेसरा / खाता संख्या"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 6%; slightly lower for women.",
+        "registration": "2% of value.",
+        "womenConcession": "Small concession for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Urdu",
+        "Maithili",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Bihar Bhumi",
+          "purpose": "Jamabandi, Dakhil-Kharij, maps",
+          "url": "https://biharbhumi.bihar.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The seller's name is not on the online Jamabandi.",
+        "Gair Mazarua or bhoodan land in the khatiyan.",
+        "Old and new (special survey) khesra numbers do not reconcile."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 4,
+      "stateName": "Chandigarh",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Capital of Punjab (Development and Regulation) Act, 1952",
+          "note": "Leasehold and freehold sites sold by the Estate Office."
+        },
+        {
+          "name": "Punjab Land Revenue Act (as applicable)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Little agricultural land remains. Periphery land falls under the Punjab New Periphery Control Act, 1952, which bars most construction. Urban sites are allotted by the Estate Office.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Sites are transferred through the Estate Office; check leasehold or freehold conversion and any share-wise ('fractional') sale bans."
+      },
+      "protectedLand": "Periphery Control Act areas: construction is largely prohibited.",
+      "landCeilingLimit": "Not material: largely urban.",
+      "naConversionRule": {
+        "name": "Estate Office / Periphery Control",
+        "summary": "Use is fixed by the Chandigarh Master Plan; change of use requires the Estate Office.",
+        "authorities": [
+          "Estate Office, UT Chandigarh"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi / Estate Office records",
+          "short": "Jamabandi",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal / transfer in Estate Office",
+          "short": "Transfer entry",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Site plan (Estate Office)",
+          "short": "Site plan"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil"
+        },
+        "parcelNumber": {
+          "en": "Site / Khasra No.",
+          "short": "Site No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 6%.",
+        "registration": "1% (capped).",
+        "womenConcession": "Check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Punjabi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Estate Office, Chandigarh",
+          "purpose": "Site records and transfers"
+        }
+      ],
+      "redFlags": [
+        "Share-wise (fractional) sale of a residential site.",
+        "Construction in the periphery-control belt."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 22,
+      "stateName": "Chhattisgarh",
+      "localName": "छत्तीसगढ़",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Chhattisgarh Land Revenue Code, 1959",
+          "note": "s.165(6): land of aboriginal tribes cannot pass to non-tribals in Scheduled Areas, and elsewhere only with Collector permission."
+        },
+        {
+          "name": "Chhattisgarh Ceiling on Agricultural Holdings Act, 1960"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy agricultural land that is not tribal land. Tribal land cannot be transferred to a non-tribal in Scheduled Areas, and elsewhere needs Collector permission (s.165(6)).",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "Collector permission (s.165(6)) for tribal land outside Scheduled Areas."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Tribal land (s.165(6)); government (Nazul / Chhote-Bade Jhad ka Jungle) land.",
+      "landCeilingLimit": "7.5 ha (irrigated) to 21.8 ha (dry) per family.",
+      "naConversionRule": {
+        "name": "Diversion (s.172, Land Revenue Code)",
+        "summary": "Diversion of agricultural land to non-agricultural use through the SDO (Revenue); town-and-country-planning permission for layouts.",
+        "authorities": [
+          "SDO (Revenue)",
+          "Town and Country Planning",
+          "Municipal body"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "B-1 / Khasra",
+          "short": "B-1 / Khasra",
+          "local": "बी-1 / खसरा"
+        },
+        "mutationRecord": {
+          "en": "Namantaran (Mutation)",
+          "short": "Namantaran",
+          "local": "नामांतरण"
+        },
+        "cadastralMap": {
+          "en": "Bhu-Naksha",
+          "short": "Bhu-Naksha",
+          "local": "भू-नक्शा",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5%; lower for women.",
+        "registration": "About 4%.",
+        "womenConcession": "Concession for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Chhattisgarhi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Bhuiyan",
+          "purpose": "B-1, khasra and Bhu-Naksha",
+          "url": "https://bhuiyan.cg.nic.in"
+        }
+      ],
+      "redFlags": [
+        "The seller is recorded as a tribal bhumiswami and there is no Collector permission.",
+        "Plot in a Scheduled Area (Bastar, Surguja divisions)."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 7,
+      "stateName": "Delhi",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Delhi Land Reforms Act, 1954",
+          "note": "s.33 restricts transfers leaving less than 8 standard acres; s.81 non-agricultural use can lead to vesting in the Gaon Sabha."
+        },
+        {
+          "name": "Delhi Development Act, 1957",
+          "note": "Master Plan and land pooling."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian may buy agricultural land in Delhi, but s.33 restricts transfers that fragment small holdings, and using it for non-agricultural purposes without permission can lead to the land vesting in the Gaon Sabha (s.81). Most rural land is now in the land-pooling or urbanisable zone; check its status.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Revenue Department (SDM) permission under s.33 for transfers below the standard area."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Freehold DDA / authorised-colony property is freely transferable; unauthorised colonies need PM-UDAY conveyance."
+      },
+      "protectedLand": "Gaon Sabha land, Ridge (forest) land and land notified for acquisition cannot be bought.",
+      "landCeilingLimit": "8 standard acres is the fragmentation floor under s.33; ceiling under the Delhi Land Holdings (Ceiling) Act, 1960.",
+      "naConversionRule": {
+        "name": "s.81 permission / Master Plan land use",
+        "summary": "Non-agricultural use of agricultural land needs revenue permission; urban development follows the Master Plan and land-pooling policy (DDA).",
+        "authorities": [
+          "SDM / Revenue Department",
+          "DDA",
+          "Municipal Corporation of Delhi"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatauni / Jamabandi",
+          "short": "Khatauni",
+          "local": "खतौनी",
+          "glossaryId": "khatauni"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Dakhil-Kharij)",
+          "short": "Mutation",
+          "local": "दाखिल-खारिज"
+        },
+        "cadastralMap": {
+          "en": "Shajra / Aks Shajra",
+          "short": "Shajra",
+          "local": "शजरा"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil / Sub-Division",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "6% for men, 4% for women, 5% for joint purchase.",
+        "registration": "1% of value plus ₹100 pasting fee.",
+        "womenConcession": "2 percentage points lower for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English",
+        "Urdu",
+        "Punjabi"
+      ],
+      "officialPortals": [
+        {
+          "name": "Delhi Revenue Department (land records)",
+          "purpose": "Khatauni and mutation"
+        },
+        {
+          "name": "Delhi e-registration (NGDRS)",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "A plot sold by GPA / agreement in an unauthorised colony.",
+        "Land shown as Gaon Sabha or notified for acquisition."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 30,
+      "stateName": "Goa",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Goa Land Revenue Code, 1968",
+          "note": "s.32 conversion (Sanad)."
+        },
+        {
+          "name": "Goa, Daman and Diu Agricultural Tenancy Act, 1964",
+          "note": "Tenanted (mundkar / kul) land cannot be sold freely."
+        },
+        {
+          "name": "Goa Land Use (Regulation) Act, 1991",
+          "note": "Tenanted agricultural land cannot be used for non-agricultural purposes."
+        },
+        {
+          "name": "Goa Regional Plan / Town and Country Planning Act, 1974"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "There is no general agriculturist-only rule in Goa, but agricultural land is strictly protected: tenanted land (mundkar or tenant claims) cannot be converted, orchard, khazan and paddy land is zoned for agriculture in the Regional Plan, and conversion (Sanad) is difficult outside settlement zones.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Settlement-zone plots with Sanad and approved sub-division can be bought; check CRZ, slope and eco-sensitive zoning."
+      },
+      "protectedLand": "Tenanted (mundkar) land; khazan, orchard and paddy land; comunidade land (needs Comunidade approval); CRZ and Western Ghats eco-sensitive areas.",
+      "landCeilingLimit": "Ceiling under the Goa, Daman and Diu Agricultural Tenancy Act framework.",
+      "naConversionRule": {
+        "name": "Conversion Sanad (Goa Land Revenue Code, s.32)",
+        "summary": "The Collector grants a conversion Sanad only where the Regional Plan / ODP zones the land as settlement; TCP technical clearance is required.",
+        "authorities": [
+          "Collector",
+          "Town and Country Planning Department",
+          "Panchayat / municipality"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Form I & XIV",
+          "short": "Form I & XIV",
+          "local": "फॉर्म १ व १४"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Form III)",
+          "short": "Form III mutation"
+        },
+        "cadastralMap": {
+          "en": "Survey plan",
+          "short": "Survey plan"
+        },
+        "subDivisionUnit": {
+          "en": "Taluka",
+          "short": "Taluka",
+          "local": "तालुको"
+        },
+        "parcelNumber": {
+          "en": "Survey No. / Sub-division",
+          "short": "Survey No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "3.5% to 6% depending on value.",
+        "registration": "3% to 4% depending on value.",
+        "womenConcession": "Concessions for women buyers in certain value bands; check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Konkani",
+        "Marathi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Goa land records (Dharani)",
+          "purpose": "Form I & XIV and mutation"
+        },
+        {
+          "name": "Goa registration (IGR)",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "A mundkar or tenant name in Form I & XIV, or a pending tenancy case.",
+        "Orchard, khazan or paddy land sold as a 'villa plot'.",
+        "Comunidade land without a Comunidade transfer order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 24,
+      "stateName": "Gujarat",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Gujarat Tenancy and Agricultural Lands Act, 1948",
+          "note": "s.63 bars non-agriculturists; s.63AA permits bona fide industrial use."
+        },
+        {
+          "name": "Gujarat Land Revenue Code, 1879",
+          "note": "s.65 non-agricultural (NA) permission; s.135 mutation."
+        },
+        {
+          "name": "Gujarat Agricultural Lands Ceiling Act, 1960"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "RESTRICTED",
+        "summary": "Only a person who is an agriculturist in Gujarat may buy agricultural land. Agriculturist status from another state is not accepted, and a non-agriculturist needs Collector permission (granted mainly under s.63AA for bona fide industrial use).",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Collector permission under s.63 / s.63AA of the Tenancy Act."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Land of Scheduled Tribes cannot be transferred to non-tribals without Collector sanction (s.73AA of the Land Revenue Code). 'New and impartible tenure' (નવી શરત) land needs premium and permission before sale.",
+      "landCeilingLimit": "About 10–54 acres per family depending on irrigation class.",
+      "naConversionRule": {
+        "name": "NA permission (Gujarat Land Revenue Code, s.65)",
+        "summary": "Apply to the Collector (largely online) for NA use; within notified urban development areas the town-planning scheme governs. Premium is payable for new-tenure land.",
+        "authorities": [
+          "Collector",
+          "Mamlatdar",
+          "Urban development authority / Town Planning"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "7/12 & 8-A (Village Forms)",
+          "short": "7/12 & 8-A",
+          "local": "૭/૧૨ અને ૮-અ ઉતારા"
+        },
+        "mutationRecord": {
+          "en": "Hakk Patrak (Village Form 6) mutation entry",
+          "short": "Form 6 entry",
+          "local": "હક્કપત્રક (ગામ નમૂનો ૬)"
+        },
+        "cadastralMap": {
+          "en": "Survey map / Re-survey map",
+          "short": "Survey map",
+          "local": "માપણી નકશો"
+        },
+        "subDivisionUnit": {
+          "en": "Taluka",
+          "short": "Taluka",
+          "local": "તાલુકો"
+        },
+        "parcelNumber": {
+          "en": "Survey / Block No.",
+          "short": "Survey No.",
+          "local": "સર્વે / બ્લોક નંબર"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 4.9% (4.9% including surcharge).",
+        "registration": "1% of value.",
+        "womenConcession": "Registration fee waived for women buyers on residential property."
+      },
+      "primaryLocalLanguages": [
+        "Gujarati",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "AnyROR",
+          "purpose": "7/12, 8-A and mutation entries",
+          "url": "https://anyror.gujarat.gov.in"
+        },
+        {
+          "name": "GARVI",
+          "purpose": "Jantri rates and registration",
+          "url": "https://garvi.gujarat.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The 7/12 shows 'new and impartible tenure' (નવી શરત) without premium paid.",
+        "The seller is a non-agriculturist who bought farmland without s.63 permission.",
+        "Tribal land in the chain without Collector sanction."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 6,
+      "stateName": "Haryana",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Haryana Ceiling on Land Holdings Act, 1972"
+        },
+        {
+          "name": "Punjab Land Revenue Act, 1887 (as applicable in Haryana)"
+        },
+        {
+          "name": "Punjab Scheduled Roads and Controlled Areas Restriction of Unregulated Development Act, 1963",
+          "note": "CLU from DTCP in controlled areas."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Haryana. The ceiling applies, and building on it needs a Change of Land Use (CLU) from the Town and Country Planning Department.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Shamlat and panchayat land, and land under Section 4 / 5 of the Punjab Land Preservation Act (PLPA, Aravalli forest areas), cannot be built on.",
+      "landCeilingLimit": "7.25 standard acres (assured irrigation) to 21.8 standard acres per family.",
+      "naConversionRule": {
+        "name": "Change of Land Use (CLU) — DTCP",
+        "summary": "In controlled areas DTCP grants CLU; colonies need a licence under the Haryana Development and Regulation of Urban Areas Act, 1975.",
+        "authorities": [
+          "DTCP Haryana",
+          "HSVP / urban local body"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi (Fard)",
+          "short": "Jamabandi",
+          "local": "जमाबंदी (फर्द)",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal (Mutation)",
+          "short": "Intkal",
+          "local": "इंतकाल",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Aks Shajra / Bhu-Naksha",
+          "short": "Aks Shajra",
+          "local": "अक्स शजरा"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra / Killa No.",
+          "short": "Khasra No.",
+          "local": "खसरा / किला नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "7% for men and 5% for women in urban areas; 5% and 3% in rural areas.",
+        "registration": "Slab-based, up to ₹50,000.",
+        "womenConcession": "2 percentage points lower for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Jamabandi Haryana (HALRIS)",
+          "purpose": "Jamabandi and mutation",
+          "url": "https://jamabandi.nic.in"
+        }
+      ],
+      "redFlags": [
+        "The land is in a PLPA-notified (Aravalli) area.",
+        "An 'unapproved colony' plot with no DTCP licence.",
+        "A sale by GPA in place of a registered sale deed."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 2,
+      "stateName": "Himachal Pradesh",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Himachal Pradesh Tenancy and Land Reforms Act, 1972",
+          "note": "s.118: no land can be transferred to a non-agriculturist (including most non-Himachalis) without state government permission."
+        },
+        {
+          "name": "Himachal Pradesh Land Revenue Act, 1954"
+        },
+        {
+          "name": "Himachal Pradesh Ceiling on Land Holdings Act, 1972"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Under s.118, no land of any kind (farmland, a plot or even a house) can be transferred to a non-agriculturist of Himachal Pradesh without prior permission from the state government. Outsiders, including other Indians, are non-agriculturists for this purpose. Permission is granted case by case, usually for a house up to about 500 sq m or for approved projects, with a time limit to use the land.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "State government permission under s.118 (applied through the Deputy Commissioner), with conditions on area, use and time."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PERMISSION",
+        "company": "PERMISSION",
+        "note": "s.118 also covers buildings and plots, so non-Himachali buyers need permission even for a flat or house, unless it is in a project already cleared for sale to outsiders."
+      },
+      "protectedLand": "Scheduled Areas (Kinnaur, Lahaul-Spiti, Pangi and Bharmour) restrict transfer of tribal land. Forest land cannot be bought; 'Shamlat' (common) land is not transferable.",
+      "landCeilingLimit": "10 to 70 standard acres depending on land class (lower for irrigated, higher for hill and orchard land).",
+      "naConversionRule": {
+        "name": "Change of use under the HP Town and Country Planning Act",
+        "summary": "Building outside planning areas still needs a no-objection from the Town and Country Planning Department; inside planning areas, building permission follows the development plan. s.118 permission comes first for outsiders.",
+        "authorities": [
+          "State government (s.118)",
+          "Deputy Commissioner",
+          "Town and Country Planning Department"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi",
+          "short": "Jamabandi",
+          "local": "जमाबंदी",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal (Mutation)",
+          "short": "Intkal",
+          "local": "इंतकाल",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Tatima / Mussavi (field map)",
+          "short": "Tatima",
+          "local": "ततीमा / मुसावी"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "6% for men, 4% for women, 5% for joint purchase (urban areas; rural rates are a little lower).",
+        "registration": "2% of value (capped).",
+        "womenConcession": "2 percentage points lower stamp duty for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "HP land records (Himbhoomi)",
+          "purpose": "Jamabandi and Intkal"
+        },
+        {
+          "name": "HP e-registration",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "The seller says 's.118 is just a formality' or proposes a long lease or a power of attorney instead.",
+        "The land is recorded as forest, shamlat or nautor.",
+        "There is no s.118 approval letter in the buyer's name."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. For NRIs, s.118 applies on top of FEMA, so even residential property needs state permission."
+    },
+    {
+      "stateCode": 1,
+      "stateName": "Jammu and Kashmir",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Jammu and Kashmir Land Revenue Act, 1996 (Samvat) as adapted in 2020",
+          "note": "s.133-B: agricultural land can be transferred only to an agriculturist, subject to exceptions with permission."
+        },
+        {
+          "name": "Jammu and Kashmir Development Act, 1970 (as adapted)",
+          "note": "Since 2020 any Indian may buy non-agricultural land."
+        },
+        {
+          "name": "Jammu and Kashmir Agrarian Reforms Act, 1976"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "RESTRICTED",
+        "summary": "Since the 2020 adaptation orders, any Indian citizen can buy non-agricultural land in Jammu and Kashmir. Agricultural land, however, can be transferred only to an agriculturist (someone who personally cultivates land in J&K), unless the government permits it for a non-agricultural use.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "District Collector / government permission under s.133-B for non-agricultural use."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Since 2020 non-agricultural land is open to all Indian buyers, NRIs (FEMA permitting) and companies."
+      },
+      "protectedLand": "State (Khalsa / Kahcharai) land, evacuee property and forest land cannot be bought.",
+      "landCeilingLimit": "About 12.5 standard acres per person under the Agrarian Reforms Act.",
+      "naConversionRule": {
+        "name": "Change of land use (s.133-A/B, Land Revenue Act)",
+        "summary": "Agricultural land needs government permission to be used for non-agricultural purposes, then development-authority building permission.",
+        "authorities": [
+          "Deputy Commissioner",
+          "Divisional Commissioner",
+          "Development authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi / Khasra Girdawari",
+          "short": "Jamabandi",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal (Mutation)",
+          "short": "Intkal",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Masavi / Shajra (field map)",
+          "short": "Masavi"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "7% for men; 3% for women (exempt in some categories).",
+        "registration": "1.2% of value.",
+        "womenConcession": "Substantially lower duty for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Kashmiri",
+        "Dogri",
+        "Urdu",
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "J&K land records (Apna Khata / LRIS)",
+          "purpose": "Jamabandi"
+        },
+        {
+          "name": "J&K e-registration (NGDRS)",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "Agricultural land offered to a non-agriculturist without s.133-B permission.",
+        "Kahcharai, Khalsa or evacuee land in the khasra history."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 20,
+      "stateName": "Jharkhand",
+      "localName": "झारखंड",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Chotanagpur Tenancy Act, 1908 (CNT Act)",
+          "note": "s.46: raiyati land of Scheduled Tribes can pass only to another ST within the same police-station area, with Deputy Commissioner permission."
+        },
+        {
+          "name": "Santhal Pargana Tenancy Act, 1949 (SPT Act)",
+          "note": "Raiyati land in Santhal Pargana is largely non-transferable."
+        },
+        {
+          "name": "Bihar Land Reforms Act (as adapted in Jharkhand)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Large parts of Jharkhand are covered by the CNT and SPT Acts. Land of Scheduled Tribes (and in many areas Scheduled Castes and backward classes) can pass only to a member of the same community in the same area, with the Deputy Commissioner's permission. In the Santhal Pargana, raiyati land is largely not saleable at all. General (non-protected) land can be bought by any Indian.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Deputy Commissioner permission under s.46 CNT Act (only within the protected community)."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Urban plots on non-CNT / non-SPT land are freely transferable; confirm the khatiyan status first."
+      },
+      "protectedLand": "CNT / SPT raiyati land, Gair Mazarua (government) land and Bhuinhari / Mundari Khuntkatti land.",
+      "landCeilingLimit": "As under the Bihar ceiling law (15–45 acres by class).",
+      "naConversionRule": {
+        "name": "Conversion and map approval",
+        "summary": "Land use change via the Circle Officer / SDO and the development authority (RRDA in Ranchi).",
+        "authorities": [
+          "Circle Officer",
+          "SDO / Deputy Commissioner",
+          "RRDA / municipal body"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatiyan / Register-II",
+          "short": "Khatiyan",
+          "local": "खतियान / पंजी-II",
+          "glossaryId": "khatian"
+        },
+        "mutationRecord": {
+          "en": "Dakhil-Kharij (Mutation)",
+          "short": "Dakhil-Kharij",
+          "local": "दाखिल-खारिज"
+        },
+        "cadastralMap": {
+          "en": "Survey map (Cadastral)",
+          "short": "Survey map",
+          "local": "नक्शा"
+        },
+        "subDivisionUnit": {
+          "en": "Block / Circle (Anchal)",
+          "short": "Circle",
+          "local": "अंचल"
+        },
+        "parcelNumber": {
+          "en": "Plot / Khata No.",
+          "short": "Plot No.",
+          "local": "प्लॉट / खाता संख्या"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "4%.",
+        "registration": "3% of value.",
+        "womenConcession": "Concessions for women have been offered from time to time; check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Santali",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Jharbhoomi",
+          "purpose": "Register-II, khatiyan, mutation",
+          "url": "https://jharbhoomi.jharkhand.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The khatiyan records the raiyat as Scheduled Tribe and you are outside that community / police-station area.",
+        "A 'gift' or long lease used to get round the CNT / SPT Act.",
+        "Gair Mazarua land."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 29,
+      "stateName": "Karnataka",
+      "localName": "ಕರ್ನಾಟಕ",
+      "type": "STATE",
+      "coverage": "DETAILED",
+      "rulePack": "KA",
+      "governingActs": [
+        {
+          "name": "Karnataka Land Reforms Act, 1961 (as amended in 2020)",
+          "note": "The 2020 amendment omitted s.79A, 79B and 79C, removing the income cap and the agriculturist-only bar."
+        },
+        {
+          "name": "Karnataka Land Revenue Act, 1964",
+          "note": "s.95 conversion (DC conversion), s.128 mutation; recent amendments allow faster conversion where the land use matches the master plan."
+        },
+        {
+          "name": "Karnataka Scheduled Castes and Scheduled Tribes (Prohibition of Transfer of Certain Lands) Act, 1978 (PTCL)",
+          "note": "Granted land to SC/ST beneficiaries cannot be sold without government permission; sales can be voided."
+        },
+        {
+          "name": "Karnataka Land Grant Rules, 1969",
+          "note": "Granted (Darkhast / saguvali chit) land has a non-alienation period."
+        },
+        {
+          "name": "Karnataka Stamp Act, 1957 · Registration Act, 1908",
+          "note": "Duty on guidance value or consideration, whichever is higher."
+        },
+        {
+          "name": "Karnataka Town and Country Planning Act, 1961 · Karnataka Municipal Corporations Act (A-Khata / B-Khata) · RERA, 2016",
+          "note": "Layout approval (BDA / BMRDA / DTCP), Khata status and RERA for plotted projects."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Since 2020 any Indian citizen, agriculturist or not, can buy agricultural land in Karnataka: the old s.79A income cap and s.79B bar on non-agriculturists and companies were removed. The holding ceiling still applies, and NRIs / OCIs remain barred by FEMA. Educational, religious and charitable institutions and companies can buy within the ceiling; above it, s.109 government permission is needed for industrial use.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "None for individuals within the ceiling. s.109 sanction for industrial / institutional holdings beyond the ceiling."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "DC-converted plots with an approved layout and A-Khata (or E-Khata in Bengaluru) are freely transferable. Revenue sites on unconverted land and B-Khata plots carry approval risk."
+      },
+      "protectedLand": "PTCL land (granted to SC / ST) cannot be transferred without government sanction; such sales are void and the land can be restored decades later. Darkhast / granted land has a non-alienation period (often 15 years). Forest, gomala (grazing) and rajakaluve (stormwater-drain) buffers cannot be built on.",
+      "landCeilingLimit": "Ceiling under s.63 is counted in 'units' weighted by land class (irrigated land counts more than dry land). The 2020 amendment doubled it to 20 units for a family of up to five, with a maximum of 40 units for larger families (roughly 20–40 acres of the best irrigated land, more for dry land).",
+      "naConversionRule": {
+        "name": "DC conversion (Karnataka Land Revenue Act, s.95)",
+        "summary": "Agricultural land must be converted to non-agricultural use by the Deputy Commissioner before building. Where the intended use matches the zoning in an approved master plan, the amended s.95 allows conversion largely on application and payment of fees within a fixed time. After conversion you still need layout approval (BDA, BMRDA or a local planning authority) and Khata.",
+        "authorities": [
+          "Deputy Commissioner (DC)",
+          "Tahsildar",
+          "BDA / BMRDA / local planning authority (layout approval)",
+          "Greater Bengaluru Authority / municipality / gram panchayat (Khata)"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "RTC / Pahani",
+          "short": "RTC (Pahani)",
+          "local": "ಪಹಣಿ (ಆರ್‌ಟಿಸಿ)",
+          "glossaryId": "rtc"
+        },
+        "mutationRecord": {
+          "en": "Mutation Register (MR)",
+          "short": "MR",
+          "local": "ಮ್ಯುಟೇಶನ್ ರಿಜಿಸ್ಟರ್",
+          "glossaryId": "mutation"
+        },
+        "cadastralMap": {
+          "en": "Tippan / Akarbandh / Dishaank sketch",
+          "short": "Tippan & Akarbandh",
+          "local": "ಟಿಪ್ಪಣ್ / ಆಕಾರಬಂದ್",
+          "glossaryId": "akarbandh"
+        },
+        "subDivisionUnit": {
+          "en": "Taluk",
+          "short": "Taluk",
+          "local": "ತಾಲ್ಲೂಕು"
+        },
+        "parcelNumber": {
+          "en": "Survey No. (Sy. No.) / Hissa",
+          "short": "Sy. No.",
+          "local": "ಸರ್ವೆ ನಂಬರ್"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "5% of value, plus a cess of 10% of the duty and a surcharge of 2%–3% of the duty: about 5.6%–5.65% in Bengaluru.",
+        "registration": "2% of value.",
+        "womenConcession": "No gender-based stamp-duty concession at present."
+      },
+      "primaryLocalLanguages": [
+        "Kannada",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Bhoomi",
+          "purpose": "RTC / Pahani and Mutation Register",
+          "url": "https://landrecords.karnataka.gov.in"
+        },
+        {
+          "name": "Kaveri Online",
+          "purpose": "Guidance value, Encumbrance Certificate, registration",
+          "url": "https://kaveri.karnataka.gov.in"
+        },
+        {
+          "name": "Dishaank",
+          "purpose": "Survey-number map on mobile (app)"
+        },
+        {
+          "name": "Karnataka RERA",
+          "purpose": "Plotted / layout project registration",
+          "url": "https://rera.karnataka.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The RTC shows the land as granted ('Darkhast', 'saguvali chit') or PTCL, or names an SC / ST grantee in the chain.",
+        "The site is a 'revenue site' on unconverted land, or the Khata is a B-Khata.",
+        "The Tippan / Akarbandh area differs from the RTC area, or a hissa (sub-division) is not surveyed (no 11E sketch).",
+        "The plot is within a rajakaluve or lake buffer.",
+        "A mutation (MR) is pending, or a family partition is unregistered.",
+        "The layout is not approved by BDA / BMRDA or the local planning authority."
+      ],
+      "lastReviewed": "2026-12-15",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 32,
+      "stateName": "Kerala",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Kerala Land Reforms Act, 1963",
+          "note": "Ceiling; plantation exemptions."
+        },
+        {
+          "name": "Kerala Conservation of Paddy Land and Wetland Act, 2008",
+          "note": "Paddy land and wetland cannot be converted, except as allowed in the data bank."
+        },
+        {
+          "name": "Kerala Land Utilisation Order, 1967"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy agricultural land in Kerala, within the ceiling, but paddy land and wetland recorded in the data bank cannot be converted or filled. Plantations are exempt from the ceiling but cannot be broken up freely.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Paddy / wetland in the data bank; tribal land (Kerala Scheduled Tribes (Restriction on Transfer of Lands) Act, 1999); puramboke (government) land; forest and ESZ.",
+      "landCeilingLimit": "5 standard acres for a single person, 10 standard acres for a family of up to five, up to 15 for larger families.",
+      "naConversionRule": {
+        "name": "Land-type change (Form 6 / data-bank exclusion) and building permit",
+        "summary": "Land recorded as 'nilam' (paddy) must first be removed from the data bank or approved under the Paddy Land Act (Form 5 / 6) before building; then local-body building permit.",
+        "authorities": [
+          "RDO (Revenue Divisional Officer)",
+          "Village Officer",
+          "Panchayat / municipality"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Thandaper / Possession Certificate",
+          "short": "Thandaper",
+          "local": "തണ്ടപ്പേര്"
+        },
+        "mutationRecord": {
+          "en": "Pokkuvaravu (Mutation)",
+          "short": "Pokkuvaravu",
+          "local": "പോക്കുവരവ്"
+        },
+        "cadastralMap": {
+          "en": "Re-survey sketch (FMB)",
+          "short": "Re-survey sketch",
+          "local": "സർവേ സ്കെച്ച്"
+        },
+        "subDivisionUnit": {
+          "en": "Taluk",
+          "short": "Taluk",
+          "local": "താലൂക്ക്"
+        },
+        "parcelNumber": {
+          "en": "Re-survey / Survey No.",
+          "short": "Survey No.",
+          "local": "സർവേ നമ്പർ"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "8%.",
+        "registration": "2% of value.",
+        "womenConcession": "No general concession."
+      },
+      "primaryLocalLanguages": [
+        "Malayalam",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Kerala Revenue (ReLIS) land records",
+          "purpose": "Thandaper and mutation"
+        },
+        {
+          "name": "Kerala Registration",
+          "purpose": "Registration and fair value",
+          "url": "https://keralaregistration.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The plot is recorded as 'nilam' (paddy) or wetland in the data bank.",
+        "Puramboke land, or a plot near a river or backwater bund.",
+        "Ecologically fragile land (EFL) or ESZ notification."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 37,
+      "stateName": "Ladakh",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Jammu and Kashmir Land Revenue Act (as extended to Ladakh)",
+          "note": "Agricultural land transfer only to agriculturists."
+        },
+        {
+          "name": "Ladakh Autonomous Hill Development Council Acts (Leh and Kargil)",
+          "note": "Councils administer land allotment."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Ladakh is overwhelmingly Scheduled Tribe and its hill councils control land allotment. Agricultural land can pass only to local agriculturists, and outsiders generally cannot buy land except through government allotment or with special permission.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "UT administration / hill council permission (case by case)."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PROHIBITED",
+        "company": "PERMISSION",
+        "note": "Most land is state land allotted by the hill councils; private purchase by outsiders is highly restricted."
+      },
+      "protectedLand": "Most land is state or community land; tribal land transfers to non-locals are restricted.",
+      "landCeilingLimit": "As under the J&K Agrarian Reforms framework.",
+      "naConversionRule": {
+        "name": "Change of use with UT / hill council permission",
+        "summary": "Non-agricultural use needs administration permission.",
+        "authorities": [
+          "Deputy Commissioner (Leh / Kargil)",
+          "LAHDC"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi",
+          "short": "Jamabandi",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal (Mutation)",
+          "short": "Intkal",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Masavi (field map)",
+          "short": "Masavi"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Follows the J&K framework; check the current UT notification.",
+        "registration": "About 1%–1.2%.",
+        "womenConcession": "Check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Ladakhi (Bhoti)",
+        "Purgi",
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue), Leh / Kargil",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any private 'sale' of land to an outsider without a government permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 31,
+      "stateName": "Lakshadweep",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Laccadive, Minicoy and Amindivi Islands Land Revenue and Tenancy Regulation, 1965",
+          "note": "Transfer of land to non-islanders is prohibited."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Nearly all residents are Scheduled Tribes, and land cannot be transferred to anyone who is not a native of the islands. Outsiders cannot buy land; even visiting needs an entry permit.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "Not available to outsiders."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PROHIBITED",
+        "nriOci": "PROHIBITED",
+        "company": "PROHIBITED",
+        "note": "No land is available for purchase by people from outside the islands."
+      },
+      "protectedLand": "All island land.",
+      "landCeilingLimit": "Not applicable to outsiders.",
+      "naConversionRule": {
+        "name": "Administration approval",
+        "summary": "Any change of use requires the UT administration.",
+        "authorities": [
+          "Collector, Lakshadweep"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Land register (Pattayam)",
+          "short": "Land register"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Island survey map",
+          "short": "Survey map"
+        },
+        "subDivisionUnit": {
+          "en": "Sub-Division",
+          "short": "Sub-Division"
+        },
+        "parcelNumber": {
+          "en": "Survey No.",
+          "short": "Survey No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Not applicable to outsiders.",
+        "registration": "Not applicable to outsiders.",
+        "womenConcession": "Not applicable."
+      },
+      "primaryLocalLanguages": [
+        "Malayalam",
+        "Jeseri",
+        "Mahl",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Lakshadweep Administration (Revenue)",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any offer of land to a non-islander."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. Lakshadweep's land regulation bars all outsiders, so NRIs cannot buy here at all."
+    },
+    {
+      "stateCode": 23,
+      "stateName": "Madhya Pradesh",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Madhya Pradesh Land Revenue Code, 1959",
+          "note": "s.165(6) tribal land protection; s.59 diversion (amended 2018)."
+        },
+        {
+          "name": "MP Ceiling on Agricultural Holdings Act, 1960"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy agricultural land in Madhya Pradesh, except tribal land: in Scheduled Areas it cannot pass to non-tribals, and elsewhere it needs Collector permission (s.165(6)).",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "Collector permission under s.165(6) for tribal land outside Scheduled Areas."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Tribal land (s.165(6)); government (Nazul / Charnoi) land; land leased under Bhoomi Swami pattas has restrictions.",
+      "landCeilingLimit": "10 to 54 standard acres depending on irrigation.",
+      "naConversionRule": {
+        "name": "Diversion (s.59 / s.172, Land Revenue Code)",
+        "summary": "Since 2018, the owner declares the diversion and pays premium online; colonisation needs a colony licence and TNCP layout approval.",
+        "authorities": [
+          "SDO (Revenue)",
+          "TNCP",
+          "Municipal body"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khasra / B-1 / Khatauni",
+          "short": "B-1 / Khasra",
+          "local": "खसरा / बी-1 / खतौनी"
+        },
+        "mutationRecord": {
+          "en": "Namantaran (Mutation)",
+          "short": "Namantaran",
+          "local": "नामांतरण"
+        },
+        "cadastralMap": {
+          "en": "Bhu-Naksha",
+          "short": "Bhu-Naksha",
+          "local": "भू-नक्शा",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 7.5% (including duties and cesses).",
+        "registration": "3% of value.",
+        "womenConcession": "Small concession for women buyers in some categories; check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "MP Bhulekh",
+          "purpose": "Khasra, B-1 and maps",
+          "url": "https://mpbhulekh.gov.in"
+        },
+        {
+          "name": "Sampada 2.0",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "Tribal seller without s.165(6) permission.",
+        "Illegal colony without TNCP layout or colony licence."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 27,
+      "stateName": "Maharashtra",
+      "localName": "महाराष्ट्र",
+      "type": "STATE",
+      "coverage": "DETAILED",
+      "rulePack": "MH",
+      "governingActs": [
+        {
+          "name": "Maharashtra Tenancy and Agricultural Lands Act, 1948",
+          "note": "s.63 bars sale of agricultural land to non-agriculturists without Collector permission; s.63-1A allows bona fide industrial use."
+        },
+        {
+          "name": "Maharashtra Land Revenue Code, 1966",
+          "note": "s.42–42D non-agricultural (NA) use, deemed NA in Development Plan areas; s.150 mutation (Ferfar)."
+        },
+        {
+          "name": "Maharashtra Agricultural Lands (Ceiling on Holdings) Act, 1961",
+          "note": "Holding ceiling by irrigation class."
+        },
+        {
+          "name": "Maharashtra Prevention of Fragmentation and Consolidation of Holdings Act, 1947 (Tukde Bandi)",
+          "note": "Transfers below the notified standard area are restricted; relaxed for plots in urban / Development Plan areas by later amendments."
+        },
+        {
+          "name": "Maharashtra Land Revenue (Occupancy of Class-II / New & Restricted Tenure) rules",
+          "note": "Inam, Vatan and other Class-II land needs Collector permission and a nazrana before sale."
+        },
+        {
+          "name": "Maharashtra Stamp Act, 1958 · Registration Act, 1908",
+          "note": "Stamp duty on market value (Ready Reckoner) or consideration, whichever is higher."
+        },
+        {
+          "name": "Maharashtra Regional and Town Planning Act, 1966 · RERA, 2016",
+          "note": "Layout sanction, Development Plan zoning; MahaRERA registration for plotted projects."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "RESTRICTED",
+        "summary": "Only an agriculturist may buy agricultural land in Maharashtra (s.63, Tenancy Act). A non-agriculturist needs prior Collector permission, which is given mainly for bona fide industrial or notified uses (s.63-1A). You prove agriculturist status with a 7/12 in your own name (or an inherited one); 7/12 extracts from other states are not uniformly accepted by every Sub-Registrar, so get the agriculturist certificate checked before paying a token.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Collector permission under s.63 / s.63-1A of the Tenancy Act (industrial or other bona fide non-agricultural use, usually within a time-bound condition to start the use)."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted (NA) plots, deemed-NA plots inside Development Plan limits, and sanctioned-layout plots can be bought by any Indian resident, NRI or company. Check the NA order, layout sanction and that the plot is not in a reservation."
+      },
+      "protectedLand": "Land granted to Scheduled Tribes cannot be transferred to a non-tribal without Collector sanction (MLRC s.36 / 36A). Class-II (Inam, Vatan, Watan, Devasthan, Punarvasan) land needs Collector permission and nazrana; Devasthan land cannot be sold. Forest and Gairan (grazing) land cannot be bought.",
+      "landCeilingLimit": "18 acres (7.28 ha) of perennially irrigated land, up to 54 acres (21.85 ha) of dry-crop land per family of five, with intermediate limits for seasonally irrigated and paddy land.",
+      "naConversionRule": {
+        "name": "NA permission (MLRC s.42) / deemed NA (s.42B, 42C, 42D)",
+        "summary": "Agricultural land must be converted to non-agricultural (NA) use before you build. Inside a sanctioned Development Plan, land zoned residential or commercial is deemed NA once the conversion tax and NA assessment are paid (s.42B). Within 200 m of a village gaothan, s.42D gives deemed NA. Otherwise apply to the Collector under s.42, who refers to the town-planning authority. Building permission is separate.",
+        "authorities": [
+          "Collector / SDO (Revenue)",
+          "Tahsildar (conversion tax and NA assessment)",
+          "PMRDA / municipal corporation (layout and building permission)",
+          "Town Planning Department"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "7/12 Extract (Satbara) & 8A",
+          "short": "7/12 Satbara",
+          "local": "सातबारा उतारा (७/१२) व ८अ",
+          "glossaryId": "seven-twelve"
+        },
+        "mutationRecord": {
+          "en": "Ferfar (Mutation Entry, Form 6)",
+          "short": "Ferfar",
+          "local": "फेरफार",
+          "glossaryId": "ferfar"
+        },
+        "cadastralMap": {
+          "en": "Bhu-Naksha / Mojani (Survey Map)",
+          "short": "Bhu-Naksha",
+          "local": "भू-नकाशा / मोजणी",
+          "glossaryId": "mojani"
+        },
+        "subDivisionUnit": {
+          "en": "Taluka",
+          "short": "Taluka",
+          "local": "तालुका"
+        },
+        "parcelNumber": {
+          "en": "Survey / Gat No.",
+          "short": "Gat No.",
+          "local": "सर्वे / गट क्र."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "5% in most areas, plus 1% metro cess (Mumbai, Pune, Nagpur and other metro-cess areas) or 1% LBT / Zilla Parishad cess, so usually 6% in Pune. 3%–4% in some rural areas.",
+        "registration": "1% of value, capped at ₹30,000.",
+        "womenConcession": "1% stamp-duty rebate when a woman is the sole buyer of a residential property. A joint purchase with a man gets no rebate. Selling to a male buyer within 15 years means paying the rebate back."
+      },
+      "primaryLocalLanguages": [
+        "Marathi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Mahabhumi / Bhulekh",
+          "purpose": "7/12, 8A and Ferfar (digitally signed)",
+          "url": "https://bhulekh.mahabhumi.gov.in"
+        },
+        {
+          "name": "Mahabhunakasha",
+          "purpose": "Cadastral map",
+          "url": "https://mahabhunakasha.mahabhumi.gov.in"
+        },
+        {
+          "name": "IGR Maharashtra",
+          "purpose": "Ready Reckoner, e-search (Index-II), registration",
+          "url": "https://igrmaharashtra.gov.in"
+        },
+        {
+          "name": "MahaRERA",
+          "purpose": "Plotted / layout project registration",
+          "url": "https://maharera.maharashtra.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The 7/12 'Other Rights' column (इतर हक्क) shows a bank charge, a tenant (कुळ) or a government restriction.",
+        "Tenure is Class-II, 'नवीन व अविभाज्य शर्त' (new and restricted tenure) or Inam / Vatan, and no Collector permission is on file.",
+        "The plot area is below the Tukde Bandi standard area for that taluka and it is outside Development Plan limits.",
+        "The seller offers 'agriculturist status' through a power-of-attorney or a nominal 7/12 transfer.",
+        "A Ferfar entry is pending or was rejected, or a heir is missing from the 7/12.",
+        "A layout plot is sold on an NA order alone, without a sanctioned layout."
+      ],
+      "lastReviewed": "2026-12-15",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. In Maharashtra an NRI who held agricultural land before becoming an NRI may keep it, but cannot add to it."
+    },
+    {
+      "stateCode": 14,
+      "stateName": "Manipur",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Manipur Land Revenue and Land Reforms Act, 1960",
+          "note": "Applies in the valley; s.158 bars transfer of tribal land to non-tribals without DC permission."
+        },
+        {
+          "name": "Inner Line Permit (since 2019)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "In the hill districts, land is under customary tribal ownership and cannot be sold to outsiders. In the valley, the 1960 Act applies, transfer of tribal land to non-tribals needs DC permission, and outsiders need an Inner Line Permit.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PROHIBITED",
+        "company": "PERMISSION",
+        "note": "Outsiders can acquire land only where non-tribal transfer is allowed, and only with permission; leases are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "Hill-area customary land; tribal land in the valley (s.158).",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Patta / Jamabandi",
+          "short": "Patta"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "Meitei (Manipuri)",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 17,
+      "stateName": "Meghalaya",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Meghalaya Transfer of Land (Regulation) Act, 1971",
+          "note": "Transfer from tribals to non-tribals barred without permission."
+        },
+        {
+          "name": "Sixth Schedule (Khasi, Jaintia and Garo Hills councils)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Land in Meghalaya is mostly clan or community land governed by the autonomous district councils. Transfer of land from a tribal to a non-tribal is prohibited without government permission under the 1971 Act.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PROHIBITED",
+        "company": "PERMISSION",
+        "note": "Outsiders can acquire land only where non-tribal transfer is allowed, and only with permission; leases are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "All tribal (clan, community, Raid) land.",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Land holding certificate (council)",
+          "short": "Council certificate"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "Khasi",
+        "Garo",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 15,
+      "stateName": "Mizoram",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Article 371G of the Constitution"
+        },
+        {
+          "name": "Mizoram (Land Revenue) Act, 2013"
+        },
+        {
+          "name": "Bengal Eastern Frontier Regulation, 1873 (Inner Line Permit)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Under Article 371G and state law, land in Mizoram can be held only by Mizos and other locals; outsiders cannot buy land.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PROHIBITED",
+        "nriOci": "PROHIBITED",
+        "company": "PROHIBITED",
+        "note": "Outsiders cannot own land; leases or government allotment are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "Land held by Mizo communities; village council land.",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Land Settlement Certificate (LSC) / Periodic Patta",
+          "short": "LSC"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "Mizo",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 13,
+      "stateName": "Nagaland",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Article 371A of the Constitution",
+          "note": "Parliament's laws on land ownership and transfer do not apply unless the Assembly agrees."
+        },
+        {
+          "name": "Bengal Eastern Frontier Regulation, 1873 (Inner Line Permit)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Under Article 371A, land and its resources belong to the people of Nagaland under customary law. Non-indigenous people cannot buy land; transfers follow village and clan customs.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PROHIBITED",
+        "nriOci": "PROHIBITED",
+        "company": "PROHIBITED",
+        "note": "Outsiders cannot own land; leases or government allotment are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "All customary village, clan and individual land.",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Land holding certificate (customary)",
+          "short": "Holding certificate"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "English",
+        "Nagamese"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 21,
+      "stateName": "Odisha",
+      "localName": "ଓଡ଼ିଶା",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Odisha Land Reforms Act, 1960",
+          "note": "s.22 / 23: transfers by SC / ST raiyats need permission; s.8A conversion."
+        },
+        {
+          "name": "Odisha Scheduled Areas Transfer of Immovable Property (by Scheduled Tribes) Regulation, 1956",
+          "note": "Tribal land in Scheduled Areas cannot go to non-tribals."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy non-tribal agricultural land in Odisha. Transfers by Scheduled Caste or Scheduled Tribe raiyats need Revenue Officer permission (s.22 / 23), and in Scheduled Areas tribal land cannot go to non-tribals at all.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "Sub-Collector permission (s.22) for SC / ST raiyati land."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Tribal land in Scheduled Areas; Abada Ajogya (unfit for cultivation) government land; Gochar (grazing) land.",
+      "landCeilingLimit": "10 to 45 standard acres depending on land class.",
+      "naConversionRule": {
+        "name": "Conversion under OLR Act s.8A",
+        "summary": "The Tahasildar / Sub-Collector converts agricultural land for non-agricultural use; development authority approval follows.",
+        "authorities": [
+          "Tahasildar",
+          "Sub-Collector",
+          "BDA / development authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatian (Record of Rights)",
+          "short": "Khatian",
+          "local": "ଖତିଆନ",
+          "glossaryId": "khatian"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Namantaran)",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Bhu-Naksha (village map)",
+          "short": "Bhu-Naksha",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tahasil",
+          "short": "Tahasil",
+          "local": "ତହସିଲ"
+        },
+        "parcelNumber": {
+          "en": "Plot / Khata No.",
+          "short": "Plot No.",
+          "local": "ପ୍ଲଟ / ଖାତା ନମ୍ବର"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "5% for men, 4% for women.",
+        "registration": "2% of value.",
+        "womenConcession": "1 percentage point lower for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Odia",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Bhulekh Odisha",
+          "purpose": "Khatian and maps",
+          "url": "https://bhulekh.ori.nic.in"
+        },
+        {
+          "name": "IGR Odisha",
+          "purpose": "Registration and benchmark values",
+          "url": "https://igrodisha.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The khatian records an ST raiyat and the plot is in a Scheduled Area.",
+        "Gochar or Abada Ajogya land in the khatian history."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 34,
+      "stateName": "Puducherry",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Puducherry Land Reforms (Fixation of Ceiling on Land) Act, 1973"
+        },
+        {
+          "name": "Puducherry Town and Country Planning Act, 1969"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Puducherry within the ceiling; layouts need town-planning approval.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Poramboke (government) land, waterbodies and CRZ areas.",
+      "landCeilingLimit": "15 standard acres per family.",
+      "naConversionRule": {
+        "name": "Land-use change and layout approval",
+        "summary": "Puducherry Planning Authority approves land-use change and layouts.",
+        "authorities": [
+          "Puducherry Planning Authority",
+          "Tahsildar"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Patta / Chitta",
+          "short": "Patta",
+          "local": "பட்டா / சிட்டா",
+          "glossaryId": "patta-chitta"
+        },
+        "mutationRecord": {
+          "en": "Patta transfer",
+          "short": "Patta transfer",
+          "local": "பட்டா மாறுதல்"
+        },
+        "cadastralMap": {
+          "en": "FMB Sketch",
+          "short": "FMB Sketch",
+          "local": "புல வரைபடம்"
+        },
+        "subDivisionUnit": {
+          "en": "Taluk / Commune",
+          "short": "Taluk",
+          "local": "வட்டம்"
+        },
+        "parcelNumber": {
+          "en": "Re-survey No.",
+          "short": "Survey No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 7%; lower for women.",
+        "registration": "About 1%.",
+        "womenConcession": "Reduced duty for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Tamil",
+        "French",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Puducherry Revenue (land records)",
+          "purpose": "Patta and FMB"
+        }
+      ],
+      "redFlags": [
+        "CRZ or waterbody land.",
+        "Unapproved layout."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 3,
+      "stateName": "Punjab",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Punjab Land Reforms Act, 1972",
+          "note": "Ceiling on holdings."
+        },
+        {
+          "name": "Punjab Land Revenue Act, 1887",
+          "note": "Jamabandi and mutation (intkal)."
+        },
+        {
+          "name": "Punjab Regional and Town Planning and Development Act, 1995",
+          "note": "Change of land use (CLU)."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Punjab; there is no agriculturist-only bar. The ceiling applies, and a CLU is needed before building.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Shamlat deh (village common) land and land vested in panchayats cannot be bought.",
+      "landCeilingLimit": "7 standard acres (permanent irrigation) up to 20.5 standard acres for other land, per family.",
+      "naConversionRule": {
+        "name": "Change of Land Use (CLU)",
+        "summary": "CLU from the Town Planning / development authority (PUDA or GMADA area authorities) before building on agricultural land.",
+        "authorities": [
+          "Chief Town Planner",
+          "PUDA / GMADA / area development authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi (Fard)",
+          "short": "Jamabandi / Fard",
+          "local": "ਜਮ੍ਹਾਂਬੰਦੀ (ਫ਼ਰਦ)",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Intkal (Mutation)",
+          "short": "Intkal",
+          "local": "ਇੰਤਕਾਲ",
+          "glossaryId": "intkal"
+        },
+        "cadastralMap": {
+          "en": "Aks Shajra / Masavi",
+          "short": "Aks Shajra",
+          "local": "ਅਕਸ ਸ਼ਜਰਾ"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "ਤਹਿਸੀਲ"
+        },
+        "parcelNumber": {
+          "en": "Khasra / Killa No.",
+          "short": "Khasra No.",
+          "local": "ਖਸਰਾ ਨੰਬਰ"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "7% for men (including social security fund), 5% for women, 6% for joint (man and woman).",
+        "registration": "1% of value (capped).",
+        "womenConcession": "2 percentage points lower for women buyers."
+      },
+      "primaryLocalLanguages": [
+        "Punjabi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "PLRS Jamabandi",
+          "purpose": "Jamabandi (Fard) and mutation",
+          "url": "https://jamabandi.punjab.gov.in"
+        },
+        {
+          "name": "IGR Punjab",
+          "purpose": "Registration and collector rates",
+          "url": "https://igrpunjab.gov.in"
+        }
+      ],
+      "redFlags": [
+        "Shamlat or panchayat land in the khasra history.",
+        "An unauthorised colony with no CLU or licence."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 8,
+      "stateName": "Rajasthan",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Rajasthan Tenancy Act, 1955",
+          "note": "s.42 bars transfer of SC / ST land to non-SC / ST persons."
+        },
+        {
+          "name": "Rajasthan Land Revenue Act, 1956",
+          "note": "s.90-A conversion of agricultural land."
+        },
+        {
+          "name": "Rajasthan Imposition of Ceiling on Agricultural Holdings Act, 1973"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Rajasthan; there is no agriculturist-only bar. Land held by Scheduled Caste or Scheduled Tribe khatedars cannot be sold to non-SC / ST buyers (s.42), and the ceiling applies.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "SC / ST khatedari land cannot be transferred to others (s.42, Tenancy Act); such sales are void. Charagah (pasture) and oran land cannot be bought.",
+      "landCeilingLimit": "18 standard acres per family of five (standard acres weight land by irrigation and soil class).",
+      "naConversionRule": {
+        "name": "Conversion under s.90-A, Land Revenue Act",
+        "summary": "Agricultural land must be converted (s.90-A) by the competent authority before building; in urban areas the development authority or Urban Improvement Trust handles it under the Rajasthan Land Revenue (Conversion of Agricultural Land for Non-Agricultural Purposes in Rural Areas) Rules or urban equivalents.",
+        "authorities": [
+          "SDO / Collector",
+          "JDA / Urban Improvement Trust",
+          "Town Planning"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Jamabandi (Khatauni)",
+          "short": "Jamabandi",
+          "local": "जमाबंदी",
+          "glossaryId": "jamabandi"
+        },
+        "mutationRecord": {
+          "en": "Namantaran (Mutation)",
+          "short": "Namantaran",
+          "local": "नामांतरण"
+        },
+        "cadastralMap": {
+          "en": "Shajra / Bhu-Naksha",
+          "short": "Bhu-Naksha",
+          "local": "शजरा / भू-नक्शा",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5% for men (plus surcharge); lower rates for women.",
+        "registration": "1% of value (capped).",
+        "womenConcession": "Lower stamp duty for women buyers (around 1 percentage point less); check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Apna Khata",
+          "purpose": "Jamabandi and Namantaran",
+          "url": "https://apnakhata.rajasthan.gov.in"
+        },
+        {
+          "name": "e-Panjiyan",
+          "purpose": "Registration and DLC rates",
+          "url": "https://epanjiyan.rajasthan.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The seller's khatedari is recorded as SC / ST and the buyer is not.",
+        "The plot is in an unconverted 'agricultural colony' without 90-A conversion.",
+        "Charagah or government land in the khasra history."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 11,
+      "stateName": "Sikkim",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Article 371F of the Constitution"
+        },
+        {
+          "name": "Sikkim Revenue Order No. 1 (1917)",
+          "note": "Bhutia-Lepcha land cannot be sold to others."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Under Article 371F and old Sikkim laws, only Sikkimese (holders of a Sikkim Subject / Certificate of Identification) can buy land. Bhutia and Lepcha land can pass only within those communities.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PROHIBITED"
+        },
+        "permissionRoute": "State government / district council permission; generally only for members of indigenous communities."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PROHIBITED",
+        "nriOci": "PROHIBITED",
+        "company": "PROHIBITED",
+        "note": "Outsiders cannot own land; leases or government allotment are the usual route. Inner Line Permit rules may also apply."
+      },
+      "protectedLand": "Bhutia-Lepcha land (Revenue Order No. 1); all land for non-Sikkimese.",
+      "landCeilingLimit": "Customary and community tenure; statutory ceilings matter little in practice.",
+      "naConversionRule": {
+        "name": "Change of use with district or council approval",
+        "summary": "Change of use needs the Deputy Commissioner or the district / autonomous council, and the town-planning body in urban areas.",
+        "authorities": [
+          "Deputy Commissioner",
+          "District / Autonomous District Council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Parcha khatiyan",
+          "short": "Parcha khatiyan"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Cadastral / village map",
+          "short": "Village map"
+        },
+        "subDivisionUnit": {
+          "en": "Circle / Sub-Division",
+          "short": "Circle"
+        },
+        "parcelNumber": {
+          "en": "Dag / Patta No.",
+          "short": "Dag No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "Varies; check the state notification.",
+        "registration": "Varies; check the state notification.",
+        "womenConcession": "Check the state notification."
+      },
+      "primaryLocalLanguages": [
+        "Nepali",
+        "Sikkimese (Bhutia)",
+        "Lepcha",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Deputy Commissioner (Revenue) office",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Any 'sale' to an outsider without a government or council permission order."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act. On top of FEMA, the state's own laws bar most outsiders from owning land."
+    },
+    {
+      "stateCode": 33,
+      "stateName": "Tamil Nadu",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Tamil Nadu Land Reforms (Fixation of Ceiling on Land) Act, 1961"
+        },
+        {
+          "name": "Tamil Nadu Town and Country Planning Act, 1971",
+          "note": "Layout approval (DTCP / CMDA); unapproved-layout regularisation."
+        },
+        {
+          "name": "Panchami land (Depressed Class land) conditions",
+          "note": "Land assigned to SC families cannot be sold to non-SC buyers."
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Tamil Nadu within the ceiling. Panchami (Depressed Class) and other assigned land carries conditions against sale, and building plots need DTCP or CMDA approval.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "DTCP / CMDA-approved layout plots with patta transfer are freely transferable; plots in unapproved layouts need regularisation."
+      },
+      "protectedLand": "Panchami and other assigned land; poramboke (government) land, waterbodies (eri / kulam); temple (HR&CE) land.",
+      "landCeilingLimit": "15 standard acres for a family of five.",
+      "naConversionRule": {
+        "name": "Land-use change and layout approval (DTCP / CMDA)",
+        "summary": "Agricultural land needs a land-use change under the Master Plan and layout approval from DTCP or CMDA before plots can be sold; sub-division and patta transfer follow.",
+        "authorities": [
+          "DTCP / CMDA",
+          "Tahsildar (patta transfer)",
+          "Local body"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Patta / Chitta / A-Register",
+          "short": "Patta & Chitta",
+          "local": "பட்டா / சிட்டா",
+          "glossaryId": "patta-chitta"
+        },
+        "mutationRecord": {
+          "en": "Patta transfer (mutation)",
+          "short": "Patta transfer",
+          "local": "பட்டா மாறுதல்"
+        },
+        "cadastralMap": {
+          "en": "FMB Sketch (Field Measurement Book)",
+          "short": "FMB Sketch",
+          "local": "புல வரைபடம் (FMB)"
+        },
+        "subDivisionUnit": {
+          "en": "Taluk",
+          "short": "Taluk",
+          "local": "வட்டம்"
+        },
+        "parcelNumber": {
+          "en": "Survey / Sub-division No.",
+          "short": "Survey No.",
+          "local": "புல எண்"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "7%.",
+        "registration": "2% of value.",
+        "womenConcession": "Reduced registration fee for women on lower-value properties (introduced in 2025); check the current cap."
+      },
+      "primaryLocalLanguages": [
+        "Tamil",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "TN e-Services (Patta & FMB)",
+          "purpose": "Patta, Chitta, A-Register, FMB",
+          "url": "https://eservices.tn.gov.in"
+        },
+        {
+          "name": "TNREGINET",
+          "purpose": "EC, guideline value and registration",
+          "url": "https://tnreginet.gov.in"
+        }
+      ],
+      "redFlags": [
+        "Panchami / assigned land in the chain.",
+        "The land is poramboke or near a waterbody (eri).",
+        "The layout is not DTCP / CMDA approved."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 36,
+      "stateName": "Telangana",
+      "localName": "తెలంగాణ",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Telangana Bhu Bharati (Record of Rights in Land) Act, 2025",
+          "note": "Replaced the Dharani-era RoR Act, 2020."
+        },
+        {
+          "name": "Telangana Land Reforms (Ceiling) Act, 1973"
+        },
+        {
+          "name": "Agricultural Land (Conversion for Non-Agricultural Purposes) Act, 2006 (NALA, as adapted)"
+        },
+        {
+          "name": "Scheduled Areas Land Transfer Regulation, 1959 (1/70)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy patta agricultural land in Telangana within the ceiling. Assigned land and land in Agency (Scheduled) areas cannot be sold to non-eligible buyers.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        }
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Assigned land; Agency areas (1/70); Wakf, endowment and government land; FTL / buffer zones of lakes.",
+      "landCeilingLimit": "10 to 54 acres per family depending on irrigation.",
+      "naConversionRule": {
+        "name": "NALA conversion",
+        "summary": "Conversion under NALA through the RDO / Tahsildar; HMDA or DTCP layout approval follows.",
+        "authorities": [
+          "RDO / Tahsildar",
+          "HMDA / DTCP",
+          "Municipality / gram panchayat"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Pahani / Pattadar Passbook (Bhu Bharati)",
+          "short": "Pahani & Passbook",
+          "local": "పహాణీ / పట్టాదారు పాస్‌బుక్",
+          "glossaryId": "adangal"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Bhu Bharati)",
+          "short": "Mutation",
+          "local": "మ్యుటేషన్"
+        },
+        "cadastralMap": {
+          "en": "Tippan / Village map",
+          "short": "Village map",
+          "local": "గ్రామ పటం"
+        },
+        "subDivisionUnit": {
+          "en": "Mandal",
+          "short": "Mandal",
+          "local": "మండలం"
+        },
+        "parcelNumber": {
+          "en": "Survey No.",
+          "short": "Survey No.",
+          "local": "సర్వే నంబర్"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "5.5% plus 1.5% transfer duty.",
+        "registration": "0.5% of value.",
+        "womenConcession": "No general concession."
+      },
+      "primaryLocalLanguages": [
+        "Telugu",
+        "Urdu",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Bhu Bharati",
+          "purpose": "Pahani, passbook and mutation"
+        },
+        {
+          "name": "IGRS Telangana",
+          "purpose": "EC, market value and registration",
+          "url": "https://registration.telangana.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The land is in a lake FTL or buffer zone.",
+        "Assigned or prohibited-list land.",
+        "The passbook name does not match the Pahani."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 38,
+      "stateName": "The Dadra and Nagar Haveli and Daman and Diu",
+      "type": "UT",
+      "governingActs": [
+        {
+          "name": "Dadra and Nagar Haveli Land Reforms Regulation, 1971",
+          "note": "Transfer of tribal land to non-tribals needs Collector permission."
+        },
+        {
+          "name": "Goa, Daman and Diu Land Revenue Code, 1968 (Daman & Diu)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Dadra and Nagar Haveli has a large tribal population: tribal land cannot pass to non-tribals without Collector permission. In Daman and Diu, Goa-derived revenue law applies and agricultural land needs conversion before building.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMISSION",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "Collector permission (tribal land and non-agricultural use)."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Tribal land in Dadra and Nagar Haveli; CRZ in Daman and Diu.",
+      "landCeilingLimit": "As under the respective regulations.",
+      "naConversionRule": {
+        "name": "NA permission (Collector)",
+        "summary": "The Collector grants NA permission; the planning authority approves layouts.",
+        "authorities": [
+          "Collector",
+          "Planning and Development Authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "7/12 Extract / Form I & XIV",
+          "short": "7/12 / Form I & XIV",
+          "glossaryId": "seven-twelve"
+        },
+        "mutationRecord": {
+          "en": "Mutation entry",
+          "short": "Mutation"
+        },
+        "cadastralMap": {
+          "en": "Survey map",
+          "short": "Survey map"
+        },
+        "subDivisionUnit": {
+          "en": "Taluka",
+          "short": "Taluka"
+        },
+        "parcelNumber": {
+          "en": "Survey No.",
+          "short": "Survey No."
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5%–6%.",
+        "registration": "About 1%.",
+        "womenConcession": "Check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Gujarati",
+        "Hindi",
+        "Marathi",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "UT Collectorate (land records)",
+          "purpose": "Land records"
+        }
+      ],
+      "redFlags": [
+        "Tribal seller without Collector permission.",
+        "CRZ land."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 16,
+      "stateName": "Tripura",
+      "localName": "ত্রিপুরা",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Tripura Land Revenue and Land Reforms Act, 1960",
+          "note": "s.187 bars transfer of tribal land to non-tribals without permission."
+        },
+        {
+          "name": "Sixth Schedule (Tripura Tribal Areas Autonomous District Council)"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Outside the tribal council (TTAADC) areas, any Indian citizen can buy land in Tripura. Tribal land cannot be transferred to a non-tribal without the Collector's permission (s.187).",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMITTED"
+        },
+        "permissionRoute": "Collector permission under s.187 for tribal land."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "Tribal land (s.187); TTAADC areas; khas (government) land.",
+      "landCeilingLimit": "About 4–12 standard hectares depending on land class.",
+      "naConversionRule": {
+        "name": "Conversion of land class",
+        "summary": "The Collector / SDM changes land class (e.g. Nal to Bastu) before building.",
+        "authorities": [
+          "SDM / Collector",
+          "Municipal council"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatian",
+          "short": "Khatian",
+          "local": "খতিয়ান",
+          "glossaryId": "khatian"
+        },
+        "mutationRecord": {
+          "en": "Mutation",
+          "short": "Mutation",
+          "local": "মিউটেশন"
+        },
+        "cadastralMap": {
+          "en": "Mouza map",
+          "short": "Mouza map",
+          "local": "মৌজা ম্যাপ"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil / Sub-Division",
+          "short": "Tehsil"
+        },
+        "parcelNumber": {
+          "en": "Plot / Dag No.",
+          "short": "Dag No.",
+          "local": "দাগ নম্বর"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5%.",
+        "registration": "About 1%.",
+        "womenConcession": "Check the current notification."
+      },
+      "primaryLocalLanguages": [
+        "Bengali",
+        "Kokborok",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Jami Tripura",
+          "purpose": "Khatian and mutation"
+        }
+      ],
+      "redFlags": [
+        "Tribal seller without s.187 permission.",
+        "Plot inside TTAADC limits."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 9,
+      "stateName": "Uttar Pradesh",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Uttar Pradesh Revenue Code, 2006",
+          "note": "s.89 caps purchases at 5.0586 ha (12.5 acres); s.98 SC land needs Collector permission; s.80 declaration for non-agricultural use."
+        },
+        {
+          "name": "UP Imposition of Ceiling on Land Holdings Act, 1960"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN",
+        "summary": "Any Indian citizen may buy agricultural land in Uttar Pradesh, but one person's total holding after purchase cannot exceed 12.5 acres (s.89, Revenue Code) without government permission. Land of a Scheduled Caste bhumidhar can go to a non-SC buyer only with Collector permission (s.98).",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "State permission to hold above 12.5 acres (companies / institutions); s.98 Collector permission for SC land."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "SC bhumidhari land (s.98) and ST land (s.99) are protected; Gram Sabha land (chak road, pond, grazing) cannot be bought; patta / assigned land has transfer limits.",
+      "landCeilingLimit": "7.3 ha (18 acres) of irrigated land per family under the Ceiling Act; purchases capped at 12.5 acres by s.89.",
+      "naConversionRule": {
+        "name": "s.80 declaration (non-agricultural use)",
+        "summary": "The SDM declares land as abadi / non-agricultural under s.80 of the Revenue Code; development-authority map approval follows.",
+        "authorities": [
+          "SDM",
+          "Development authority (LDA, GDA, YEIDA etc.)"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatauni",
+          "short": "Khatauni",
+          "local": "खतौनी",
+          "glossaryId": "khatauni"
+        },
+        "mutationRecord": {
+          "en": "Dakhil-Kharij (Mutation)",
+          "short": "Dakhil-Kharij",
+          "local": "दाखिल-खारिज"
+        },
+        "cadastralMap": {
+          "en": "Shajra / Bhu-Naksha",
+          "short": "Bhu-Naksha",
+          "local": "शजरा / भू-नक्शा",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra / Gata No.",
+          "short": "Gata No.",
+          "local": "खसरा / गाटा संख्या"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "7% for men; women get a 1 percentage point concession on property up to ₹1 crore.",
+        "registration": "1% of value.",
+        "womenConcession": "1 percentage point lower stamp duty for women (value cap)."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Urdu",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "UP Bhulekh",
+          "purpose": "Khatauni",
+          "url": "https://upbhulekh.gov.in"
+        },
+        {
+          "name": "IGRS UP",
+          "purpose": "Registration and circle rates",
+          "url": "https://igrsup.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The seller is an SC bhumidhar and there is no s.98 permission.",
+        "The khasra shows Gram Sabha, pond or chak-road land.",
+        "A dakhil-kharij is pending or under objection."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 5,
+      "stateName": "Uttarakhand",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "Uttar Pradesh Zamindari Abolition and Land Reforms Act, 1950 (as applicable to Uttarakhand), with the Uttarakhand amendment of 2025",
+          "note": "s.154 limits purchases by persons who are not residents of the state."
+        },
+        {
+          "name": "Uttarakhand Land Revenue Act, 1901 and rules"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "TRIBAL_OR_HILL_PROTECTED",
+        "summary": "Under the 2025 land-law amendment ('Bhu-Kanoon'), people who are not residents of Uttarakhand cannot buy agricultural or horticultural land in 11 of its 13 districts; Haridwar and Udham Singh Nagar remain open subject to permission. Outside municipal limits, an outsider may buy up to 250 sq m once per family for a home, on an affidavit. Land bought in breach, or not used for the stated purpose, can vest in the state.",
+        "whoCanBuy": {
+          "agriculturist": "PERMISSION",
+          "nonAgriculturist": "PROHIBITED",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "State government / Collector permission for Haridwar and Udham Singh Nagar, or for approved industrial, tourism and institutional projects."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMISSION",
+        "nriOci": "PERMISSION",
+        "company": "PERMISSION",
+        "note": "Within municipal limits, plots can be bought subject to the master plan. Outside them, outsiders may buy only one residential plot of up to 250 sq m per family, with an affidavit."
+      },
+      "protectedLand": "Land of Scheduled Tribes (Jaunsar-Bawar and other notified areas) is protected; forest and van panchayat land cannot be bought.",
+      "landCeilingLimit": "12.5 acres per holding (UP-derived ceiling), with stricter caps on purchases by outsiders.",
+      "naConversionRule": {
+        "name": "Declaration of non-agricultural use (s.143, ZALR Act as applicable)",
+        "summary": "A Sub-Divisional Magistrate's declaration under s.143 is needed to use agricultural land for non-agricultural purposes; building permission follows from the development authority.",
+        "authorities": [
+          "SDM",
+          "Collector",
+          "Development authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatauni",
+          "short": "Khatauni",
+          "local": "खतौनी",
+          "glossaryId": "khatauni"
+        },
+        "mutationRecord": {
+          "en": "Dakhil-Kharij (Mutation)",
+          "short": "Dakhil-Kharij",
+          "local": "दाखिल-खारिज"
+        },
+        "cadastralMap": {
+          "en": "Shajra / Bhu-Naksha",
+          "short": "Bhu-Naksha",
+          "local": "शजरा / भू-नक्शा",
+          "glossaryId": "bhu-naksha"
+        },
+        "subDivisionUnit": {
+          "en": "Tehsil",
+          "short": "Tehsil",
+          "local": "तहसील"
+        },
+        "parcelNumber": {
+          "en": "Khasra No.",
+          "short": "Khasra No.",
+          "local": "खसरा नंबर"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "About 5% for men; women get a 25% rebate on the duty up to a value limit.",
+        "registration": "2% of value (capped).",
+        "womenConcession": "Reduced stamp duty for women buyers up to a notified value."
+      },
+      "primaryLocalLanguages": [
+        "Hindi",
+        "Sanskrit",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Uttarakhand Bhulekh",
+          "purpose": "Khatauni",
+          "url": "https://bhulekh.uk.gov.in"
+        },
+        {
+          "name": "Uttarakhand e-registration",
+          "purpose": "Registration"
+        }
+      ],
+      "redFlags": [
+        "An outsider is buying farmland in a hill district.",
+        "A second 250 sq m plot is being bought by the same family.",
+        "Land was bought earlier with permission but never used for the stated purpose (it can vest in the state)."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    },
+    {
+      "stateCode": 19,
+      "stateName": "West Bengal",
+      "type": "STATE",
+      "governingActs": [
+        {
+          "name": "West Bengal Land Reforms Act, 1955",
+          "note": "s.4C conversion; s.14C restricts transfer of ST land; s.14Y ceiling; s.14Y exemption for companies."
+        },
+        {
+          "name": "West Bengal Land and Land Reforms Manual, 1991"
+        }
+      ],
+      "agriculturistRestriction": {
+        "status": "OPEN_WITH_CONDITIONS",
+        "summary": "Any Indian citizen may buy agricultural land in West Bengal within the ceiling. Land of Scheduled Tribe raiyats cannot go to non-tribals without permission (s.14C). Companies need government permission (s.14Y) to hold land above the ceiling.",
+        "whoCanBuy": {
+          "agriculturist": "PERMITTED",
+          "nonAgriculturist": "PERMITTED",
+          "company": "PERMISSION"
+        },
+        "permissionRoute": "State government permission (s.14Y) for company / institutional holdings above the ceiling; Revenue Officer permission for ST land."
+      },
+      "nonAgriculturalPlots": {
+        "residentIndian": "PERMITTED",
+        "nriOci": "PERMITTED",
+        "company": "PERMITTED",
+        "note": "Converted / approved residential and commercial plots can be bought by any Indian resident, NRI / OCI or company. Check land-use conversion, layout approval and RERA registration."
+      },
+      "protectedLand": "ST land (s.14C); vested and Patta land given to landless families; waterbodies (filling a waterbody is an offence).",
+      "landCeilingLimit": "About 5 standard hectares (irrigated) for a family of up to five, up to 7 standard hectares for larger families.",
+      "naConversionRule": {
+        "name": "Conversion under s.4C, WBLR Act",
+        "summary": "Apply to the Block Land and Land Reforms Officer (BL&LRO) for change of land-use classification (e.g. Sali / Danga to Bastu); building plan from the municipality or panchayat.",
+        "authorities": [
+          "BL&LRO",
+          "DL&LRO",
+          "Municipality / development authority"
+        ]
+      },
+      "localTerminology": {
+        "recordOfRights": {
+          "en": "Khatian / Porcha (Record of Rights)",
+          "short": "Khatian (Porcha)",
+          "local": "খতিয়ান / পর্চা",
+          "glossaryId": "khatian"
+        },
+        "mutationRecord": {
+          "en": "Mutation (Namjari)",
+          "short": "Mutation",
+          "local": "মিউটেশন"
+        },
+        "cadastralMap": {
+          "en": "Mouza map (LR map)",
+          "short": "Mouza map",
+          "local": "মৌজা ম্যাপ"
+        },
+        "subDivisionUnit": {
+          "en": "Block",
+          "short": "Block",
+          "local": "ব্লক"
+        },
+        "parcelNumber": {
+          "en": "Dag / Plot No.",
+          "short": "Dag No.",
+          "local": "দাগ নম্বর"
+        }
+      },
+      "stampDutyAndRegistration": {
+        "stampDuty": "6% (7% above ₹1 crore in urban areas); 5% in rural areas.",
+        "registration": "1% of value.",
+        "womenConcession": "No separate concession; check current relief notifications."
+      },
+      "primaryLocalLanguages": [
+        "Bengali",
+        "English"
+      ],
+      "officialPortals": [
+        {
+          "name": "Banglarbhumi",
+          "purpose": "Khatian, plot information, mouza map, mutation",
+          "url": "https://banglarbhumi.gov.in"
+        },
+        {
+          "name": "WB Registration",
+          "purpose": "Registration and market value",
+          "url": "https://wbregistration.gov.in"
+        }
+      ],
+      "redFlags": [
+        "The land classification is a waterbody (Jala / Pukur) or 'vested'.",
+        "The seller holds a Patta granted to landless families.",
+        "The LR khatian and old RS records do not match."
+      ],
+      "lastReviewed": "2026-12-15",
+      "coverage": "SUMMARY",
+      "nriAndOciRules": "Under FEMA (Non-Debt Instruments) Rules, 2019, NRIs and OCI cardholders may buy residential and commercial property, but may not buy agricultural land, plantation property or a farmhouse without specific RBI approval (rarely granted). They may inherit such land and sell it to a resident Indian. Pay only through Indian banking channels (NRE / NRO / FCNR); a buyer purchasing from an NRI seller must deduct TDS under s.195 of the Income-tax Act."
+    }
+  ]
+}

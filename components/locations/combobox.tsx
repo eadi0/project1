@@ -74,6 +74,8 @@ export function Combobox({
     return rankByQuery(options, q, (o) => `${o.label} ${o.sub ?? ""}`).filter((o) => (seen.has(o.value) ? false : (seen.add(o.value), true)));
   }, [options, deferred]);
   const shown = matches.slice(0, maxRender);
+  // Keep the highlight inside the current list even before the reset effect runs.
+  const current = Math.min(active, Math.max(shown.length - 1, 0));
   const searching = deferred.trim() !== "";
 
   React.useEffect(() => setActive(0), [deferred, options]);
@@ -104,9 +106,9 @@ export function Combobox({
       e.preventDefault();
       setActive(shown.length - 1);
     } else if (e.key === "Enter") {
-      if (open && shown[active]) {
+      if (open && shown[current]) {
         e.preventDefault();
-        choose(shown[active]);
+        choose(shown[current]);
       }
     } else if (e.key === "Escape") {
       if (open) {
@@ -114,14 +116,14 @@ export function Combobox({
         setOpen(false);
         setQuery("");
       }
-    } else if (e.key === "Tab" && open && query.trim() && shown[active]) {
+    } else if (e.key === "Tab" && open && query.trim() && shown[current]) {
       // Typing a unique-enough prefix then tabbing away picks the top match.
-      choose(shown[active]);
+      choose(shown[current]);
     }
   };
 
   let lastGroup: string | undefined;
-  const activeId = open && shown[active] ? `${id}-opt-${active}` : undefined;
+  const activeId = open && shown[current] ? `${id}-opt-${current}` : undefined;
 
   return (
     <div className="relative">
@@ -143,6 +145,7 @@ export function Combobox({
           placeholder={open && selected ? selected.label : placeholder}
           onChange={(e) => {
             setQuery(e.target.value);
+            setActive(0);
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
@@ -215,7 +218,7 @@ export function Combobox({
                     data-index={i}
                     onMouseMove={() => active !== i && setActive(i)}
                     onClick={() => choose(o)}
-                    className={cn("flex cursor-pointer items-center gap-2 px-3 py-1.5", i === active && "bg-brand-50 text-brand-900")}
+                    className={cn("flex cursor-pointer items-center gap-2 px-3 py-1.5", i === current && "bg-brand-50 text-brand-900")}
                   >
                     <Check className={cn("size-3.5 shrink-0 text-brand-700", !isSel && "invisible")} aria-hidden />
                     <span className="min-w-0 flex-1">

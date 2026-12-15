@@ -57,6 +57,8 @@ export interface LocationSelectorProps {
   /** Two-column layout for narrow docks; five columns on wide pages. */
   dense?: boolean;
   idPrefix?: string;
+  /** Fires whenever the State / UT changes (before the rest of the cascade is complete). */
+  onStateChange?: (stateCode: number | null) => void;
 }
 
 /**
@@ -64,7 +66,7 @@ export interface LocationSelectorProps {
  * on official LGD codes. Each tier loads one small shard on demand; changing a
  * parent resets every tier below it.
  */
-export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc" }: LocationSelectorProps) {
+export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc", onStateChange }: LocationSelectorProps) {
   const { t } = useI18n();
   const src = locationSource();
   const [retry, setRetry] = React.useState(0);
@@ -163,6 +165,9 @@ export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPr
   const onChangeRef = React.useRef(onChange);
   onChangeRef.current = onChange;
   React.useEffect(() => onChangeRef.current(selection), [selection]);
+  const onStateRef = React.useRef(onStateChange);
+  onStateRef.current = onStateChange;
+  React.useEffect(() => onStateRef.current?.(stateCode), [stateCode]);
 
   /* ── options ── */
   const stateOptions = React.useMemo<ComboOption[]>(() => {

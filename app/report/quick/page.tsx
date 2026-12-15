@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = { title: "Free Quick Check" };
 
-const TABS: WorkspaceTab[] = ["overview", "twin", "family", "hazard"];
+const TABS: WorkspaceTab[] = ["overview", "twin", "family", "hazard", "rules"];
 
 export default async function QuickCheckPage({ searchParams }: { searchParams: Promise<{ id?: string; tab?: string }> }) {
   const { id, tab } = await searchParams;

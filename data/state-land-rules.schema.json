@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "lastReviewed": {
+      "type": "string"
+    },
+    "reviewedBy": {
+      "type": "string"
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "general": {
+      "type": "object",
+      "properties": {
+        "rera": {
+          "type": "string"
+        },
+        "tds": {
+          "type": "string"
+        },
+        "benami": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rera",
+        "tds",
+        "benami"
+      ],
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stateCode": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "stateName": {
+            "type": "string"
+          },
+          "localName": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "STATE",
+              "UT"
+            ]
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "DETAILED",
+              "SUMMARY"
+            ]
+          },
+          "rulePack": {
+            "type": "string"
+          },
+          "lastReviewed": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "governingActs": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "agriculturistRestriction": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "RESTRICTED",
+                  "OPEN_WITH_CONDITIONS",
+                  "OPEN",
+                  "TRIBAL_OR_HILL_PROTECTED"
+                ]
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 40
+              },
+              "whoCanBuy": {
+                "type": "object",
+                "properties": {
+                  "agriculturist": {
+                    "type": "string",
+                    "enum": [
+                      "PERMITTED",
+                      "PERMISSION",
+                      "PROHIBITED"
+                    ]
+                  },
+                  "nonAgriculturist": {
+                    "type": "string",
+                    "enum": [
+                      "PERMITTED",
+                      "PERMISSION",
+                      "PROHIBITED"
+                    ]
+                  },
+                  "company": {
+                    "type": "string",
+                    "enum": [
+                      "PERMITTED",
+                      "PERMISSION",
+                      "PROHIBITED"
+                    ]
+                  }
+                },
+                "required": [
+                  "agriculturist",
+                  "nonAgriculturist",
+                  "company"
+                ],
+                "additionalProperties": false
+              },
+              "permissionRoute": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "status",
+              "summary",
+              "whoCanBuy"
+            ],
+            "additionalProperties": false
+          },
+          "nonAgriculturalPlots": {
+            "type": "object",
+            "properties": {
+              "residentIndian": {
+                "type": "string",
+                "enum": [
+                  "PERMITTED",
+                  "PERMISSION",
+                  "PROHIBITED"
+                ]
+              },
+              "nriOci": {
+                "type": "string",
+                "enum": [
+                  "PERMITTED",
+                  "PERMISSION",
+                  "PROHIBITED"
+                ]
+              },
+              "company": {
+                "type": "string",
+                "enum": [
+                  "PERMITTED",
+                  "PERMISSION",
+                  "PROHIBITED"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "residentIndian",
+              "nriOci",
+              "company",
+              "note"
+            ],
+            "additionalProperties": false
+          },
+          "protectedLand": {
+            "type": "string"
+          },
+          "landCeilingLimit": {
+            "type": "string"
+          },
+          "naConversionRule": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "authorities": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "summary",
+              "authorities"
+            ],
+            "additionalProperties": false
+          },
+          "nriAndOciRules": {
+            "type": "string"
+          },
+          "localTerminology": {
+            "type": "object",
+            "properties": {
+              "recordOfRights": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "short": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "glossaryId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "short"
+                ],
+                "additionalProperties": false
+              },
+              "mutationRecord": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "short": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "glossaryId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "short"
+                ],
+                "additionalProperties": false
+              },
+              "cadastralMap": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "short": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "glossaryId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "short"
+                ],
+                "additionalProperties": false
+              },
+              "subDivisionUnit": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "short": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "glossaryId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "short"
+                ],
+                "additionalProperties": false
+              },
+              "parcelNumber": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "short": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "glossaryId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "short"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "recordOfRights",
+              "mutationRecord",
+              "cadastralMap",
+              "subDivisionUnit",
+              "parcelNumber"
+            ],
+            "additionalProperties": false
+          },
+          "stampDutyAndRegistration": {
+            "type": "object",
+            "properties": {
+              "stampDuty": {
+                "type": "string"
+              },
+              "registration": {
+                "type": "string"
+              },
+              "womenConcession": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "stampDuty",
+              "registration",
+              "womenConcession"
+            ],
+            "additionalProperties": false
+          },
+          "primaryLocalLanguages": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "officialPortals": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "purpose": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "starts_with",
+                  "pattern": "^https:\\/\\/.*"
+                }
+              },
+              "required": [
+                "name",
+                "purpose"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "redFlags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "stateCode",
+          "stateName",
+          "type",
+          "coverage",
+          "lastReviewed",
+          "governingActs",
+          "agriculturistRestriction",
+          "nonAgriculturalPlots",
+          "protectedLand",
+          "landCeilingLimit",
+          "naConversionRule",
+          "nriAndOciRules",
+          "localTerminology",
+          "stampDutyAndRegistration",
+          "primaryLocalLanguages",
+          "officialPortals",
+          "redFlags"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "version",
+    "lastReviewed",
+    "reviewedBy",
+    "disclaimer",
+    "general",
+    "states"
+  ],
+  "additionalProperties": false
+}

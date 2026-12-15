@@ -10,6 +10,7 @@ const ROUTES: { name: string; path: string; param?: string }[] = [
   { name: "calculator", path: "/calculator", param: "record" },
   { name: "quick", path: "/report/quick", param: "id" },
   { name: "map", path: "/map", param: "focus" },
+  { name: "state-rules", path: "/state-rules", param: "state" },
   { name: "home", path: "/" },
 ];
 
