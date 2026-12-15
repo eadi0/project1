@@ -59,6 +59,8 @@ export interface LocationSelectorProps {
   idPrefix?: string;
   /** Fires whenever the State / UT changes (before the rest of the cascade is complete). */
   onStateChange?: (stateCode: number | null) => void;
+  /** Start pre-selected (e.g. handed over from the Land Map). Read on mount only. */
+  initial?: { stateCode: number; districtCode?: number | null; subDistrictCode?: number | null; villageCode?: number | null };
 }
 
 /**
@@ -66,15 +68,15 @@ export interface LocationSelectorProps {
  * on official LGD codes. Each tier loads one small shard on demand; changing a
  * parent resets every tier below it.
  */
-export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc", onStateChange }: LocationSelectorProps) {
+export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc", onStateChange, initial }: LocationSelectorProps) {
   const { t } = useI18n();
   const src = locationSource();
   const [retry, setRetry] = React.useState(0);
 
-  const [stateCode, setStateCode] = React.useState<number | null>(null);
-  const [districtCode, setDistrictCode] = React.useState<number | null>(null);
-  const [subCode, setSubCode] = React.useState<number | null>(null);
-  const [villageCode, setVillageCode] = React.useState<number | null>(null);
+  const [stateCode, setStateCode] = React.useState<number | null>(initial?.stateCode ?? null);
+  const [districtCode, setDistrictCode] = React.useState<number | null>(initial?.districtCode ?? null);
+  const [subCode, setSubCode] = React.useState<number | null>(initial?.subDistrictCode ?? null);
+  const [villageCode, setVillageCode] = React.useState<number | null>(initial?.villageCode ?? null);
   const [freeVillage, setFreeVillage] = React.useState("");
 
   const [meta, setMeta] = React.useState<LocationMeta | null>(null);

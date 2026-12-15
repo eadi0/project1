@@ -4,6 +4,8 @@ import "@/app/globals.css";
 import { installApiShim } from "./api-shim";
 import { bundledLocationSource } from "./location-source";
 import { setLocationSource } from "@/lib/locations/client";
+import { setBoundarySource } from "@/lib/geo/boundaries";
+import { bundledBoundarySource } from "./boundary-source";
 import { useRoute } from "./router";
 import { RoutePage } from "./pages";
 import { Providers } from "@/components/providers";
@@ -13,6 +15,7 @@ import { FooterGate } from "@/components/layout/footer-gate";
 
 installApiShim();
 setLocationSource(bundledLocationSource);
+setBoundarySource(bundledBoundarySource);
 
 function App() {
   const route = useRoute();

@@ -11,6 +11,8 @@ import { areaParts, lengthParts, niceScale } from "./format";
 
 export type MapMode = "inspect" | "pin" | "distance" | "area";
 export interface Layers {
+  states: boolean;
+  districts: boolean;
   cadastral: boolean;
   cdp: boolean;
   flood: boolean;
@@ -24,6 +26,8 @@ const glass = "rounded-xl border border-white/60 bg-white/85 shadow-glass backdr
 /* ───────────── overlay controls (top-right) ───────────── */
 
 const LAYER_META: { key: keyof Layers; label: DictKey; swatch: React.ReactNode }[] = [
+  { key: "states", label: "map.layer.states", swatch: <span className="size-3.5 rounded-[3px] border-2 border-brand-700 bg-brand-200/40" /> },
+  { key: "districts", label: "map.layer.districts", swatch: <span className="size-3.5 rounded-[3px] border border-dashed border-amber-600 bg-amber-200/30" /> },
   { key: "cadastral", label: "map.layer.cadastral", swatch: <span className="size-3.5 rounded-[3px] border border-slate-500 bg-[repeating-linear-gradient(90deg,transparent_0_4px,rgba(100,116,139,.5)_4px_5px)]" /> },
   { key: "cdp", label: "map.layer.cdp", swatch: <span className="h-1 w-3.5 rounded-full bg-[repeating-linear-gradient(90deg,#7C3AED_0_4px,transparent_4px_6px)]" /> },
   { key: "flood", label: "map.layer.flood", swatch: <span className="size-3.5 rounded-full border-2 border-sky-500 bg-sky-300/40" /> },
@@ -44,7 +48,7 @@ export function OverlayPanel({ layers, onToggle, defaultOpen }: { layers: Layers
       >
         <Layers className="size-4 text-brand-500" />
         <span className="font-display">{t("map.overlays")}</span>
-        <span className="ml-auto rounded-full bg-brand-50 px-1.5 text-[11px] font-semibold text-brand-600 num">{Object.values(layers).filter(Boolean).length}/4</span>
+        <span className="ml-auto rounded-full bg-brand-50 px-1.5 text-[11px] font-semibold text-brand-600 num">{Object.values(layers).filter(Boolean).length}/{LAYER_META.length}</span>
         <ChevronDown className={cn("size-4 text-slate-500 transition-transform", open && "rotate-180")} />
       </button>
       <AnimatePresence initial={false}>
@@ -286,7 +290,7 @@ export function ScaleBar({ mpp, cursor, attribution }: { mpp: number; cursor: [n
           </span>
         )}
         <span className="rounded bg-white/80 px-1.5 pb-0.5 pt-1 shadow-sm backdrop-blur">
-          <span className="block border-x-2 border-b-2 border-slate-700" style={{ width: s.px, height: 5 }} />
+          <span className="block border-x-2 border-b-2 border-slate-700" style={{ width: Math.round(s.px), height: 5 }} />
           <span className="num block text-center leading-tight">{s.label}</span>
         </span>
       </div>

@@ -4,7 +4,9 @@ import * as React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Crosshair, MapPin, Navigation, X } from "lucide-react";
 import type { Feature, LandMapData, ParcelProps, Polygon } from "@/lib/geo/datasets";
-import { bboxOf, haversineM, metresPerPixel, pathLengthM, pointInRing, ringAreaSqm, ringCentroid, type LngLat } from "@/lib/geo/projection";
+import { bboxOf, haversineM, metresPerPixel, pathLengthM, pointInRing, project, ringAreaSqm, ringCentroid, type LngLat } from "@/lib/geo/projection";
+import { bboxIntersects, boundarySource, identify, locateIn, STATE_ABBR, worldPath, type BBox as GeoBBox, type BoundaryFeature } from "@/lib/geo/boundaries";
+import { useStateRules, terminologyFor } from "@/lib/state-rules/client";
 import { useI18n } from "@/lib/i18n/context";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
@@ -12,13 +14,21 @@ import { useMapView, type MapView } from "./use-map-view";
 import { BASEMAPS, TileLayer, type BaseMap, type TileHealth } from "./tile-layer";
 import { BaseSwitcher, MapToolbar, MeasurePanel, OverlayPanel, ScaleBar, STATUS_COLOR, type Layers, type MapMode } from "./map-panels";
 import { ParcelDrawer, ringEdges } from "./parcel-drawer";
-import { MapSearch } from "./map-search";
+import { MapSearch, type AreaPick, type SearchContext } from "./map-search";
+import { JurisdictionCard, type JurisdictionState } from "./jurisdiction-card";
 import { areaParts, lengthParts } from "./format";
 
 type PFeature = Feature<Polygon, ParcelProps>;
 type BBox = [number, number, number, number];
 
 const DRAWER_W = 416 + 12;
+/** All-India extent (incl. A&N and Lakshadweep). */
+const INDIA_BBOX: GeoBBox = [68.1, 6.7, 97.4, 37.1];
+/** Zoom bands: State outlines → District outlines → village cadastre + parcels. */
+const DISTRICT_ZOOM = 6.4;
+const BOUNDARY_MAX_ZOOM = 13.5;
+const CLUSTER_ZOOM = 8.5;
+const BOUNDARY_ATTRIBUTION = "Boundaries: DataMeet (indicative, SOI outline)";
 const ZONE_FILL: Record<string, string> = {
   RESIDENTIAL: "#F59E0B",
   COMMERCIAL: "#3B82F6",
@@ -56,13 +66,12 @@ export interface LandMapViewerProps {
 export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
   const { t, L } = useI18n();
   const mobile = useIsMobile();
-  const pune = data.regions.find((r) => r.id === "PUNE") ?? data.regions[0];
-  const startRegion = focus === "BLR" || focus?.startsWith("KA-") ? data.regions.find((r) => r.id === "BLR") ?? pune : pune;
-  const { view, size, setSize, toScreen, toLngLat, panBy, zoomAround, flyTo, fitBounds, setView } = useMapView({ center: startRegion.center, zoom: 10 });
+  const startRegion: "PUNE" | "BLR" | null = focus === "BLR" || focus?.startsWith("KA-") ? "BLR" : focus === "PUNE" || focus?.startsWith("MH-") ? "PUNE" : null;
+  const { view, size, setSize, toScreen, toLngLat, panBy, zoomAround, flyTo, fitBounds, setView } = useMapView({ center: [80, 22], zoom: 4.5 });
 
   const [base, setBase] = React.useState<BaseMap>("satellite");
   const [health, setHealth] = React.useState<Record<BaseMap, TileHealth>>({ satellite: "loading", terrain: "loading", street: "loading" });
-  const [layers, setLayers] = React.useState<Layers>({ cadastral: true, cdp: false, flood: true, rera: false });
+  const [layers, setLayers] = React.useState<Layers>({ states: true, districts: true, cadastral: true, cdp: false, flood: true, rera: false });
   const [mode, setMode] = React.useState<MapMode>(focus === "pin" ? "pin" : "inspect");
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
   const [hover, setHover] = React.useState<{ id: string; x: number; y: number } | null>(null);
@@ -70,6 +79,30 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
   const [pin, setPin] = React.useState<{ ll: LngLat; hit: string | null; nearest: { id: string; m: number } | null } | null>(null);
   const [measure, setMeasure] = React.useState<{ pts: LngLat[]; done: boolean }>({ pts: [], done: false });
   const [showEdges, setShowEdges] = React.useState(true);
+
+  /* ───── State / District boundary layers (lazy) ───── */
+  const [states, setStates] = React.useState<BoundaryFeature[]>([]);
+  const [districtsBy, setDistrictsBy] = React.useState<Map<number, BoundaryFeature[]>>(() => new Map());
+  const [focusState, setFocusState] = React.useState<number | null>(null);
+  const [bHover, setBHover] = React.useState<{ f: BoundaryFeature; state: BoundaryFeature; level: "state" | "district"; x: number; y: number } | null>(null);
+  const [jur, setJur] = React.useState<JurisdictionState | null>(null);
+  const requested = React.useRef(new Set<number>());
+  const idToken = React.useRef(0);
+  React.useEffect(() => {
+    boundarySource()
+      .states()
+      .then(setStates, () => undefined);
+  }, []);
+  const ensureDistricts = React.useCallback((code: number) => {
+    if (requested.current.has(code)) return;
+    requested.current.add(code);
+    boundarySource()
+      .districts(code)
+      .then(
+        (list) => setDistrictsBy((m) => new Map(m).set(code, list)),
+        () => requested.current.delete(code),
+      );
+  }, []);
 
   const containerRef = React.useRef<HTMLDivElement>(null);
   const tilesOk = health[base] === "ok";
@@ -119,6 +152,96 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
     },
     [toScreen],
   );
+  /** Zoom-0 world → screen transform for the cached boundary paths. */
+  const world = React.useMemo(() => {
+    const k = 2 ** view.zoom;
+    const c = project(view.center, 0);
+    return { k, tx: size.width / 2 - c.x * k, ty: size.height / 2 - c.y * k };
+  }, [view, size]);
+  const visibleStates = React.useMemo(() => (viewBox ? states.filter((f) => bboxIntersects(f.b, viewBox)) : []), [states, viewBox]);
+  const districtZoom = view.zoom >= DISTRICT_ZOOM;
+  /** States whose districts are drawn: every visible state once zoomed in, else the explored one. */
+  const districtStates = React.useMemo(() => {
+    if (!layers.districts || view.zoom >= BOUNDARY_MAX_ZOOM) return [] as number[];
+    if (districtZoom) return visibleStates.map((f) => f.s);
+    return focusState != null ? [focusState] : [];
+  }, [layers.districts, view.zoom, districtZoom, visibleStates, focusState]);
+  React.useEffect(() => {
+    for (const s of districtStates) ensureDistricts(s);
+  }, [districtStates, ensureDistricts]);
+
+  /** Which boundary is under a point at the current zoom band (no tolerance: hover precision). */
+  const boundaryAt = React.useCallback(
+    (ll: LngLat) => {
+      if (view.zoom >= BOUNDARY_MAX_ZOOM || !states.length) return null;
+      const st = locateIn(states, ll, 0);
+      if (!st) return null;
+      if (districtStates.includes(st.s)) {
+        const d = districtsBy.get(st.s);
+        const hit = d ? locateIn(d, ll, 0) : null;
+        if (hit) return { f: hit, state: st, level: "district" as const };
+      }
+      if (layers.states && !districtZoom) return { f: st, state: st, level: "state" as const };
+      return null;
+    },
+    [view.zoom, states, districtStates, districtsBy, layers.states, districtZoom],
+  );
+
+  /** District under the map centre (zoom ≥ 7) — scopes sub-district / village search. */
+  const searchContext = React.useMemo<SearchContext | null>(() => {
+    if (view.zoom < 7 || !states.length) return null;
+    const st = locateIn(states, view.center, 0);
+    const d = st ? districtsBy.get(st.s) : undefined;
+    const hit = d ? locateIn(d, view.center, 0) : null;
+    return st && hit?.c != null ? { stateCode: st.s, stateName: st.n, districtCode: hit.c, districtName: hit.n } : null;
+  }, [view.zoom, view.center, states, districtsBy]);
+
+  /* ───── record clusters (national / state view) ───── */
+  const clusters = React.useMemo(() => {
+    const m = new Map<string, { city: string; ids: string[]; pts: LngLat[]; worst: ParcelProps["status"] }>();
+    const rank = { RED_FLAG: 3, NEEDS_ACTION: 2, CLEAR: 1, UNVERIFIED: 0 } as const;
+    for (const f of records) {
+      const c = m.get(f.properties.city) ?? { city: f.properties.city, ids: [], pts: [], worst: "UNVERIFIED" as ParcelProps["status"] };
+      c.ids.push(f.id);
+      c.pts.push(ringCentroid(f.geometry.coordinates[0].slice(0, -1)));
+      if (rank[f.properties.status] > rank[c.worst]) c.worst = f.properties.status;
+      m.set(f.properties.city, c);
+    }
+    return [...m.values()].map((c) => ({ ...c, center: [c.pts.reduce((s, p) => s + p[0], 0) / c.pts.length, c.pts.reduce((s, p) => s + p[1], 0) / c.pts.length] as LngLat, bbox: bboxOf(c.pts) }));
+  }, [records]);
+  const clustered = view.zoom < CLUSTER_ZOOM;
+  /** City clusters that would overlap on screen merge into one marker ("Noida · Gurugram"). */
+  const screenClusters = React.useMemo(() => {
+    if (!clustered) return [];
+    const rank = { RED_FLAG: 3, NEEDS_ACTION: 2, CLEAR: 1, UNVERIFIED: 0 } as const;
+    const out: { key: string; label: string; ids: string[]; worst: ParcelProps["status"]; p: { x: number; y: number }; bbox: GeoBBox; n: number }[] = [];
+    for (const c of [...clusters].sort((a, b) => b.ids.length - a.ids.length)) {
+      const p = toScreen(c.center);
+      const near = out.find((o) => Math.abs(o.p.x - p.x) < 96 && Math.abs(o.p.y - p.y) < 30);
+      if (near) {
+        near.ids.push(...c.ids);
+        near.label = `${near.label} · ${c.city}`;
+        near.key += `|${c.city}`;
+        if (rank[c.worst] > rank[near.worst]) near.worst = c.worst;
+        near.bbox = [Math.min(near.bbox[0], c.bbox[0]), Math.min(near.bbox[1], c.bbox[1]), Math.max(near.bbox[2], c.bbox[2]), Math.max(near.bbox[3], c.bbox[3])];
+        near.p = { x: (near.p.x * near.n + p.x) / (near.n + 1), y: (near.p.y * near.n + p.y) / (near.n + 1) };
+        near.n++;
+      } else out.push({ key: c.city, label: c.city, ids: [...c.ids], worst: c.worst, p, bbox: c.bbox, n: 1 });
+    }
+    return out;
+  }, [clustered, clusters, toScreen]);
+  const hitCluster = React.useCallback(
+    (x: number, y: number) => {
+      let best: (typeof screenClusters)[number] | null = null, bd = 24;
+      for (const c of screenClusters) {
+        const d = Math.hypot(c.p.x - x, c.p.y - y - 18);
+        if (d < bd) (bd = d), (best = c);
+      }
+      return best;
+    },
+    [screenClusters],
+  );
+
   /** Screen size (px) of a feature's bbox diagonal. */
   const screenSpan = React.useCallback(
     (id: string) => {
@@ -184,8 +307,9 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
     if (didInit.current || !size.width) return;
     didInit.current = true;
     if (focus && byId.has(focus)) focusParcel(focus, false);
-    else regionFit(startRegion.id, false);
-  }, [size.width, focus, byId, focusParcel, regionFit, startRegion.id]);
+    else if (startRegion) regionFit(startRegion, false);
+    else fitBounds(INDIA_BBOX, { pad: 16, animate: false });
+  }, [size.width, focus, byId, focusParcel, regionFit, startRegion, fitBounds]);
 
   /* ───── hit testing ───── */
   const hitTest = React.useCallback(
@@ -200,6 +324,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
   const hitPin = React.useCallback(
     (x: number, y: number): PFeature | null => {
       let best: PFeature | null = null, bd = 16;
+      if (view.zoom < CLUSTER_ZOOM) return null;
       for (const f of records) {
         if (screenSpan(f.id) > 14) continue;
         const p = toScreen(ringCentroid(f.geometry.coordinates[0].slice(0, -1)));
@@ -208,7 +333,35 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
       }
       return best;
     },
-    [records, screenSpan, toScreen],
+    [records, screenSpan, toScreen, view.zoom],
+  );
+
+  /** Point-in-polygon State → District, shown in the jurisdiction card. */
+  const identifyAt = React.useCallback(
+    (ll: LngLat, extra: Partial<JurisdictionState> = {}) => {
+      const token = ++idToken.current;
+      setJur({ ll, status: "loading", state: null, district: null, ...extra });
+      identify(ll).then(
+        (j) => {
+          if (token !== idToken.current) return;
+          if (j.state) ensureDistricts(j.state.s);
+          setJur({ ll, status: "ready", ...j, ...extra });
+        },
+        () => token === idToken.current && setJur({ ll, status: "ready", state: null, district: null }),
+      );
+    },
+    [ensureDistricts],
+  );
+
+  /** Click a State at the national view: fit it and load its Districts. */
+  const exploreState = React.useCallback(
+    (f: BoundaryFeature) => {
+      setFocusState(f.s);
+      ensureDistricts(f.s);
+      setSelectedId(null);
+      fitBounds(f.b, { pad: 40, maxZoom: 9.5 });
+    },
+    [ensureDistricts, fitBounds],
   );
 
   const dropPin = React.useCallback(
@@ -222,10 +375,11 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
         }
       }
       setPin({ ll, hit: hit?.id ?? null, nearest });
+      identifyAt(ll);
       if (hit) focusParcel(hit.id);
-      else if (fly) flyTo({ center: ll, zoom: Math.max(view.zoom, 16) });
+      else if (fly) flyTo({ center: ll, zoom: Math.max(view.zoom, 14) });
     },
-    [hitTest, records, focusParcel, flyTo, view.zoom],
+    [hitTest, records, focusParcel, flyTo, view.zoom, identifyAt],
   );
 
   /* ───── pointer interaction ───── */
@@ -252,11 +406,24 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
     }
     if (dbl) return zoomAround(1, x, y);
     if (mode === "pin") return dropPin(ll);
+    const c = hitCluster(x, y);
+    if (c) {
+      setSelectedId(null);
+      return c.ids.length === 1 ? focusParcel(c.ids[0]) : fitBounds(c.bbox, { pad: 90, maxZoom: 12.5 });
+    }
     const f = hitPin(x, y) ?? hitTest(ll);
     if (f) {
       setPin(null);
+      setJur(null);
       focusParcel(f.id);
-    } else setSelectedId(null);
+      return;
+    }
+    if (selectedId) return setSelectedId(null);
+    const b = boundaryAt(ll);
+    if (b?.level === "state") return exploreState(b.f);
+    if (b) return dropPin(ll);
+    setPin(null);
+    setJur(null);
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -291,6 +458,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
       if (g.moved) {
         panBy(p.x - g.lx, p.y - g.ly);
         setHover(null);
+        setBHover(null);
       }
       g.lx = p.x;
       g.ly = p.y;
@@ -300,9 +468,15 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
     if (e.pointerType === "touch") return;
     const ll = toLngLat(p.x, p.y);
     setCursor(ll);
-    if (mode === "distance" || mode === "area") return setHover(null);
-    const f = hitPin(p.x, p.y) ?? hitTest(ll);
+    if (mode === "distance" || mode === "area") {
+      setBHover(null);
+      return setHover(null);
+    }
+    const cl = hitCluster(p.x, p.y);
+    const f = cl ? null : hitPin(p.x, p.y) ?? hitTest(ll);
     setHover(f ? { id: f.id, x: p.x, y: p.y } : null);
+    const b = f || cl ? null : boundaryAt(ll);
+    setBHover(b ? { ...b, x: p.x, y: p.y } : null);
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
@@ -345,7 +519,10 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
       Escape: () => {
         if (measure.pts.length) setMeasure({ pts: [], done: false });
         else if (selectedId) setSelectedId(null);
-        else if (mode !== "inspect") setMode("inspect");
+        else if (jur) {
+          setJur(null);
+          setPin(null);
+        } else if (mode !== "inspect") setMode("inspect");
       },
     };
     if (map[e.key]) {
@@ -357,11 +534,54 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
   const changeMode = (m: MapMode) => {
     setMode(m);
     setMeasure({ pts: [], done: false });
-    if (m !== "pin") setPin(null);
+    if (m !== "pin") {
+      setPin(null);
+      setJur(null);
+    }
     if (m === "distance" || m === "area") setSelectedId(null);
   };
 
   const onHealth = React.useCallback((h: TileHealth) => setHealth((s) => (s[base] === h ? s : { ...s, [base]: h })), [base]);
+
+  /** Search / "Jump to" pick on the LGD hierarchy: fit it and open its jurisdiction card. */
+  const jumpTo = async (a: AreaPick | null) => {
+    setSelectedId(null);
+    setPin(null);
+    if (!a) {
+      setFocusState(null);
+      setJur(null);
+      fitBounds(INDIA_BBOX, { pad: 16 });
+      return;
+    }
+    const st = states.find((f) => f.s === a.stateCode) ?? null;
+    if (a.level === "state") {
+      setJur(null);
+      if (st) exploreState(st);
+      return;
+    }
+    ensureDistricts(a.stateCode);
+    setFocusState(a.stateCode);
+    const list = await boundarySource()
+      .districts(a.stateCode)
+      .catch(() => [] as BoundaryFeature[]);
+    const d = list.find((x) => x.c === a.districtCode) ?? null;
+    // LGD districts created after the boundary vintage have no polygon yet: fall back to the State.
+    const district: BoundaryFeature | null = d ?? (st && a.districtCode != null ? { ...st, c: a.districtCode, n: a.level === "district" ? a.label : st.n, p: [] } : null);
+    const target = d ?? st;
+    // Desktop: the jurisdiction card covers the left ~26rem, so centre the area in the space to its right.
+    if (target) fitBounds(target.b, { pad: mobile ? 40 : 230, maxZoom: a.level === "district" ? 10.5 : 11.5, offset: mobile ? { x: 0, y: 60 } : { x: 200, y: 20 } });
+    if (target)
+      setJur({ ll: target.l, status: "ready", state: st, district, subDistrictCode: a.subCode ?? null, villageCode: a.villageCode ?? null, approximate: true });
+  };
+
+  const pinParcels = React.useMemo(() => {
+    if (!pin) return null;
+    const lab = (id: string) => {
+      const f = byId.get(id);
+      return f ? `${f.properties.survey}, ${f.properties.village}` : id;
+    };
+    return { hit: pin.hit ? { id: pin.hit, label: lab(pin.hit) } : null, nearest: pin.nearest ? { ...pin.nearest, label: lab(pin.nearest.id) } : null };
+  }, [pin, byId]);
 
   /* ───── derived render data ───── */
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
@@ -405,6 +625,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
         onPointerLeave={(e) => {
           if (e.pointerType !== "touch") {
             setHover(null);
+            setBHover(null);
             setCursor(null);
           }
         }}
@@ -415,7 +636,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
         )}
       >
         {/* vector base (always underneath; it is the whole base when tiles are unavailable) */}
-        <VectorBase base={base} full={vectorBase} view={view} width={size.width} height={size.height} data={data} pathOf={pathOf} toScreen={toScreen} grid={grid} visible={visible} />
+        <VectorBase base={base} full={vectorBase} view={view} width={size.width} height={size.height} data={data} pathOf={pathOf} toScreen={toScreen} grid={grid} visible={visible} land={states} world={world} />
 
         {!tilesFailed && <TileLayer key={base} base={base} view={view} width={size.width} height={size.height} onHealth={onHealth} />}
 
@@ -433,6 +654,23 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
               <feGaussianBlur stdDeviation="4" />
             </filter>
           </defs>
+
+          {/* State + District boundaries (zoom-banded, cached world paths) */}
+          {size.width > 0 && view.zoom < BOUNDARY_MAX_ZOOM + 1.5 && (
+            <BoundaryLayer
+              states={visibleStates}
+              districts={districtStates.flatMap((c) => districtsBy.get(c) ?? [])}
+              showStates={layers.states}
+              world={world}
+              zoom={view.zoom}
+              toScreen={toScreen}
+              dark={dark}
+              hover={bHover ? { f: bHover.f, level: bHover.level } : null}
+              focusState={focusState}
+              picked={jur?.status === "ready" ? jur.district : null}
+              textProps={textProps}
+            />
+          )}
 
           {/* CDP land-use zones */}
           {showZones &&
@@ -593,6 +831,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
 
           {/* region place labels when zoomed out */}
           {view.zoom < 13 &&
+            view.zoom >= 8 &&
             data.context.places.map((p) => {
               const s = toScreen(p.center);
               if (s.x < -50 || s.y < -20 || s.x > size.width + 50 || s.y > size.height + 20) return null;
@@ -607,8 +846,28 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
             })}
         </svg>
 
+        {/* national / state view: one marker per sample cluster */}
+        {clustered &&
+          screenClusters.map((c) => {
+            const p = c.p;
+            if (p.x < -40 || p.y < -60 || p.x > size.width + 40 || p.y > size.height + 20) return null;
+            return (
+              <div key={c.key} className="pointer-events-none absolute -translate-x-1/2 -translate-y-full" style={{ left: p.x, top: p.y }}>
+                <div className="flex flex-col items-center">
+                  <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-white bg-white/95 py-0.5 pl-1 pr-2 text-[11px] font-bold text-slate-800 shadow-md ring-1 ring-black/5">
+                    <span className="flex size-5 items-center justify-center rounded-full text-[10px] text-white num" style={{ background: STATUS_COLOR[c.worst] }}>
+                      {c.ids.length}
+                    </span>
+                    {c.label}
+                  </span>
+                  <span className="h-2 w-0.5 bg-slate-700/70" />
+                </div>
+              </div>
+            );
+          })}
+
         {/* record pins when parcels are too small to see */}
-        {records.map((f) => {
+        {!clustered && records.map((f) => {
           if (screenSpan(f.id) > 14) return null;
           const p = toScreen(ringCentroid(f.geometry.coordinates[0].slice(0, -1)));
           if (p.x < -20 || p.y < -40 || p.x > size.width + 20 || p.y > size.height + 20) return null;
@@ -648,22 +907,26 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
       {hovered && hover && hovered.id !== selectedId && (
         <ParcelTooltip feature={hovered} x={hover.x} y={hover.y} width={size.width} />
       )}
+      {!hovered && bHover && <BoundaryTooltip hit={bHover} width={size.width} />}
 
       {/* ───── floating UI ───── */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start justify-between gap-3">
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-[25] flex items-start justify-between gap-3">
         <div className="pointer-events-auto">
           <MapSearch
             gazetteer={data.gazetteer}
-            regions={data.regions}
+            states={states}
+            context={searchContext}
             pinMode={mode === "pin"}
             onPinMode={() => changeMode(mode === "pin" ? "inspect" : "pin")}
-            onRegion={(id) => {
+            onFeatured={(id) => {
               setSelectedId(null);
               regionFit(id);
             }}
+            onArea={(a) => void jumpTo(a)}
             onPick={(g) => {
               if (g.kind === "parcel" && g.recordId) {
                 setPin(null);
+                setJur(null);
                 focusParcel(g.recordId);
               } else {
                 setSelectedId(null);
@@ -676,9 +939,19 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
             }}
           />
           <AnimatePresence>
-            {mode === "pin" && (
-              <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="mt-2 w-[min(25rem,calc(100vw-1.5rem))]">
-                <PinCard pin={pin} byId={byId} onFly={(id) => focusParcel(id)} onClose={() => changeMode("inspect")} />
+            {(mode === "pin" || jur) && (
+              <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="mt-1 w-[min(25rem,calc(100vw-1.5rem))]">
+                <JurisdictionCard
+                  jur={jur}
+                  parcel={pinParcels}
+                  onZoomDistrict={(f) => fitBounds(f.b, { pad: 48, maxZoom: 12 })}
+                  onFlyParcel={(id) => focusParcel(id)}
+                  onClose={() => {
+                    setJur(null);
+                    setPin(null);
+                    if (mode === "pin") changeMode("inspect");
+                  }}
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -714,7 +987,11 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
           <BaseSwitcher base={base} onChange={setBase} offline={tilesFailed} />
         </div>
         <div className={cn("hidden transition-[margin] sm:block", selected && !mobile && "mr-[27rem]")}>
-          <ScaleBar mpp={mpp} cursor={cursor} attribution={tilesFailed ? "ZameenCheck vector base · indicative geometry" : BASEMAPS[base].attribution} />
+          <ScaleBar
+            mpp={mpp}
+            cursor={cursor}
+            attribution={[tilesFailed ? "ZameenCheck vector base · indicative geometry" : BASEMAPS[base].attribution, (layers.states || layers.districts) && view.zoom < BOUNDARY_MAX_ZOOM ? BOUNDARY_ATTRIBUTION : null].filter(Boolean).join(" · ")}
+          />
         </div>
       </div>
 
@@ -857,57 +1134,6 @@ function MeasureLayer({
   );
 }
 
-function PinCard({
-  pin,
-  byId,
-  onFly,
-  onClose,
-}: {
-  pin: { ll: LngLat; hit: string | null; nearest: { id: string; m: number } | null } | null;
-  byId: Map<string, PFeature>;
-  onFly: (id: string) => void;
-  onClose: () => void;
-}) {
-  const { t } = useI18n();
-  const hit = pin?.hit ? byId.get(pin.hit) : null;
-  const near = pin?.nearest ? byId.get(pin.nearest.id) : null;
-  return (
-    <div className="rounded-xl border border-white/60 bg-white/90 p-3 text-sm shadow-glass backdrop-blur-md" role="status" aria-live="polite">
-      <div className="flex items-start gap-2">
-        <Crosshair className="mt-0.5 size-4 shrink-0 text-brand-500" />
-        <div className="min-w-0 flex-1">
-          {!pin ? (
-            <p className="text-[13px] leading-snug text-slate-600">{t("map.pinHint")}</p>
-          ) : (
-            <>
-              <p className="num text-xs text-slate-500">
-                {pin.ll[1].toFixed(5)}°N, {pin.ll[0].toFixed(5)}°E
-              </p>
-              {hit ? (
-                <p className="mt-0.5 font-semibold text-slate-800">
-                  <span className="num">{hit.properties.survey}</span>, {hit.properties.village}
-                </p>
-              ) : (
-                <p className="mt-0.5 font-semibold text-slate-800">{t("map.pin.none")}</p>
-              )}
-              {!hit && near && pin.nearest && (
-                <button type="button" onClick={() => onFly(near.id)} className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-2 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-100 hover:bg-brand-100">
-                  <Navigation className="size-3.5" /> {t("map.pin.nearest")}: <span className="num">{near.properties.survey}</span>, {near.properties.village} ·{" "}
-                  <span className="num">{lengthParts(pin.nearest.m).primary}</span>
-                </button>
-              )}
-              {!hit && !near && <p className="mt-0.5 text-xs text-slate-500">{t("map.pin.far")}</p>}
-            </>
-          )}
-        </div>
-        <button type="button" onClick={onClose} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label={t("map.close")}>
-          <X className="size-4" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
 /* ───────────────────────── built-in vector base ───────────────────────── */
 
 const FIELD_TONES = ["#4f6b3a", "#5d7742", "#6f7d45", "#7d7448", "#58703e", "#836f4a", "#647a40"];
@@ -933,6 +1159,8 @@ function VectorBase({
   toScreen,
   grid,
   visible,
+  land,
+  world,
 }: {
   base: BaseMap;
   full: boolean;
@@ -944,6 +1172,9 @@ function VectorBase({
   toScreen: (ll: LngLat) => { x: number; y: number };
   grid: PFeature[];
   visible: (id: string) => boolean;
+  /** State polygons: painted as land over a sea-toned base when tiles are unavailable. */
+  land: BoundaryFeature[];
+  world: { k: number; tx: number; ty: number };
 }) {
   if (!width) return null;
   const sat = base === "satellite", terrain = base === "terrain";
@@ -975,7 +1206,18 @@ function VectorBase({
           </pattern>
         )}
       </defs>
-      <rect width={width} height={height} fill={bg} />
+      {full && land.length > 0 && view.zoom < 12 ? (
+        <>
+          <rect width={width} height={height} fill={sat ? "#1d3b4a" : terrain ? "#C9DCE3" : "#CFE0E8"} />
+          <g transform={`translate(${world.tx} ${world.ty}) scale(${world.k})`}>
+            {land.map((f) => (
+              <path key={f.s} d={worldPath(f)} fill={bg} fillRule="evenodd" />
+            ))}
+          </g>
+        </>
+      ) : (
+        <rect width={width} height={height} fill={bg} />
+      )}
       <rect width={width} height={height} fill="url(#vb-tex)" />
       {terrain && <rect width={width} height={height} fill="url(#vb-contour)" />}
 
@@ -1011,5 +1253,171 @@ function VectorBase({
         </>
       )}
     </svg>
+  );
+}
+
+/* ───────────────────────── State / District boundaries ───────────────────────── */
+
+/**
+ * Zoom-banded administrative boundaries. Paths are cached in zoom-0 world
+ * pixels and placed with one transform, so panning never re-projects them;
+ * strokes stay a constant width via non-scaling-stroke.
+ *   zoom 4–6.4   State outlines + names, hover highlight, click → explore
+ *   zoom 6.4–11  District outlines + names (lazy per State), hover tooltip
+ *   zoom 11+     outlines fade; village cadastre + parcels take over
+ */
+function BoundaryLayer({
+  states,
+  districts,
+  showStates,
+  world,
+  zoom,
+  toScreen,
+  dark,
+  hover,
+  focusState,
+  picked,
+  textProps,
+}: {
+  states: BoundaryFeature[];
+  districts: BoundaryFeature[];
+  showStates: boolean;
+  world: { k: number; tx: number; ty: number };
+  zoom: number;
+  toScreen: (ll: LngLat) => { x: number; y: number };
+  dark: boolean;
+  hover: { f: BoundaryFeature; level: "state" | "district" } | null;
+  focusState: number | null;
+  picked: BoundaryFeature | null;
+  textProps: Record<string, unknown>;
+}) {
+  const fade = zoom < 11 ? 1 : Math.max(0, 1 - (zoom - 11) / (BOUNDARY_MAX_ZOOM - 11));
+  const stateFade = zoom < 12 ? 1 : Math.max(0.35, 1 - (zoom - 12) / 3);
+  const stateInk = dark ? "#FFFFFF" : "#0F3D3E";
+  const districtInk = dark ? "#FDE68A" : "#B45309";
+  const tf = `translate(${world.tx} ${world.ty}) scale(${world.k})`;
+  const nationalView = zoom < DISTRICT_ZOOM;
+  const span = (f: BoundaryFeature) => {
+    const a = toScreen([f.b[0], f.b[3]]), c = toScreen([f.b[2], f.b[1]]);
+    return { w: c.x - a.x, h: c.y - a.y };
+  };
+  return (
+    <g>
+      <g transform={tf}>
+        {/* explored state: soft veil over the others at the national view */}
+        {focusState != null && zoom < 9 &&
+          states
+            .filter((f) => f.s !== focusState)
+            .map((f) => <path key={`veil-${f.s}`} d={worldPath(f)} fill={dark ? "rgba(2,6,23,0.28)" : "rgba(15,23,42,0.07)"} fillRule="evenodd" />)}
+        {districts.map((f) => (
+          <path
+            key={`d-${f.s}-${f.c ?? f.n}`}
+            d={worldPath(f)}
+            fill="none"
+            stroke={districtInk}
+            strokeOpacity={0.7 * fade}
+            strokeWidth={zoom < 8 ? 0.7 : 1}
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
+        {showStates &&
+          states.map((f) => (
+            <path
+              key={`s-${f.s}`}
+              d={worldPath(f)}
+              fill="none"
+              stroke={stateInk}
+              strokeOpacity={(dark ? 0.85 : 0.7) * stateFade}
+              strokeWidth={f.s === focusState ? 2.4 : nationalView ? 1.1 : 1.8}
+              strokeLinejoin="round"
+              fillRule="evenodd"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        {picked && picked.p.length > 0 && fade > 0 && (
+          <path d={worldPath(picked)} fill={dark ? "rgba(253,230,138,0.14)" : "rgba(245,158,11,0.12)"} stroke={districtInk} strokeWidth={2.4} fillRule="evenodd" vectorEffect="non-scaling-stroke" />
+        )}
+        {hover && (
+          <path
+            d={worldPath(hover.f)}
+            fill={hover.level === "state" ? (dark ? "rgba(255,255,255,0.16)" : "rgba(15,61,62,0.10)") : dark ? "rgba(253,230,138,0.16)" : "rgba(245,158,11,0.13)"}
+            stroke={hover.level === "state" ? stateInk : districtInk}
+            strokeWidth={2}
+            fillRule="evenodd"
+            vectorEffect="non-scaling-stroke"
+          />
+        )}
+      </g>
+
+      {/* labels (screen space) */}
+      {showStates &&
+        nationalView &&
+        states.map((f) => {
+          const { w } = span(f);
+          if (w < 26) return null;
+          const p = toScreen(f.l);
+          const full = w > 110 || (w > 70 && f.n.length < 12);
+          return (
+            <text
+              key={`sl-${f.s}`}
+              x={p.x}
+              y={p.y}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              fontSize={full ? (zoom < 5 ? 10.5 : 12) : 10}
+              fontWeight={800}
+              letterSpacing={full ? 0.4 : 0.8}
+              fill={stateInk}
+              fillOpacity={0.9}
+              {...textProps}
+              strokeWidth={3}
+              className="font-display uppercase"
+            >
+              {full ? f.n.replace(/^The /, "").replace("Dadra and Nagar Haveli and Daman and Diu", "DNH & DD") : STATE_ABBR[f.s] ?? f.n.slice(0, 2)}
+            </text>
+          );
+        })}
+      {zoom >= 6.8 &&
+        zoom < 11.5 &&
+        districts.map((f) => {
+          const { w, h } = span(f);
+          if (w < 54 || h < 22) return null;
+          const p = toScreen(f.l);
+          return (
+            <text key={`dl-${f.s}-${f.c ?? f.n}`} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="middle" fontSize={zoom < 8 ? 10 : 11.5} fontWeight={700} fill={dark ? "#FEF3C7" : "#92400E"} fillOpacity={fade} {...textProps} strokeWidth={3}>
+              {f.n}
+            </text>
+          );
+        })}
+    </g>
+  );
+}
+
+function BoundaryTooltip({ hit, width }: { hit: { f: BoundaryFeature; state: BoundaryFeature; level: "state" | "district"; x: number; y: number }; width: number }) {
+  const { t } = useI18n();
+  const { rules } = useStateRules(hit.state.s);
+  const terms = React.useMemo(() => terminologyFor(rules), [rules]);
+  const left = hit.x + 250 > width ? hit.x - 240 : hit.x + 16;
+  return (
+    <div className="pointer-events-none absolute z-30 w-[14.5rem] rounded-xl border border-white/70 bg-white/95 p-3 shadow-glass backdrop-blur" style={{ left, top: hit.y + 14 }} role="tooltip">
+      {hit.level === "district" ? (
+        <>
+          <p className="eyebrow text-[10px]">{t("map.jur.district")}</p>
+          <p className="truncate font-display text-sm font-bold text-brand-900">{hit.f.n}</p>
+          <p className="truncate text-xs text-slate-500">{hit.state.n}</p>
+        </>
+      ) : (
+        <>
+          <p className="eyebrow text-[10px]">{hit.state.ut ? t("map.kind.ut") : t("map.kind.state")}</p>
+          <p className="truncate font-display text-sm font-bold text-brand-900">{hit.state.n}</p>
+        </>
+      )}
+      <dl className="mt-2 border-t border-slate-100 pt-1.5 text-xs">
+        <dt className="text-slate-500">{t("map.jur.record")}</dt>
+        <dd className="font-semibold text-brand-800">{terms.recordOfRights.en}</dd>
+      </dl>
+      {hit.level === "state" && <p className="mt-1.5 text-[11px] font-semibold text-amber-700">{t("map.tip.explore")}</p>}
+    </div>
   );
 }

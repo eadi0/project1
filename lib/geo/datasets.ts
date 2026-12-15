@@ -16,6 +16,7 @@ import { boundaryTwin, getPlotIntel } from "@/lib/intel/plot-intel";
 import { buildPlotCard, type RiskChip } from "@/lib/intel/plot-card";
 import { ccw, edgeFacing, type Pt } from "@/lib/intel/geometry";
 import { MAP_REGIONS } from "./context";
+import { PAN_INDIA_CITIES, PAN_INDIA_SAMPLES } from "./pan-india-samples";
 import { localFrame, ringAreaSqm, type LngLat } from "./projection";
 
 /* ───────────────────────── GeoJSON types ───────────────────────── */
@@ -51,8 +52,12 @@ export interface ParcelProps {
   village: string;
   taluka: string;
   district: string;
-  city: "Pune" | "Bengaluru";
+  city: string;
   stateCode: string;
+  /** Official LGD codes (pan-India sample parcels carry them for state-rules hand-off). */
+  lgd?: { state: number; district: number };
+  /** Pan-India sample: a short finding shown in place of the full record detail. */
+  note?: Localized;
   landClass: LandClass;
   areaSqm: number;
   status: ParcelStatus;
@@ -429,6 +434,80 @@ function build(): LandMapData {
     if (!gazetteer.some((g) => g.id === `taluka:${r.taluka}`))
       gazetteer.push({ id: `taluka:${r.taluka}`, label: `${r.taluka} taluka`, sub: r.district, kind: "taluka", center: centre, zoom: 13, tokens: [r.taluka] });
   }
+
+  /* ── pan-India sample parcels (HR, UP, TS, TN, GJ, RJ) + a cadastral lattice each ── */
+  for (const sp of PAN_INDIA_SAMPLES) {
+    const f = localFrame(sp.center);
+    const rand = rng(sp.id);
+    const side = Math.sqrt(sp.areaSqm);
+    const rot = (sp.rot * Math.PI) / 180;
+    const R = (x: number, y: number): Pt => ({ x: x * Math.cos(rot) - y * Math.sin(rot), y: x * Math.sin(rot) + y * Math.cos(rot) });
+    const N = 6;
+    const V: Pt[][] = [];
+    for (let i = 0; i < N; i++) {
+      V[i] = [];
+      for (let j = 0; j < N; j++) {
+        const jitter = (i === 2 || i === 3) && (j === 2 || j === 3) ? side * 0.06 : side * 0.16;
+        V[i][j] = R((i - 2.5) * side + (rand() - 0.5) * 2 * jitter, (j - 2.5) * side + (rand() - 0.5) * 2 * jitter);
+      }
+    }
+    const toLL = (p: Pt) => llr(f.toLL(p.x, p.y));
+    const ring = [V[2][2], V[3][2], V[3][3], V[2][3]].map(toLL);
+    const props = { village: sp.village, taluka: sp.taluka, district: sp.district, city: sp.city, stateCode: sp.stateCode, lgd: { state: sp.lgdState, district: sp.lgdDistrict } };
+    parcels.push({
+      type: "Feature",
+      id: sp.id,
+      geometry: { type: "Polygon", coordinates: [close(ring)] },
+      properties: {
+        kind: "record",
+        survey: sp.survey,
+        ...props,
+        landClass: sp.landClass,
+        areaSqm: Math.round(ringAreaSqm(ring) * 100) / 100,
+        status: sp.status,
+        headline: sp.headline,
+        alerts: sp.alerts,
+        note: sp.note,
+      },
+    });
+    const m = sp.survey.match(/(\d+)(?!.*\d)/);
+    const base = m ? parseInt(m[1], 10) : 1;
+    const prefix = m ? sp.survey.slice(0, m.index) : `${sp.survey} `;
+    for (let i = 0; i < N - 1; i++) {
+      for (let j = 0; j < N - 1; j++) {
+        if (i === 2 && j === 2) continue;
+        const cell = [V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]].map(toLL);
+        const roll = rand();
+        parcels.push({
+          type: "Feature",
+          id: `${sp.id}~${i}${j}`,
+          geometry: { type: "Polygon", coordinates: [close(cell)] },
+          properties: {
+            kind: "grid",
+            survey: `${prefix}${Math.max(1, base + (j - 2) * 7 + (i - 2))}`,
+            ...props,
+            landClass: sp.landClass === "AGRICULTURAL" ? (roll < 0.8 ? "AGRICULTURAL" : "NA_RESIDENTIAL") : roll < 0.85 ? "NA_RESIDENTIAL" : "NA_COMMERCIAL",
+            areaSqm: Math.round(ringAreaSqm(cell) * 100) / 100,
+            status: "UNVERIFIED",
+          },
+        });
+      }
+    }
+    gazetteer.push({
+      id: `parcel:${sp.id}`,
+      label: `${sp.survey}, ${sp.village}`,
+      sub: `${sp.taluka}, ${sp.district} · ${sp.city}`,
+      kind: "parcel",
+      center: sp.center,
+      zoom: 18,
+      recordId: sp.id,
+      tokens: [sp.survey, String(base), sp.village, sp.taluka, sp.city, sp.district],
+    });
+    if (!gazetteer.some((g) => g.id === `village:${sp.village}`))
+      gazetteer.push({ id: `village:${sp.village}`, label: sp.village, sub: `${sp.taluka}, ${sp.district}`, kind: "village", center: sp.center, zoom: 16, recordId: sp.id, tokens: [sp.village] });
+  }
+  for (const c of PAN_INDIA_CITIES)
+    gazetteer.push({ id: `city:${c.name}`, label: c.name, sub: c.state, kind: "city", center: c.center, zoom: c.zoom, tokens: c.tokens });
 
   /* ── lakes with statutory buffers (eco-sensitive) ── */
   const lakes: Feature<Polygon, HazardProps>[] = [];

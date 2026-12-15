@@ -15,6 +15,7 @@ import { LocationSelector } from "@/components/locations/location-selector";
 import { StateRulesPanel } from "@/components/state-rules/state-rules-drawer";
 import { useStateTerminology } from "@/lib/state-rules/client";
 import { LIVE_STATES, QUICK_HUBS, type LocationSelection } from "@/lib/locations";
+import { consumeLookupPrefill, type LookupPrefill } from "@/lib/locations/prefill";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import { useI18n } from "@/lib/i18n/context";
 import { isValidUlpin, normaliseUlpin } from "@/lib/units";
@@ -83,6 +84,19 @@ function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; do
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [miss, setMiss] = React.useState<{ sel: LocationSelection; body: LgdMiss } | null>(null);
+  const formRef = React.useRef<HTMLFormElement>(null);
+  // A location handed over from the Land Map ("Run Plot Lookup") pre-fills the cascade once.
+  const [prefill, setPrefill] = React.useState<LookupPrefill | null>(null);
+  React.useEffect(() => {
+    const p = consumeLookupPrefill();
+    if (!p) return;
+    setPrefill(p);
+    setStateCode(p.stateCode);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => document.getElementById(p.villageCode ? "lgd-survey" : p.subDistrictCode ? "lgd-village" : p.districtCode ? "lgd-sub" : "lgd-district")?.focus({ preventScroll: true }), 450);
+    });
+  }, []);
 
   const onSelection = React.useCallback((s: LocationSelection | null) => {
     setSelection(s);
@@ -130,8 +144,17 @@ function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; do
   const hub = miss && QUICK_HUBS.find((h) => h.districtCode === miss.sel.districtCode);
 
   return (
-    <form onSubmit={submit} className="space-y-4" noValidate>
-      <LocationSelector onChange={onSelection} onStateChange={setStateCode} survey={survey} onSurveyChange={setSurvey} dense={dock} idPrefix="lgd" />
+    <form ref={formRef} onSubmit={submit} className="space-y-4" noValidate>
+      <LocationSelector
+        key={prefill ? `p-${prefill.stateCode}-${prefill.districtCode}-${prefill.subDistrictCode}-${prefill.villageCode}` : "blank"}
+        initial={prefill ?? undefined}
+        onChange={onSelection}
+        onStateChange={setStateCode}
+        survey={survey}
+        onSurveyChange={setSurvey}
+        dense={dock}
+        idPrefix="lgd"
+      />
       <Button type="submit" size="lg" disabled={loading} aria-disabled={!selection?.surveyNumber} className={cn(dock ? "h-12 w-full bg-brand-800 text-base hover:bg-brand-700" : "sm:float-right")}>
         {loading ? <Loader2 className="animate-spin" /> : <Search />} <span className="truncate">{submitLabel}</span>
       </Button>

@@ -14,6 +14,8 @@ import type { DictKey } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { areaParts, fmt, lengthParts } from "./format";
 import { STATUS_COLOR } from "./map-panels";
+import { JurisdictionActions } from "./jurisdiction-card";
+import { useStateTerminology } from "@/lib/state-rules/client";
 
 export function ringEdges(ring: LngLat[]) {
   const open = ring.slice(0, -1);
@@ -152,6 +154,8 @@ export function ParcelDrawer({
               <PaperGround detail={detail} />
             </section>
           </>
+        ) : p.note ? null : p.lgd ? (
+          <GridNoteLocal stateCode={p.lgd.state} />
         ) : (
           <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-600">{t("map.grid.note")}</p>
         )}
@@ -249,6 +253,7 @@ export function ParcelDrawer({
             <p className="text-[11px] leading-snug text-slate-400">{detail.source}</p>
           </>
         )}
+        {!detail && p.note && <SampleFindings p={p} />}
       </div>
 
       {/* actions */}
@@ -276,6 +281,8 @@ export function ParcelDrawer({
               </Link>
             </div>
           </>
+        ) : p.lgd ? (
+          <JurisdictionActions stateCode={p.lgd.state} districtCode={p.lgd.district} />
         ) : (
           <Link href="/" className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand-800 text-sm font-semibold text-white hover:bg-brand-700">
             {t("map.grid.search")} <ArrowRight className="size-4" />
@@ -320,5 +327,47 @@ function PaperGround({ detail }: { detail: RecordDetail }) {
         </span>
       </div>
     </div>
+  );
+}
+
+/** Pan-India sample parcels: the finding, alerts and the State's own record names. */
+function SampleFindings({ p }: { p: ParcelProps }) {
+  const { t, L } = useI18n();
+  const terms = useStateTerminology(p.lgd?.state ?? null);
+  return (
+    <>
+      <section className="rounded-xl border border-slate-200/80 bg-white p-3.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t("map.sample.finding")}</p>
+        <p className="mt-1.5 text-[13px] leading-snug text-slate-700">{p.note && L(p.note)}</p>
+        {terms.isLocal && (
+          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 border-t border-slate-100 pt-2.5 text-xs">
+            <dt className="text-slate-500">{t("map.jur.record")}</dt>
+            <dd className="font-semibold text-slate-800">{terms.recordOfRights.en}</dd>
+            <dt className="text-slate-500">{t("map.jur.mutation")}</dt>
+            <dd className="font-semibold text-slate-800">{terms.mutationRecord.en}</dd>
+            <dt className="text-slate-500">{t("map.jur.map")}</dt>
+            <dd className="font-semibold text-slate-800">{terms.cadastralMap.en}</dd>
+          </dl>
+        )}
+      </section>
+      {p.alerts && p.alerts.length > 0 && (
+        <section className="flex flex-wrap gap-1.5">
+          {p.alerts.map((a, i) => (
+            <RiskChip key={i} verdict={a.verdict} label={a.label} size="sm" />
+          ))}
+        </section>
+      )}
+      <p className="text-[11px] leading-snug text-slate-400">{t("map.sample.disclaimer")}</p>
+    </>
+  );
+}
+
+function GridNoteLocal({ stateCode }: { stateCode: number }) {
+  const { t } = useI18n();
+  const terms = useStateTerminology(stateCode);
+  return (
+    <p className="rounded-xl border border-dashed border-slate-300 bg-slate-50/80 p-3.5 text-[13px] leading-relaxed text-slate-600">
+      {t("map.grid.noteLocal").replace("{ror}", terms.recordOfRights.en)}
+    </p>
   );
 }
