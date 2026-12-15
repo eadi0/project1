@@ -8,6 +8,7 @@ export const LANGS: { code: Lang; label: string; htmlLang: string }[] = [
   { code: "en", label: "English", htmlLang: "en-IN" },
   { code: "mr", label: "मराठी", htmlLang: "mr-IN" },
   { code: "hi", label: "हिन्दी", htmlLang: "hi-IN" },
+  { code: "kn", label: "ಕನ್ನಡ", htmlLang: "kn-IN" },
 ];
 
 interface I18nValue {
@@ -26,7 +27,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "mr" || saved === "hi") setLangState(saved);
+    if (saved === "en" || saved === "mr" || saved === "hi" || saved === "kn") setLangState(saved);
   }, []);
 
   React.useEffect(() => {

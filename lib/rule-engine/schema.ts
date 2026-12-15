@@ -19,6 +19,7 @@ export const LocalizedSchema = z.object({
   en: z.string().min(1),
   mr: z.string().optional(),
   hi: z.string().optional(),
+  kn: z.string().optional(),
 });
 
 /** Facts the engine can resolve from a LandRecord + buyer context. */

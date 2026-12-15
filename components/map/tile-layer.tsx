@@ -6,25 +6,33 @@ import type { MapView } from "./use-map-view";
 
 export type BaseMap = "satellite" | "terrain" | "street";
 
-/** Key-free public raster sources. Each falls back to the built-in vector base if it cannot load. */
+/** Set NEXT_PUBLIC_MAPBOX_TOKEN to use Mapbox satellite + street tiles (licensed for commercial use). */
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+const mapbox = (style: string) => `https://api.mapbox.com/styles/v1/mapbox/${style}/tiles/256/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}`;
+
+/** Key-free public raster sources by default. Each falls back to the built-in vector base if it cannot load. */
 export const BASEMAPS: Record<BaseMap, { url: string; subdomains?: string[]; maxNative: number; attribution: string }> = {
-  satellite: {
-    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    maxNative: 18,
-    attribution: "Imagery © Esri, Maxar, Earthstar Geographics",
-  },
+  satellite: MAPBOX_TOKEN
+    ? { url: mapbox("satellite-streets-v12"), maxNative: 20, attribution: "© Mapbox © OpenStreetMap contributors © Maxar" }
+    : {
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        maxNative: 18,
+        attribution: "Imagery © Esri, Maxar, Earthstar Geographics",
+      },
   terrain: {
     url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
     subdomains: ["a", "b", "c"],
     maxNative: 17,
     attribution: "© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)",
   },
-  street: {
-    url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-    subdomains: ["a", "b", "c", "d"],
-    maxNative: 19,
-    attribution: "© OpenStreetMap contributors · © CARTO",
-  },
+  street: MAPBOX_TOKEN
+    ? { url: mapbox("streets-v12"), maxNative: 20, attribution: "© Mapbox © OpenStreetMap contributors" }
+    : {
+        url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
+        subdomains: ["a", "b", "c", "d"],
+        maxNative: 19,
+        attribution: "© OpenStreetMap contributors · © CARTO",
+      },
 };
 
 function tileUrl(base: BaseMap, z: number, x: number, y: number) {

@@ -1,4 +1,15 @@
 const en = {
+  "auth.login": "Log in",
+  "auth.title": "Log in with your mobile number",
+  "auth.sub": "We will send a one-time code by SMS. No password needed.",
+  "auth.phone": "Mobile number",
+  "auth.sendOtp": "Send OTP",
+  "auth.code": "6-digit OTP",
+  "auth.sentTo": "Code sent to",
+  "auth.verify": "Verify and log in",
+  "auth.changeNumber": "Change number",
+  "auth.logout": "Log out",
+  "auth.loggedInAs": "Logged in as",
   "nav.map": "Land Map",
   "map.title": "Land Map Explorer",
   "map.search.placeholder": "Village, taluka, city, Survey/Gat No., ULPIN or lat, lng",
@@ -297,6 +308,17 @@ export type DictKey = keyof typeof en;
 export type Dictionary = Record<DictKey, string>;
 
 const mr: Partial<Dictionary> = {
+  "auth.login": "लॉग इन",
+  "auth.title": "तुमच्या मोबाईल नंबरने लॉग इन करा",
+  "auth.sub": "आम्ही SMS ने एक-वेळ कोड पाठवू. पासवर्डची गरज नाही.",
+  "auth.phone": "मोबाईल नंबर",
+  "auth.sendOtp": "OTP पाठवा",
+  "auth.code": "6 अंकी OTP",
+  "auth.sentTo": "कोड पाठवला:",
+  "auth.verify": "तपासा आणि लॉग इन करा",
+  "auth.changeNumber": "नंबर बदला",
+  "auth.logout": "लॉग आउट",
+  "auth.loggedInAs": "लॉग इन:",
   "nav.map": "भू-नकाशा",
   "map.title": "भू-नकाशा एक्सप्लोरर",
   "map.search.placeholder": "गाव, तालुका, शहर, सर्व्हे/गट क्र., ULPIN किंवा अक्षांश, रेखांश",
@@ -584,6 +606,17 @@ const mr: Partial<Dictionary> = {
 };
 
 const hi: Partial<Dictionary> = {
+  "auth.login": "लॉग इन",
+  "auth.title": "अपने मोबाइल नंबर से लॉग इन करें",
+  "auth.sub": "हम SMS से एक बार का कोड भेजेंगे। पासवर्ड की ज़रूरत नहीं।",
+  "auth.phone": "मोबाइल नंबर",
+  "auth.sendOtp": "OTP भेजें",
+  "auth.code": "6 अंकों का OTP",
+  "auth.sentTo": "कोड भेजा गया:",
+  "auth.verify": "जाँचें और लॉग इन करें",
+  "auth.changeNumber": "नंबर बदलें",
+  "auth.logout": "लॉग आउट",
+  "auth.loggedInAs": "लॉग इन:",
   "nav.map": "भू-नक्शा",
   "map.title": "भू-नक्शा एक्सप्लोरर",
   "map.search.placeholder": "गाँव, तहसील, शहर, सर्वे/गट नं., ULPIN या अक्षांश, देशांतर",
@@ -870,4 +903,27 @@ const hi: Partial<Dictionary> = {
   "tracker.audit": "ऑडिट ट्रेल",
 };
 
-export const DICTIONARIES = { en, mr, hi } as const;
+
+/** Kannada (Karnataka launch). Started with navigation + login; everything else falls back to English until translated. */
+const kn: Partial<Dictionary> = {
+  "nav.home": "ಪ್ಲಾಟ್ ಹುಡುಕಾಟ",
+  "nav.map": "ಭೂ ನಕ್ಷೆ",
+  "nav.quick": "ತ್ವರಿತ ಪರಿಶೀಲನೆ",
+  "nav.calculator": "ಒಟ್ಟು ವೆಚ್ಚ",
+  "nav.tracker": "ವ್ಯವಹಾರ ಟ್ರ್ಯಾಕರ್",
+  "nav.partner": "ಪಾಲುದಾರ ಪೋರ್ಟಲ್",
+  "nav.glossary": "ಪದಕೋಶ",
+  "auth.login": "ಲಾಗಿನ್",
+  "auth.title": "ನಿಮ್ಮ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
+  "auth.sub": "ನಾವು SMS ಮೂಲಕ ಒಂದು ಬಾರಿಯ ಕೋಡ್ ಕಳುಹಿಸುತ್ತೇವೆ. ಪಾಸ್‌ವರ್ಡ್ ಬೇಕಿಲ್ಲ.",
+  "auth.phone": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+  "auth.sendOtp": "OTP ಕಳುಹಿಸಿ",
+  "auth.code": "6-ಅಂಕಿಯ OTP",
+  "auth.sentTo": "ಕೋಡ್ ಕಳುಹಿಸಲಾಗಿದೆ:",
+  "auth.verify": "ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಲಾಗಿನ್ ಮಾಡಿ",
+  "auth.changeNumber": "ಸಂಖ್ಯೆ ಬದಲಿಸಿ",
+  "auth.logout": "ಲಾಗ್ ಔಟ್",
+  "auth.loggedInAs": "ಲಾಗಿನ್:",
+};
+
+export const DICTIONARIES = { en, mr, hi, kn } as const;

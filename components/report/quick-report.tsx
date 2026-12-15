@@ -39,6 +39,7 @@ import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { LandClass, Tenure } from "@/lib/types/domain";
 import { useI18n } from "@/lib/i18n/context";
 import { cn, formatDate, formatINR, formatINRCompact, formatNumber } from "@/lib/utils";
+import { OfficialRecordLinks } from "@/components/report/official-records";
 
 const CLASS_LABEL: Record<LandClass, string> = {
   AGRICULTURAL: "Agricultural",
@@ -264,6 +265,8 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
               </dl>
             </CardContent>
           </Card>
+
+          <OfficialRecordLinks stateCode={record.stateCode} />
 
           <Card>
             <CardHeader>

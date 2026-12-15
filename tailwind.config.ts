@@ -8,8 +8,8 @@ const config: Config = {
     container: { center: true, padding: "1.25rem", screens: { "2xl": "1280px" } },
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "var(--font-deva)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-deva)", "var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "var(--font-deva)", "var(--font-kannada)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-deva)", "var(--font-kannada)", "var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {

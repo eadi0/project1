@@ -8,6 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/brand/logo";
 import { LanguageToggle } from "./language-toggle";
+import { AccountButton } from "./account-button";
 import { useGlossary } from "@/components/glossary/glossary-provider";
 import { useI18n } from "@/lib/i18n/context";
 import type { DictKey } from "@/lib/i18n/dictionaries";
@@ -43,13 +44,13 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="ml-4 hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="ml-4 hidden items-center gap-1 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={cn(
-                "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "relative whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 isActive(n.href) ? "text-brand-700" : "text-muted-foreground hover:text-brand-700",
               )}
             >
@@ -62,11 +63,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="ghost" size="sm" onClick={() => openTerm()} className="hidden sm:inline-flex">
-            <BookOpenText /> {t("nav.glossary")}
+          <Button variant="ghost" size="sm" onClick={() => openTerm()} className="hidden sm:inline-flex" title={t("nav.glossary")} aria-label={t("nav.glossary")}>
+            <BookOpenText /> <span className="hidden 2xl:inline">{t("nav.glossary")}</span>
           </Button>
           <LanguageToggle className="hidden sm:flex" />
-          <Button variant="outline" size="icon" className="lg:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
+          <AccountButton className="hidden sm:inline-flex" />
+          <Button variant="outline" size="icon" className="xl:hidden" onClick={() => setMobileOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
             {mobileOpen ? <X /> : <Menu />}
           </Button>
         </div>
@@ -78,7 +80,7 @@ export function SiteHeader() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t bg-card lg:hidden"
+            className="overflow-hidden border-t bg-card xl:hidden"
           >
             <nav className="container grid gap-1 py-3" aria-label="Mobile">
               {NAV.map((n) => (
@@ -93,11 +95,12 @@ export function SiteHeader() {
                   <n.icon className="size-4" /> {t(n.key)}
                 </Link>
               ))}
-              <div className="mt-2 flex items-center justify-between gap-2 border-t pt-3">
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
                 <LanguageToggle />
                 <Button variant="ghost" size="sm" onClick={() => openTerm()}>
                   <BookOpenText /> {t("nav.glossary")}
                 </Button>
+                <AccountButton className="sm:hidden" />
               </div>
             </nav>
           </motion.div>

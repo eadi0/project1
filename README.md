@@ -14,7 +14,11 @@ npm run test:rules     # validate rule packs + engine scenario tests
 npm run build && npm start
 ```
 
-Optional env: `CERT_SIGNING_SECRET` (HMAC key that seals Title Certificates).
+Every third-party service is optional: with no keys the app runs in demo mode. To connect real services
+(Postgres/PostGIS, Redis, SMS OTP, Razorpay, Digio KYC/eSign, S3, SES, Algolia, Mapbox, PostHog, Sentry),
+see [`docs/SETUP.md`](docs/SETUP.md) and [`.env.example`](.env.example).
+
+Locally without MSG91 keys, `/login` prints the OTP in the dev-server log.
 
 ## Screens
 
@@ -24,9 +28,11 @@ Optional env: `CERT_SIGNING_SECRET` (HMAC key that seals Title Certificates).
 | `/report/quick?id=` | Free Quick Check: Record-of-Rights summary, unit converter (sq.ft / acre / guntha / hectare), map-to-record match, encumbrance/mutation/litigation history, and the **"Can I buy this?"** eligibility engine for Resident Indian / Non-Farmer / Agriculturist / NRI-OCI. |
 | `/calculator` | Total landed cost: stamp duty on max(deal price, circle rate), slab logic, cess/surcharge, registration fee caps, women's concession, TDS u/s 194-IA (and 195 for NRI sellers), legal & survey fees. |
 | `/deal-tracker` | Order the ₹7,999 30-year title report and ₹3,499 ground survey behind DPDP consent, then track 6 stages: record pull → 30-yr EC → e-Courts → advocate sign-off → SRO registration → post-sale mutation. Sample signed report modal (print/PDF). |
+| `/login` | Phone OTP login (MSG91). |
+| `/admin` | Back office for staff / advocates / admins: orders, escrow state, service connection status. |
 | `/partner-portal` | Empanelled advocate workbench (12-point checklist with rule-engine hints, HMAC-sealed Title Certificate with verification) and surveyor workbench. |
 
-Language toggle (English / मराठी / हिन्दी) and the jargon helper (`<Term>` tooltips + Glossary drawer) are global.
+Language toggle (English / मराठी / हिन्दी / ಕನ್ನಡ — Kannada covers navigation and login so far) and the jargon helper (`<Term>` tooltips + Glossary drawer) are global.
 
 ## Folder structure
 
@@ -63,6 +69,19 @@ lib/
   i18n/                      dictionaries (en/mr/hi) + provider
   api/                       HTTP helpers, typed client, lookup response builder
 scripts/verify-rule-packs.ts  schema validation + scenario tests
+
+lib/server/                  server-only integrations (each one falls back to demo mode without keys)
+  env.ts                     typed env vars + which services are connected
+  db/                        Drizzle schema (Postgres + PostGIS) and client  · migrations in ./drizzle
+  redis.ts, rate-limit.ts    Upstash cache / KV and rate limits
+  auth/                      phone OTP + signed session cookie
+  payments/                  Razorpay orders, webhooks, Route escrow hold/release
+  kyc/digio.ts               DigiLocker / Aadhaar eKYC and Aadhaar eSign
+  storage/s3.ts              presigned uploads to a private S3 bucket (ap-south-1)
+  notify/                    MSG91 SMS + WhatsApp, Amazon SES email
+  search/algolia.ts          parcel search (falls back to local search)
+proxy.ts                     API rate limit + /admin gate (Next 16 "proxy", formerly middleware)
+instrumentation*.ts          Sentry + PostHog (analytics only after opt-in)
 ```
 
 ## State Rule Pack schema (v1.x)

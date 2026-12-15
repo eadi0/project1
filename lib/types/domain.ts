@@ -4,13 +4,14 @@
  * these types are deliberately state-agnostic.
  */
 
-export type Lang = "en" | "mr" | "hi";
+export type Lang = "en" | "mr" | "hi" | "kn";
 
-/** A string with optional Marathi / Hindi translations. English is mandatory and is the fallback. */
+/** A string with optional Marathi / Hindi / Kannada translations. English is mandatory and is the fallback. */
 export interface Localized {
   en: string;
   mr?: string;
   hi?: string;
+  kn?: string;
 }
 
 export const BUYER_PROFILES = ["RESIDENT_INDIAN", "NON_FARMER", "AGRICULTURIST", "NRI_OCI"] as const;
