@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Friendly aliases for the buyer-journey tabs (query strings carry over).
+  async redirects() {
+    return [
+      { source: "/lookup", destination: "/", permanent: false },
+      { source: "/quick-check", destination: "/report/quick", permanent: false },
+      { source: "/landed-cost", destination: "/calculator", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

@@ -13,6 +13,9 @@ import { LAND_RECORDS, getRecordById } from "@/lib/data/land-records";
 import { StateLandRulesFile, TERM_KEYS } from "@/lib/state-rules/types";
 import { evaluateStateEligibility, type EligibilityAnswers } from "@/lib/state-rules/engine";
 import { GLOSSARY_BY_ID } from "@/lib/data/glossary";
+import { QUESTIONS, riskScore, bandOf, documentChecklist } from "@/lib/quick-check/prescreen";
+import { estimateIndicative, INDICATIVE_RATES } from "@/lib/landed-cost/indicative";
+import { extractFrom, pickSampleRecord } from "@/lib/lookup/doc-extract";
 
 const dir = join(process.cwd(), "lib/rule-packs");
 let failures = 0;
@@ -101,6 +104,36 @@ console.log("\nState Land Rules dataset");
     check(file.states.every((s) => v(s.stateCode, { buyer: "RESIDENT_AGRICULTURIST", land: "PROTECTED", purpose: "FARMING" }) === "PROHIBITED"), "Protected land is high-risk in every state");
     check(v(33, { buyer: "COMPANY_TRUST", land: "NON_AGRICULTURAL", purpose: "COMMERCIAL" }) === "PERMISSION", "TN: plotted development needs layout + RERA");
   }
+}
+
+console.log("\nBuyer journey: pre-screener, indicative cost, document extraction");
+{
+  const safe = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.risky === "yes" ? "no" : "yes"])) as Parameters<typeof riskScore>[0];
+  const risky = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.risky])) as Parameters<typeof riskScore>[0];
+  check(QUESTIONS.reduce((s, q) => s + q.weight, 0) === 100, "pre-screener weights sum to 100");
+  check(riskScore(safe) === 0 && bandOf(0) === "LOW", "all-safe answers score 0 (LOW)");
+  check(riskScore(risky) === 100 && bandOf(100) === "HIGH", "all-risky answers score 100 (HIGH)");
+  check(riskScore({ title: "unsure" }) === 18, "'Not sure' counts as 70% of the weight");
+  const terms = { ror: "7/12", mutation: "Ferfar" };
+  check(documentChecklist(safe, terms).length === 4, "base checklist has 4 documents");
+  check(documentChecklist(risky, terms).some((d) => d.id === "noc") && documentChecklist(risky, terms).some((d) => d.text.en.includes("7/12")), "risky answers add heir NOC and use local record names");
+
+  const base = { dealPrice: 10_000_000, circleValue: 8_000_000, buyerGender: "MALE" as const, landType: "NON_AGRICULTURAL" as const, sellerIsNRI: false, includeTitleReport: true, includeSurvey: false, advocateDraftingFee: 15_000 };
+  const up = estimateIndicative({ ...base, lgdStateCode: 9, stateName: "Uttar Pradesh" });
+  check(up.lines.find((l) => l.id === "stamp")!.amount === 700_000, "UP: 7% stamp duty on ₹1 crore");
+  const upF = estimateIndicative({ ...base, buyerGender: "FEMALE", lgdStateCode: 9, stateName: "Uttar Pradesh" });
+  check(upF.appliedStampDutyRatePct === 6, "UP: women's concession applied (6%)");
+  const hr = estimateIndicative({ ...base, lgdStateCode: 6, stateName: "Haryana" });
+  check(hr.lines.find((l) => l.id === "reg")!.amount === 50_000, "HR: registration fee capped at ₹50,000");
+  const gjF = estimateIndicative({ ...base, buyerGender: "FEMALE", lgdStateCode: 24, stateName: "Gujarat" });
+  check(gjF.lines.find((l) => l.id === "reg")!.amount === 0, "GJ: registration waived for women");
+  check(up.tds.section === "194-IA" && up.tds.amount === 100_000, "TDS 194-IA at 1% above ₹50 lakh");
+  check(Object.values(INDICATIVE_RATES).every((r) => r.stamp > 0 && r.reg >= 0 && r.naPct >= 0), "indicative table has sane rates");
+
+  const rec = pickSampleRecord("ROR", { stateCode: 29 });
+  check(rec.stateCode === "KA", "RTC upload picks a Karnataka sample");
+  const ex = extractFrom(getRecordById(rec.id)!, "ROR");
+  check(ex.fields.length >= 6 && ex.flags.every((f) => f.text.en.length > 0), "extraction returns fields and labelled red flags");
 }
 
 if (failures) {

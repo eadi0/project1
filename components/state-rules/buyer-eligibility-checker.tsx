@@ -6,6 +6,7 @@ import { Building2, FileCheck2, Flag, Gavel, Globe2, Home, Landmark, Sprout, Tre
 import { BUYER_KINDS, LAND_KINDS, PURPOSES, evaluateStateEligibility, type BuyerKind, type LandKind, type Purpose } from "@/lib/state-rules/engine";
 import type { StateLandRules, StateLandRulesFile } from "@/lib/state-rules/types";
 import { useI18n } from "@/lib/i18n/context";
+import { AutoTerms } from "@/components/glossary/auto-terms";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { VERDICT_STYLE } from "./ui";
 import { cn } from "@/lib/utils";
@@ -63,7 +64,7 @@ export function BuyerEligibilityChecker({ rules, general, idPrefix = "elig" }: {
               {result.permissions.length > 0 && (
                 <Block icon={Landmark} title={t("sr.permissions")}>
                   <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
-                    {result.permissions.map((p) => <li key={p}>{p}</li>)}
+                    {result.permissions.map((p) => <li key={p}><AutoTerms text={p} /></li>)}
                   </ol>
                 </Block>
               )}
@@ -72,7 +73,7 @@ export function BuyerEligibilityChecker({ rules, general, idPrefix = "elig" }: {
                   {result.documents.map((d) => (
                     <li key={d} className="flex gap-2">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400" aria-hidden />
-                      {d}
+                      <span><AutoTerms text={d} /></span>
                     </li>
                   ))}
                 </ul>
@@ -82,7 +83,7 @@ export function BuyerEligibilityChecker({ rules, general, idPrefix = "elig" }: {
                   {result.redFlags.map((d) => (
                     <li key={d} className="flex gap-2">
                       <span className="mt-2 size-1.5 shrink-0 rounded-full bg-flag" aria-hidden />
-                      {d}
+                      <span><AutoTerms text={d} /></span>
                     </li>
                   ))}
                 </ul>

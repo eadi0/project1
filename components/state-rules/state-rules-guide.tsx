@@ -6,6 +6,7 @@ import { Loader2, MapPin, Scale } from "lucide-react";
 import { Combobox } from "@/components/locations/combobox";
 import { useStateRulesFile } from "@/lib/state-rules/client";
 import { useI18n } from "@/lib/i18n/context";
+import { parcelPlace, useSelectedParcel } from "@/lib/parcel/context";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { BuyerEligibilityChecker } from "./buyer-eligibility-checker";
 import { LocalComplianceCard } from "./local-compliance-card";
@@ -20,7 +21,13 @@ export function StateRulesGuide({ initialState }: { initialState?: number }) {
   const router = useRouter();
   const pathname = usePathname();
   const file = useStateRulesFile();
-  const [code, setCode] = React.useState<number | null>(initialState ?? 27);
+  const { parcel, ready } = useSelectedParcel();
+  const [code, setCode] = React.useState<number | null>(initialState ?? null);
+  // No ?state: follow the active plot, else start on Maharashtra.
+  React.useEffect(() => {
+    if (initialState != null || !ready) return;
+    setCode((c) => c ?? parcel?.stateCode ?? 27);
+  }, [initialState, ready, parcel]);
 
   const pick = (c: number | null) => {
     setCode(c);
@@ -88,8 +95,26 @@ export function StateRulesGuide({ initialState }: { initialState?: number }) {
                 <MapPin className="size-3.5" aria-hidden /> {s.stateName}
               </button>
             ))}
+          {parcel && !PINNED.includes(parcel.stateCode) && (
+            <button
+              type="button"
+              aria-pressed={code === parcel.stateCode}
+              onClick={() => pick(parcel.stateCode)}
+              className={cn(
+                "inline-flex h-9 items-center gap-1 rounded-full border px-3 text-sm font-medium transition",
+                code === parcel.stateCode ? "border-brand-700 bg-brand-800 text-white" : "border-brand-300 bg-brand-50 text-brand-800 hover:bg-brand-100",
+              )}
+            >
+              <MapPin className="size-3.5" aria-hidden /> {parcel.stateName}
+            </button>
+          )}
         </div>
       </div>
+      {parcel && code === parcel.stateCode && (
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
+          <MapPin className="size-3.5" /> {fill(t("sr.forActive"), { place: parcelPlace(parcel, "short") })}
+        </p>
+      )}
 
       {!file ? (
         <p className="mt-10 flex items-center gap-2 text-muted-foreground">
@@ -97,7 +122,7 @@ export function StateRulesGuide({ initialState }: { initialState?: number }) {
         </p>
       ) : rules ? (
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <section aria-labelledby="sr-check-h" className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 lg:sticky lg:top-20">
+          <section aria-labelledby="sr-check-h" className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 lg:sticky lg:top-28">
             <h2 id="sr-check-h" className="mb-3 text-lg font-bold text-brand-900">
               {fill(t("sr.drawerTitle"), { state: rules.stateName })}
             </h2>

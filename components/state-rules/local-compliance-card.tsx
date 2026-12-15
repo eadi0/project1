@@ -6,6 +6,8 @@ import { BookOpenText, ChevronDown, ExternalLink, Info, Languages, Scale } from 
 import type { StateLandRules, TermKey } from "@/lib/state-rules/types";
 import { TERM_KEYS } from "@/lib/state-rules/types";
 import { useI18n } from "@/lib/i18n/context";
+import { AutoTerms } from "@/components/glossary/auto-terms";
+import { terminologyFor } from "@/lib/state-rules/client";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { LocalTermLabel, STATUS_STYLE, Segmented, fill } from "./ui";
 import { cn } from "@/lib/utils";
@@ -130,6 +132,7 @@ export function LocalComplianceCard({
 
 function Facts({ rules }: { rules: StateLandRules }) {
   const { t } = useI18n();
+  const terms = terminologyFor(rules);
   const sd = rules.stampDutyAndRegistration;
   const items: { key: DictKey; body: React.ReactNode; open?: boolean }[] = [
     {
@@ -146,19 +149,36 @@ function Facts({ rules }: { rules: StateLandRules }) {
         </ul>
       ),
     },
-    { key: "sr.facts.protected", body: rules.protectedLand },
-    { key: "sr.facts.ceiling", body: rules.landCeilingLimit },
+    { key: "sr.facts.protected", body: <AutoTerms text={rules.protectedLand} /> },
+    { key: "sr.facts.ceiling", body: <AutoTerms text={rules.landCeilingLimit} /> },
     {
       key: "sr.facts.na",
       body: (
         <>
           <p className="font-medium text-slate-800">{rules.naConversionRule.name}</p>
-          <p className="mt-1">{rules.naConversionRule.summary}</p>
+          <p className="mt-1"><AutoTerms text={rules.naConversionRule.summary} /></p>
           <p className="mt-1 text-xs text-muted-foreground">{rules.naConversionRule.authorities.join(" · ")}</p>
+          <p className="mt-2.5 text-xs font-semibold uppercase tracking-wide text-brand-600">{t("sr.na.stepsTitle")}</p>
+          <ol className="mt-1 space-y-1">
+            {(["sr.na.step1", "sr.na.step2", "sr.na.step3", "sr.na.step4", "sr.na.step5"] as const).map((k, i) => (
+              <li key={k} className="flex gap-2 text-[13px]">
+                <span className="num mt-px flex size-[18px] shrink-0 items-center justify-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-700">{i + 1}</span>
+                <span>{fill(t(k), { authority: rules.naConversionRule.authorities[0] ?? t("sr.na.collector"), ror: terms.recordOfRights.short, mut: terms.mutationRecord.short })}</span>
+              </li>
+            ))}
+          </ol>
         </>
       ),
     },
-    { key: "sr.facts.nri", body: rules.nriAndOciRules },
+    {
+      key: "sr.facts.nri",
+      body: (
+        <>
+          <p><AutoTerms text={rules.nriAndOciRules} /></p>
+          <p className="mt-2 rounded-md border border-action-ring bg-action-soft px-2.5 py-2 text-xs leading-relaxed text-action">{t("sr.fema")}</p>
+        </>
+      ),
+    },
     {
       key: "sr.facts.stamp",
       body: (

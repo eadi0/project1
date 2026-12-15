@@ -10,6 +10,7 @@ import { useRoute } from "./router";
 import { RoutePage } from "./pages";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ActivePlotBar } from "@/components/layout/active-plot-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { FooterGate } from "@/components/layout/footer-gate";
 
@@ -26,6 +27,7 @@ function App() {
   return (
     <Providers>
       <SiteHeader />
+      <ActivePlotBar />
       <main id="main">
         <RoutePage key={key} route={route} />
       </main>

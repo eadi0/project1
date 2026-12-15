@@ -11,6 +11,7 @@ import type { LngLat } from "@/lib/geo/projection";
 import { locationSource } from "@/lib/locations/client";
 import { subDistrictTerm, type AreaEntry, type VillageEntry } from "@/lib/locations";
 import { setLookupPrefill } from "@/lib/locations/prefill";
+import { useSelectedParcel } from "@/lib/parcel/context";
 import { useStateRules, terminologyFor } from "@/lib/state-rules/client";
 import { useI18n } from "@/lib/i18n/context";
 import type { DictKey } from "@/lib/i18n/dictionaries";
@@ -37,20 +38,39 @@ export function JurisdictionActions({
   districtCode,
   subDistrictCode = null,
   villageCode = null,
+  names,
   className,
 }: {
   stateCode: number;
   districtCode: number | null;
   subDistrictCode?: number | null;
   villageCode?: number | null;
+  /** Place names, so the hand-off can also set the app-wide active plot. */
+  names?: { state: string; district?: string | null; subDistrict?: string | null; village?: string | null };
   className?: string;
 }) {
   const { t } = useI18n();
   const router = useRouter();
+  const { setParcel } = useSelectedParcel();
+  const activate = () => {
+    if (!names) return;
+    setParcel({
+      stateCode,
+      stateName: names.state,
+      districtCode,
+      districtName: names.district ?? undefined,
+      subDistrictCode,
+      subDistrictName: names.subDistrict ?? undefined,
+      villageCode,
+      villageName: names.village ?? undefined,
+      source: "map",
+    });
+  };
   return (
     <div className={cn("grid grid-cols-2 gap-2", className)}>
       <Link
         href={`/state-rules?state=${stateCode}`}
+        onClick={activate}
         className="flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-center text-xs font-semibold leading-tight text-brand-800 transition hover:border-brand-300"
       >
         <Landmark className="size-4 shrink-0" /> {t("map.jur.checkRules")}
@@ -58,6 +78,7 @@ export function JurisdictionActions({
       <button
         type="button"
         onClick={() => {
+          activate();
           setLookupPrefill({ stateCode, districtCode, subDistrictCode, villageCode });
           router.push("/");
         }}
@@ -274,7 +295,18 @@ export function JurisdictionCard({
       )}
       {jur && jur.status === "ready" && jur.state && (
         <div className="border-t border-slate-200/70 px-3 py-2.5">
-          <JurisdictionActions stateCode={jur.state.s} districtCode={districtCode} subDistrictCode={sub} villageCode={village} />
+          <JurisdictionActions
+            stateCode={jur.state.s}
+            districtCode={districtCode}
+            subDistrictCode={sub}
+            villageCode={village}
+            names={{
+              state: jur.state.n,
+              district: districtName,
+              subDistrict: subs.data.find((x) => x[0] === sub)?.[1] ?? null,
+              village: (villages.data ?? []).find((x) => x[0] === village)?.[1] ?? null,
+            }}
+          />
         </div>
       )}
     </div>

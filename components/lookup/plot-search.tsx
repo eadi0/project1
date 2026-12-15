@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Fingerprint, Landmark, Loader2, Map as MapIcon, Search } from "lucide-react";
+import { ArrowUpRight, FileUp, Fingerprint, Landmark, Loader2, Map as MapIcon, Search } from "lucide-react";
+import { DocumentExtract } from "./document-extract";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ import { StateRulesPanel } from "@/components/state-rules/state-rules-drawer";
 import { useStateTerminology } from "@/lib/state-rules/client";
 import { LIVE_STATES, QUICK_HUBS, type LocationSelection } from "@/lib/locations";
 import { consumeLookupPrefill, type LookupPrefill } from "@/lib/locations/prefill";
+import { useSelectedParcel } from "@/lib/parcel/context";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import { useI18n } from "@/lib/i18n/context";
 import { isValidUlpin, normaliseUlpin } from "@/lib/units";
@@ -28,8 +30,8 @@ export function PlotSearch({ packs, variant = "wide" }: { packs: RulePackSummary
 
   return (
     <Tabs defaultValue="hierarchy" className="w-full">
-      <div className="grid h-11 w-full grid-cols-3 gap-1 rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70">
-        <TabsList className="col-span-2 grid h-9 grid-cols-2 gap-1 bg-transparent p-0">
+      <div className="grid h-11 w-full grid-cols-4 gap-1 rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70">
+        <TabsList className="col-span-3 grid h-9 grid-cols-3 gap-1 bg-transparent p-0">
           <TabsTrigger value="hierarchy" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
             <Landmark /> <span className="hidden truncate sm:inline">{t("home.mode.hierarchy")}</span>
             <span className="sm:hidden">Gat No.</span>
@@ -37,6 +39,10 @@ export function PlotSearch({ packs, variant = "wide" }: { packs: RulePackSummary
           <TabsTrigger value="ulpin" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
             <Fingerprint /> <span className="hidden truncate sm:inline">{variant === "dock" ? t("home.ulpinLabel") : t("home.mode.ulpin")}</span>
             <span className="sm:hidden">ULPIN</span>
+          </TabsTrigger>
+          <TabsTrigger value="upload" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+            <FileUp /> <span className="hidden truncate sm:inline">{t("doc.tab")}</span>
+            <span className="sm:hidden">PDF</span>
           </TabsTrigger>
         </TabsList>
         {/* The map pin opens the full Land Map Explorer in pin-drop mode. */}
@@ -56,9 +62,11 @@ export function PlotSearch({ packs, variant = "wide" }: { packs: RulePackSummary
       <TabsContent value="ulpin">
         <UlpinSearch onFound={go} dock={variant === "dock"} />
       </TabsContent>
+      <TabsContent value="upload">
+        <DocumentExtract dock={variant === "dock"} />
+      </TabsContent>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        Records are pulled from {packs.map((p) => p.terminology.landRecordsPortal.split(" (")[0]).join(" & ")} — {L(packs[0]?.terminology.recordOfRights)} /{" "}
-        {L(packs[1]?.terminology.recordOfRights)}.
+        {t("home.recordsNote").replace("{portals}", packs.map((p) => `${p.terminology.landRecordsPortal.split(" (")[0]} (${L(p.terminology.recordOfRights)})`).join(" · "))}
       </p>
     </Tabs>
   );
@@ -87,9 +95,46 @@ function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; do
   const formRef = React.useRef<HTMLFormElement>(null);
   // A location handed over from the Land Map ("Run Plot Lookup") pre-fills the cascade once.
   const [prefill, setPrefill] = React.useState<LookupPrefill | null>(null);
+  const { parcel, ready, setParcel } = useSelectedParcel();
+  const seeded = React.useRef(false);
+  // Otherwise the form starts on the app-wide active plot, so "Look up" keeps the buyer's place.
+  React.useEffect(() => {
+    if (!ready || seeded.current) return;
+    seeded.current = true;
+    if (prefill || !parcel || parcel.districtCode == null) return;
+    setPrefill({ stateCode: parcel.stateCode, districtCode: parcel.districtCode, subDistrictCode: parcel.subDistrictCode ?? null, villageCode: parcel.villageCode ?? null });
+    setStateCode(parcel.stateCode);
+    if (parcel.surveyNumber && parcel.villageCode != null) setSurvey(parcel.surveyNumber);
+  }, [ready, parcel, prefill]);
+  // Every complete pick in the cascade becomes the active plot (debounced while typing the survey no.).
+  React.useEffect(() => {
+    if (!selection) return;
+    const id = window.setTimeout(() => {
+      const cur = parcelRef.current;
+      const samePlace =
+        cur && cur.stateCode === selection.stateCode && (cur.districtCode ?? null) === selection.districtCode && (cur.subDistrictCode ?? null) === selection.subDistrictCode && (cur.villageCode ?? null) === selection.villageCode;
+      if (samePlace && (!selection.surveyNumber || selection.surveyNumber === cur?.surveyNumber)) return;
+      setParcel({
+        stateCode: selection.stateCode,
+        stateName: selection.stateName,
+        districtCode: selection.districtCode,
+        districtName: selection.districtName,
+        subDistrictCode: selection.subDistrictCode,
+        subDistrictName: selection.subDistrictName || undefined,
+        villageCode: selection.villageCode,
+        villageName: selection.villageName || undefined,
+        surveyNumber: selection.surveyNumber || undefined,
+        source: "selector",
+      });
+    }, 800);
+    return () => window.clearTimeout(id);
+  }, [selection, setParcel]);
+  const parcelRef = React.useRef(parcel);
+  parcelRef.current = parcel;
   React.useEffect(() => {
     const p = consumeLookupPrefill();
     if (!p) return;
+    seeded.current = true;
     setPrefill(p);
     setStateCode(p.stateCode);
     requestAnimationFrame(() => {

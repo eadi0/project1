@@ -61,7 +61,7 @@ function MarkIcon({ m }: { m: Mark }) {
 }
 
 /** "Download Sample Lawyer-Signed Title Report" — structured 30-year chain + red-flag checklist. */
-export function SampleReportModal() {
+export function SampleReportModal({ trigger }: { trigger?: React.ReactNode } = {}) {
   const { t, L } = useI18n();
 
   const print = () => {
@@ -87,9 +87,11 @@ export function SampleReportModal() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">
-          <FileText /> {t("tracker.sample")}
-        </Button>
+        {trigger ?? (
+          <Button variant="outline">
+            <FileText /> {t("tracker.sample")}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-3xl p-0" data-print-dialog>
         <div id="print-area" className="p-6 sm:p-8">

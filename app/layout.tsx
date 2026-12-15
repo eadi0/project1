@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ActivePlotBar } from "@/components/layout/active-plot-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { FooterGate } from "@/components/layout/footer-gate";
 
@@ -14,7 +15,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600", 
 export const metadata: Metadata = {
   title: { default: "ZameenCheck — The Buyer's Shield for Indian land", template: "%s · ZameenCheck" },
   description:
-    "Buyer-side land due diligence, state-rule compliance and 30-year advocate-signed title verification for Pune (Maharashtra) and Bengaluru (Karnataka).",
+    "Buyer-side land due diligence, state-rule compliance and 30-year advocate-signed title verification across all 36 Indian States & UTs, with full rule packs for Maharashtra and Karnataka.",
   applicationName: "ZameenCheck",
 };
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to content
           </a>
           <SiteHeader />
+          <ActivePlotBar />
           <main id="main">{children}</main>
           <FooterGate>
             <SiteFooter />

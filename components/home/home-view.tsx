@@ -10,6 +10,7 @@ import { Term } from "@/components/glossary/term";
 import { PlotIntelCard } from "@/components/intel/plot-intel-card";
 import { RiskChip } from "@/components/intel/risk-chip";
 import { HeroPreviewCard } from "./hero-preview-card";
+import { CoreProtections } from "./core-protections";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import type { PlotCardData } from "@/lib/intel/plot-card";
 import type { HeroPreview } from "@/lib/intel/hero-preview";
@@ -80,7 +81,9 @@ export function HomeView({
         </div>
       </section>
 
-      <section className="container mt-14">
+      <CoreProtections sampleId={(cards.find((c) => c.verdict !== "CLEAR") ?? cards[0])?.id ?? ""} />
+
+      <section className="container mt-16">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">{t("home.tryDemo")}</p>

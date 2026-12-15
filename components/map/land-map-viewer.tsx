@@ -1,6 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { getRecordById } from "@/lib/data/land-records";
+import { parcelFromRecord, useSelectedParcel } from "@/lib/parcel/context";
+import { useStateRulesFile } from "@/lib/state-rules/client";
 import { AnimatePresence, motion } from "framer-motion";
 import { Crosshair, MapPin, Navigation, X } from "lucide-react";
 import type { Feature, LandMapData, ParcelProps, Polygon } from "@/lib/geo/datasets";
@@ -586,6 +589,27 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
   /* ───── derived render data ───── */
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
   const detail = selected?.properties.recordId ? data.details[selected.properties.recordId] ?? null : null;
+
+  // Selecting a parcel on the map makes it the active plot for every other tab.
+  const { setParcel } = useSelectedParcel();
+  const statesFile = useStateRulesFile();
+  React.useEffect(() => {
+    if (!selected) return;
+    const p = selected.properties;
+    const rec = p.recordId ? getRecordById(p.recordId) : undefined;
+    if (rec) return setParcel(parcelFromRecord(rec, "map"));
+    if (!p.lgd) return;
+    setParcel({
+      stateCode: p.lgd.state,
+      stateName: statesFile?.states.find((x) => x.stateCode === p.lgd!.state)?.stateName ?? p.stateCode,
+      districtCode: p.lgd.district,
+      districtName: p.district,
+      subDistrictName: p.taluka,
+      villageName: p.village,
+      surveyNumber: p.survey,
+      source: "map",
+    });
+  }, [selected, setParcel, statesFile]);
   const hovered = hover ? byId.get(hover.id) : null;
   const vectorBase = !tilesOk;
   const dark = base === "satellite" && (tilesOk || vectorBase);
@@ -990,7 +1014,7 @@ export function LandMapViewer({ data, focus, className }: LandMapViewerProps) {
           <ScaleBar
             mpp={mpp}
             cursor={cursor}
-            attribution={[tilesFailed ? "ZameenCheck vector base · indicative geometry" : BASEMAPS[base].attribution, (layers.states || layers.districts) && view.zoom < BOUNDARY_MAX_ZOOM ? BOUNDARY_ATTRIBUTION : null].filter(Boolean).join(" · ")}
+            attribution={[tilesFailed ? "ZameenCheck vector base · indicative geometry" : BASEMAPS[base].attribution, (layers.states || layers.districts) && view.zoom < BOUNDARY_MAX_ZOOM ? BOUNDARY_ATTRIBUTION : null, t("footer.mapLegal")].filter(Boolean).join(" · ")}
           />
         </div>
       </div>

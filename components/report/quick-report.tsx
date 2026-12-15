@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -41,6 +42,7 @@ import { useStateTerminology } from "@/lib/state-rules/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { LandClass, Tenure } from "@/lib/types/domain";
 import { useI18n } from "@/lib/i18n/context";
+import { parcelFromRecord, useSelectedParcel } from "@/lib/parcel/context";
 import { cn, formatDate, formatINR, formatINRCompact, formatNumber } from "@/lib/utils";
 
 const CLASS_LABEL: Record<LandClass, string> = {
@@ -69,6 +71,9 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
   const terms = useStateTerminology(record.lgd?.stateCode);
   const rorTerm = terms.recordOfRights.glossaryId ?? (record.stateCode === "KA" ? "rtc" : "seven-twelve");
   const mutTerm = terms.mutationRecord.glossaryId ?? (record.stateCode === "KA" ? "mutation" : "ferfar");
+  // Opening a report makes this the active plot for every other tab.
+  const { setParcel } = useSelectedParcel();
+  React.useEffect(() => setParcel(parcelFromRecord(record, data.matchedBy === "id" ? "report" : "lookup")), [record, data.matchedBy, setParcel]);
 
   return (
     <div className="container py-8">
@@ -114,7 +119,7 @@ export function QuickReport({ data, initialTab = "overview" }: { data: LookupRes
       </div>
 
       <Tabs defaultValue={initialTab} className="mt-6">
-        <div className="sticky top-16 z-20 -mx-5 border-b border-slate-200/70 bg-background/85 px-5 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+        <div className="sticky top-[calc(4rem+var(--plotbar,0px))] z-20 -mx-5 border-b border-slate-200/70 bg-background/85 px-5 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/70">
           <TabsList className="no-scrollbar flex h-11 w-full justify-start gap-1 overflow-x-auto rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70 sm:w-auto sm:justify-center">
             <WsTab value="overview" icon={LayoutDashboard} label={t("ws.overview")} />
             <WsTab value="twin" icon={Box} label={t("ws.twin")} dot={intel.boundary.encroachments.length ? "flag" : record.mapMatch.status !== "MATCH" ? "action" : undefined} />

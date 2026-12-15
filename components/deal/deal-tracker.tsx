@@ -23,6 +23,7 @@ import {
   Timer,
   Trash2,
   Unlock,
+  Globe2,
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -41,6 +42,8 @@ import { api } from "@/lib/api/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { Order } from "@/lib/types/domain";
 import { escrowStatus } from "@/lib/deal/escrow";
+import { MilestoneEscrow } from "./milestone-escrow";
+import { useSelectedParcel } from "@/lib/parcel/context";
 import { advocateSla, estimatedCompletion, formatCountdown } from "@/lib/deal/schedule";
 import { stageEvidence } from "@/lib/deal/evidence";
 import { WATCHDOG_ANNUAL_FEE } from "@/lib/rule-engine/cost";
@@ -81,6 +84,20 @@ export function DealTracker({ plots, initialRecordId }: { plots: PlotOption[]; i
   const [showForm, setShowForm] = React.useState(Boolean(initialRecordId));
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [filter, setFilter] = React.useState<Filter>("ALL");
+  // No ?record: follow the app-wide active plot (select its order, or pre-pick it in the form).
+  const { parcel } = useSelectedParcel();
+  const ctxRecord = !initialRecordId && parcel?.recordId && plots.some((p) => p.id === parcel.recordId) ? parcel.recordId : undefined;
+  const formRecord = initialRecordId ?? ctxRecord;
+  const followed = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    if (!orders || !ctxRecord || followed.current === ctxRecord) return;
+    followed.current = ctxRecord;
+    const match = orders.find((o) => o.recordId === ctxRecord);
+    if (match) {
+      setSelectedId(match.id);
+      setFilter("ALL");
+    }
+  }, [orders, ctxRecord]);
 
   const load = React.useCallback(async () => {
     try {
@@ -123,15 +140,15 @@ export function DealTracker({ plots, initialRecordId }: { plots: PlotOption[]; i
       <TrustStrip className="mt-5 min-h-[8.125rem] content-center sm:min-h-[4.625rem] xl:min-h-0" />
 
       <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
-        <aside className="space-y-5 lg:sticky lg:top-20">
+        <aside className="space-y-5 lg:sticky lg:top-28">
           <Card>
             <CardHeader className="flex-row items-center justify-between space-y-0 pb-4">
               <div>
                 <CardTitle className="text-base">{t("tracker.newOrder")}</CardTitle>
-                <CardDescription>Full due diligence in 3–5 working days.</CardDescription>
+                <CardDescription>{t("tracker.sla")}</CardDescription>
               </div>
               <Button variant={showForm ? "ghost" : "default"} size="sm" onClick={() => setShowForm((s) => !s)} aria-expanded={showForm}>
-                {showForm ? "Hide" : <><Plus /> Order</>}
+                {showForm ? t("common.hide") : <><Plus /> {t("tracker.orderBtn")}</>}
               </Button>
             </CardHeader>
             <AnimatePresence initial={false}>
@@ -139,8 +156,9 @@ export function DealTracker({ plots, initialRecordId }: { plots: PlotOption[]; i
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                   <CardContent>
                     <OrderForm
+                      key={formRecord ?? "blank"}
                       plots={plots}
-                      initialRecordId={initialRecordId}
+                      initialRecordId={formRecord}
                       onCreated={(o) => {
                         upsert(o);
                         setShowForm(false);
@@ -299,7 +317,7 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (o: Order) =
             </div>
             <Button size="sm" variant="outline" asChild>
               <Link href={`/report/quick?id=${order.recordId}`}>
-                Quick Check <ExternalLink />
+                {t("nav.quick")} <ExternalLink />
               </Link>
             </Button>
           </div>
@@ -313,6 +331,10 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (o: Order) =
           <KpiStrip order={order} />
         </CardContent>
       </Card>
+
+      <MilestoneEscrow order={order} intel={lookup?.intel ?? null} />
+
+      <WatchdogCard order={order} onChange={onChange} />
 
       <Card>
         <CardHeader className="flex-row items-center justify-between space-y-0">
@@ -342,8 +364,6 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (o: Order) =
           {lookup && <FamilyTreeGraph nodes={lookup.intel.familyTree} stateCode={order.stateCode} />}
         </DialogContent>
       </Dialog>
-
-      <WatchdogCard order={order} onChange={onChange} />
 
       {order.certificate && (
         <Card>
@@ -544,10 +564,11 @@ function WatchdogCard({ order, onChange }: { order: Order; onChange: (o: Order) 
           <p className="mt-0.5 text-sm text-muted-foreground">{t("watchdog.sub")}</p>
           {on && order.watchdog && (
             <p className="mt-1.5 text-xs text-clear">
-              Active since {formatDate(order.watchdog.since)} · renews {formatDate(order.watchdog.renewsOn)} · watching {order.watchdog.monitors.join(", ").toLowerCase()}
+              {t("watchdog.activeSince").replace("{since}", formatDate(order.watchdog.since)).replace("{renews}", formatDate(order.watchdog.renewsOn))} · {order.watchdog.monitors.join(", ").toLowerCase()}
             </p>
           )}
-          {!eligible && <p className="mt-1.5 text-xs text-slate-500">Available once your sale deed is registered.</p>}
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-brand-700"><Globe2 className="size-3.5" /> {t("watchdog.nri")}</p>
+          {!eligible && <p className="mt-1.5 text-xs text-slate-500">{t("watchdog.eligible")}</p>}
           {error && <p className="mt-1.5 text-xs text-flag">{error}</p>}
         </div>
         <button
@@ -565,7 +586,7 @@ function WatchdogCard({ order, onChange }: { order: Order; onChange: (o: Order) 
           <motion.span layout transition={{ type: "spring", stiffness: 500, damping: 32 }} className={cn("absolute top-1 size-5 rounded-full bg-white shadow", on ? "right-1" : "left-1")} />
         </button>
       </div>
-      <p className="border-t border-slate-100 bg-slate-50/70 px-5 py-2 text-[11px] text-muted-foreground">Demo: no charge is made. In production this is billed annually and alerts arrive on WhatsApp and email.</p>
+      <p className="border-t border-slate-100 bg-slate-50/70 px-5 py-2 text-[11px] text-muted-foreground">{t("watchdog.demo")}</p>
     </Card>
   );
 }

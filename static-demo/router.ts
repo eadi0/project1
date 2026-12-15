@@ -19,8 +19,12 @@ export interface Route {
   param?: string;
 }
 
+/** Friendly aliases, mirroring the redirects in next.config.ts. */
+const ALIASES: Record<string, string> = { lookup: "home", "quick-check": "quick", "landed-cost": "calculator" };
+
 export function parseHash(hash: string): Route {
-  const h = hash.replace(/^#/, "");
+  let h = hash.replace(/^#/, "");
+  for (const [a, to] of Object.entries(ALIASES)) if (h === a || h.startsWith(`${a}-`)) h = to + h.slice(a.length);
   for (const r of ROUTES) {
     if (h === r.name) return { path: r.path };
     if (r.param && h.startsWith(`${r.name}-`)) return { path: r.path, param: h.slice(r.name.length + 1) };

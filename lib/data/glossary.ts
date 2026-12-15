@@ -486,6 +486,27 @@ export const GLOSSARY: GlossaryTerm[] = [
     detail: { en: "The Adangal (Pahani in Telangana) records the pattadar, the person in possession, the land type and crops each year. The ROR 1-B is the Record of Rights extract; the Pattadar Passbook is the owner's copy.", mr: "अडंगल (तेलंगणात पहाणी) मध्ये पट्टादार, ताबेदार, जमीन प्रकार व दरवर्षीचे पीक असते. ROR 1-B हा हक्क नोंदीचा उतारा; पट्टादार पासबुक मालकाची प्रत असते.", hi: "अडंगल (तेलंगाना में पहाणी) में पट्टादार, कब्ज़ेदार, भूमि प्रकार और हर साल की फसल होती है। ROR 1-B अधिकार अभिलेख का अंश है; पट्टादार पासबुक मालिक की प्रति है।" },
     buyerTip: { en: "Make sure the possession column names the seller, and that the survey number is not on the prohibited (22A) list.", mr: "ताबा स्तंभात विक्रेत्याचे नाव आहे आणि सर्वे क्रमांक प्रतिबंधित (22A) यादीत नाही हे तपासा.", hi: "सुनिश्चित करें कि कब्ज़ा कॉलम में विक्रेता का नाम है और सर्वे नंबर निषिद्ध (22A) सूची में नहीं है।" },
   },
+  {
+    id: "index-ii",
+    term: { en: "Index II (Sale Registration Summary)", mr: "सूची क्र. २ (इंडेक्स II)", hi: "इंडेक्स II (बिक्री पंजीकरण सार)" },
+    aka: "Suchi 2, Index-2, registration abstract",
+    states: ["MH", "GJ", "GA"],
+    short: {
+      en: "The Sub-Registrar's one-page summary of a registered deed: parties, property, price and stamp duty.",
+      mr: "नोंदणीकृत दस्ताचा दुय्यम निबंधकाचा एक पानी सारांश: पक्षकार, मिळकत, किंमत व मुद्रांक शुल्क.",
+      hi: "पंजीकृत दस्तावेज़ का उप-पंजीयक द्वारा एक पन्ने का सार: पक्षकार, संपत्ति, कीमत और स्टाम्प ड्यूटी।",
+    },
+    detail: {
+      en: "Index II is generated when a deed is registered and can be searched online on the IGR portal. It shows the document number, date, seller and buyer, the property description, the consideration and the market value used for stamp duty. Other states keep the same data in their registration indexes or the EC.",
+      mr: "दस्त नोंदणी झाल्यावर सूची २ तयार होते आणि IGR पोर्टलवर ऑनलाइन शोधता येते. त्यात दस्त क्रमांक, तारीख, लिहून देणार व घेणार, मिळकतीचे वर्णन, मोबदला व मुद्रांकासाठीचे बाजारमूल्य असते.",
+      hi: "दस्तावेज़ पंजीकृत होते ही इंडेक्स II बनता है और IGR पोर्टल पर ऑनलाइन खोजा जा सकता है। इसमें दस्तावेज़ संख्या, तारीख, विक्रेता व क्रेता, संपत्ति विवरण, प्रतिफल और स्टाम्प ड्यूटी का बाज़ार मूल्य होता है।",
+    },
+    buyerTip: {
+      en: "Pull the Index II of every earlier sale yourself and match names and areas with the title chain the seller gives you.",
+      mr: "पूर्वीच्या प्रत्येक विक्रीची सूची २ स्वतः काढा आणि विक्रेत्याने दिलेल्या साखळीशी नावे व क्षेत्र जुळवा.",
+      hi: "हर पिछली बिक्री का इंडेक्स II स्वयं निकालें और विक्रेता की दी गई श्रृंखला से नाम व क्षेत्रफल मिलाएँ।",
+    },
+  },
 ];
 
 export const GLOSSARY_BY_ID: Record<string, GlossaryTerm> = Object.fromEntries(GLOSSARY.map((g) => [g.id, g]));

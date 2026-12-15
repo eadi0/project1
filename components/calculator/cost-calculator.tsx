@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Calculator, Info, Landmark, Loader2, Receipt, Scale, Wallet } from "lucide-react";
+import { Calculator, Info, Landmark, Loader2, MapPin, Receipt, Scale, Sparkles, Wallet } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +16,10 @@ import { api } from "@/lib/api/client";
 import type { CostBreakdown, CostInput } from "@/lib/rule-engine/cost";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import { useI18n } from "@/lib/i18n/context";
+import { useSelectedParcel, parcelPlace } from "@/lib/parcel/context";
+import { useStateRulesFile } from "@/lib/state-rules/client";
+import { RULE_PACK_STATE } from "@/lib/locations";
+import { estimateIndicative, indicativeRateFor, naConversionLine, PACK_NA_PCT } from "@/lib/landed-cost/indicative";
 import { cn, formatINR, formatINRCompact } from "@/lib/utils";
 
 export interface CalculatorPrefill {
@@ -29,8 +34,18 @@ export interface CalculatorPrefill {
 
 type Form = Omit<CostInput, "dealPrice" | "circleValue" | "advocateDraftingFee"> & { dealPrice: string; circleValue: string; advocateDraftingFee: string };
 
-export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; prefill: CalculatorPrefill }) {
+const PACK_LGD: Record<string, number> = { MH: 27, KA: 29 };
+
+export function CostCalculator({ packs, prefill }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; prefill: CalculatorPrefill }) {
   const { t, L } = useI18n();
+  const router = useRouter();
+  const { parcel, ready } = useSelectedParcel();
+  const statesFile = useStateRulesFile();
+  // LGD state the estimate is for: the opened record, else the active plot, else the prefill's pack state.
+  const [lgdState, setLgdState] = React.useState<number>(PACK_LGD[prefill.stateCode] ?? 27);
+  const [fromContext, setFromContext] = React.useState(false);
+  const packCode = RULE_PACK_STATE[lgdState] ?? null;
+  const [na, setNa] = React.useState({ on: prefill.landType === "AGRICULTURAL", pct: "" });
   const [form, setForm] = React.useState<Form>({
     stateCode: prefill.stateCode,
     zoneId: prefill.zoneId,
@@ -50,12 +65,36 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
 
   const pack = packs.find((p) => p.stateCode === form.stateCode) ?? packs[0];
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => ({ ...f, [k]: v }));
+  const stateName = statesFile?.states.find((x) => x.stateCode === lgdState)?.stateName ?? (packCode ? L(pack.stateName) : "");
+  const naPct = na.pct !== "" ? Math.max(0, Number(na.pct) || 0) : packCode ? PACK_NA_PCT[packCode] ?? 1 : indicativeRateFor(lgdState).naPct;
+
+  const chooseState = React.useCallback(
+    (code: number) => {
+      setLgdState(code);
+      setNa((n) => ({ ...n, pct: "" }));
+      const pc = RULE_PACK_STATE[code];
+      const p = pc ? packs.find((x) => x.stateCode === pc) : undefined;
+      if (p) setForm((f) => (f.stateCode === p.stateCode ? f : { ...f, stateCode: p.stateCode, zoneId: p.zones[0].id }));
+    },
+    [packs],
+  );
+
+  // Seamless journey: with no ?record, follow the active plot (its record when it has one, else its state).
+  React.useEffect(() => {
+    if (!ready || prefill.recordId || !parcel) return;
+    if (parcel.recordId) {
+      router.replace(`/calculator?record=${encodeURIComponent(parcel.recordId)}`);
+      return;
+    }
+    chooseState(parcel.stateCode);
+    setFromContext(true);
+  }, [ready, parcel, prefill.recordId, router, chooseState]);
 
   React.useEffect(() => {
     const deal = Number(form.dealPrice);
     const circle = Number(form.circleValue || 0);
     if (!(deal > 0) || circle < 0) {
-      setError("Enter the seller's asking price to calculate.");
+      setError(t("calc.enterPrice"));
       setResult(null);
       return;
     }
@@ -69,7 +108,10 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
           circleValue: circle,
           advocateDraftingFee: Math.max(0, Number(form.advocateDraftingFee) || 0),
         };
-        setResult(await api<CostBreakdown>("/api/calculate-cost", { body, signal: ctrl.signal }));
+        const base = packCode
+          ? await api<CostBreakdown>("/api/calculate-cost", { body, signal: ctrl.signal })
+          : estimateIndicative({ ...body, lgdStateCode: lgdState, stateName: stateName || "This state" });
+        setResult(withNa(base, na.on ? naPct : 0));
         setError(null);
       } catch (e) {
         if ((e as Error).name !== "AbortError") setError((e as Error).message);
@@ -81,7 +123,7 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
       ctrl.abort();
       window.clearTimeout(timer);
     };
-  }, [form]);
+  }, [form, packCode, lgdState, stateName, na.on, naPct]);
 
   const applyRr = (rate: string, area: string) => {
     setRr({ rate, area });
@@ -103,27 +145,35 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
           <h1 className="mt-1 font-display text-3xl font-semibold text-brand-700 sm:text-4xl">{t("calc.title")}</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t("calc.subtitle")}</p>
         </div>
-        {prefill.plotLabel && (
+        {prefill.plotLabel ? (
           <Badge variant="secondary" className="self-start px-3 py-1 sm:self-auto">
-            Prefilled from <Link className="ml-1 underline" href={`/report/quick?id=${prefill.recordId}`}>{prefill.plotLabel}</Link>
+            <MapPin className="mr-1 size-3.5" /> {t("calc.prefilled")} <Link className="ml-1 underline" href={`/report/quick?id=${prefill.recordId}`}>{prefill.plotLabel}</Link>
           </Badge>
-        )}
+        ) : fromContext && parcel ? (
+          <Badge variant="secondary" className="self-start px-3 py-1 sm:self-auto">
+            <MapPin className="mr-1 size-3.5" /> {t("calc.prefilled")} {parcelPlace(parcel, "short")}
+          </Badge>
+        ) : null}
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr]">
-        <Card className="h-fit lg:sticky lg:top-24">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+        <Card className="h-fit lg:sticky lg:top-28">
           <CardContent className="space-y-4 p-5 pt-5">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:min-w-0">
               <Field label={t("calc.state")}>
-                <NativeSelect
-                  value={form.stateCode}
-                  onChange={(e) => {
-                    const p = packs.find((x) => x.stateCode === e.target.value);
-                    if (p) setForm((f) => ({ ...f, stateCode: p.stateCode, zoneId: p.zones[0].id }));
-                  }}
-                >
-                  {packs.map((p) => <option key={p.stateCode} value={p.stateCode}>{L(p.stateName)}</option>)}
-                  {upcoming.map((u) => <option key={u.stateCode} disabled>{L(u.name)} — {t("home.comingSoon")}</option>)}
+                <NativeSelect value={String(lgdState)} onChange={(e) => chooseState(Number(e.target.value))} aria-label={t("calc.state")}>
+                  <optgroup label={t("calc.fullPack")}>
+                    {packs.map((p) => <option key={p.stateCode} value={PACK_LGD[p.stateCode]}>{L(p.stateName)}</option>)}
+                  </optgroup>
+                  {statesFile && (
+                    <optgroup label={t("calc.indicativeGroup")}>
+                      {statesFile.states
+                        .filter((x) => !RULE_PACK_STATE[x.stateCode])
+                        .slice()
+                        .sort((a, b) => a.stateName.localeCompare(b.stateName))
+                        .map((x) => <option key={x.stateCode} value={x.stateCode}>{x.stateName}</option>)}
+                    </optgroup>
+                  )}
                 </NativeSelect>
               </Field>
               <Field label={t("calc.gender")}>
@@ -134,18 +184,24 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
                 />
               </Field>
             </div>
-            <Field label={t("calc.zone")}>
-              <NativeSelect value={form.zoneId} onChange={(e) => set("zoneId", e.target.value)}>
-                {pack.zones.map((z) => <option key={z.id} value={z.id}>{L(z.name)}</option>)}
-              </NativeSelect>
-            </Field>
+            {packCode ? (
+              <Field label={t("calc.zone")}>
+                <NativeSelect value={form.zoneId} onChange={(e) => set("zoneId", e.target.value)}>
+                  {pack.zones.map((z) => <option key={z.id} value={z.id}>{L(z.name)}</option>)}
+                </NativeSelect>
+              </Field>
+            ) : (
+              <p className="flex gap-2 rounded-md border border-action-ring bg-action-soft p-2.5 text-xs leading-relaxed text-action">
+                <Sparkles className="mt-0.5 size-3.5 shrink-0" /> {t("calc.indicativeNote").replace("{state}", stateName || "—")}
+              </p>
+            )}
             <Field label={t("calc.landType")}>
               <Segmented value={form.landType} onChange={(v) => set("landType", v)} options={[{ v: "NON_AGRICULTURAL", l: t("calc.nonAgri") }, { v: "AGRICULTURAL", l: t("calc.agri") }]} />
             </Field>
             <Field label={t("calc.dealPrice")} hint={dealNum > 0 ? formatINRCompact(dealNum) : undefined}>
               <Input type="number" inputMode="numeric" min={0} value={form.dealPrice} onChange={(e) => set("dealPrice", e.target.value)} className="num" />
             </Field>
-            <Field label={L(pack.terminology.circleRate) + " (₹)"} hint={Number(form.circleValue) > 0 ? formatINRCompact(Number(form.circleValue)) : undefined}>
+            <Field label={(packCode ? L(pack.terminology.circleRate) : t("calc.circleValue").replace(/ \(₹\)$/, "")) + " (₹)"} hint={Number(form.circleValue) > 0 ? formatINRCompact(Number(form.circleValue)) : undefined}>
               <Input type="number" inputMode="numeric" min={0} value={form.circleValue} onChange={(e) => set("circleValue", e.target.value)} className="num" />
               <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-md bg-secondary/60 p-2 text-xs">
                 <Input aria-label="Rate per sq. ft." placeholder="₹ / sq.ft" type="number" min={0} value={rr.rate} onChange={(e) => applyRr(e.target.value, rr.area)} className="num h-8 bg-card text-xs" />
@@ -160,6 +216,25 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
               <Check id="nri" checked={form.sellerIsNRI} onChange={(v) => set("sellerIsNRI", v)} label={t("calc.sellerNri")} />
               <Check id="title" checked={form.includeTitleReport} onChange={(v) => set("includeTitleReport", v)} label={`${t("calc.includeTitle")} (₹7,999)`} />
               <Check id="survey" checked={form.includeSurvey} onChange={(v) => set("includeSurvey", v)} label={`${t("calc.includeSurvey")} (₹3,499)`} />
+              <div className="flex items-center gap-2.5">
+                <Checkbox id="na" checked={na.on} onCheckedChange={(v) => setNa((n) => ({ ...n, on: v === true }))} />
+                <Label htmlFor="na" className="flex-1 cursor-pointer font-normal">
+                  <Term id="na-conversion">{t("calc.naConversion")}</Term>
+                </Label>
+                <div className="flex items-center gap-1">
+                  <Input
+                    aria-label={t("calc.naRate")}
+                    type="number"
+                    min={0}
+                    step={0.1}
+                    disabled={!na.on}
+                    value={na.pct === "" ? String(naPct) : na.pct}
+                    onChange={(e) => setNa((n) => ({ ...n, pct: e.target.value }))}
+                    className="num h-8 w-16 text-right text-xs"
+                  />
+                  <span className="text-xs text-muted-foreground">%</span>
+                </div>
+              </div>
             </div>
             <Field label={t("calc.drafting")}>
               <Input type="number" min={0} value={form.advocateDraftingFee} onChange={(e) => set("advocateDraftingFee", e.target.value)} className="num" />
@@ -189,16 +264,16 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
                     <motion.div layout className="bg-emerald-400" style={{ width: `${pct(result.professionalTotal)}%` }} />
                   </div>
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-brand-100">
-                    <Legend className="bg-brand-200" label={`Deal price ${formatINRCompact(dealNum)}`} />
+                    <Legend className="bg-brand-200" label={`${t("calc.dealShort")} ${formatINRCompact(dealNum)}`} />
                     <Legend className="bg-amber-300" label={`${t("calc.govt")} ${formatINRCompact(result.govtTotal)}`} />
                     <Legend className="bg-emerald-400" label={`${t("calc.professional")} ${formatINRCompact(result.professionalTotal)}`} />
                   </div>
                 </div>
                 <CardContent className="grid gap-3 p-5 pt-5 sm:grid-cols-2 xl:grid-cols-4">
                   <Tile icon={Landmark} label={t("calc.dutiable")} value={formatINRCompact(result.dutiableValue)} sub={t(`calc.basis.${result.valueBasis}`)} warn={result.valueBasis === "CIRCLE_RATE"} />
-                  <Tile icon={Scale} label="Stamp duty rate" value={`${result.appliedStampDutyRatePct}%`} sub={result.genderRebatePct ? `−${result.genderRebatePct}% women's concession` : `${L(result.zoneName).split(" (")[0]}`} />
-                  <Tile icon={Receipt} label={t("calc.tds")} value={result.tds.section === "195" ? "Sec. 195" : formatINR(result.tds.amount)} sub={result.tds.section ? `Section ${result.tds.section}` : "Not applicable"} />
-                  <Tile icon={Wallet} label={t("calc.sellerNet")} value={formatINRCompact(result.sellerNetPayout)} sub="after TDS" />
+                  <Tile icon={Scale} label={t("calc.stampRate")} value={`${result.appliedStampDutyRatePct}%`} sub={result.genderRebatePct ? `−${result.genderRebatePct}% ${t("calc.womenConcession")}` : `${L(result.zoneName).split(" (")[0]}`} />
+                  <Tile icon={Receipt} label={t("calc.tds")} value={result.tds.section === "195" ? "Sec. 195" : formatINR(result.tds.amount)} sub={result.tds.section ? `Section ${result.tds.section}` : t("calc.na")} />
+                  <Tile icon={Wallet} label={t("calc.sellerNet")} value={formatINRCompact(result.sellerNetPayout)} sub={t("calc.afterTds")} />
                 </CardContent>
               </Card>
 
@@ -206,22 +281,22 @@ export function CostCalculator({ packs, upcoming, prefill }: { packs: RulePackSu
                 <CardHeader>
                   <CardTitle>{t("calc.breakdown")}</CardTitle>
                   <CardDescription>
-                    {L(pack.stateName)} rule pack v{result.rulePackVersion} · {L(result.zoneName)}
+                    {packCode ? `${L(pack.stateName)} rule pack v${result.rulePackVersion} · ${L(result.zoneName)}` : `${L(result.zoneName)} · ${t("calc.indicativeBadge")}`}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="overflow-x-auto">
                   <table className="w-full min-w-[520px] text-sm">
                     <thead>
                       <tr className="border-b text-left text-xs uppercase tracking-wider text-muted-foreground">
-                        <th className="pb-2 font-medium">Item</th>
-                        <th className="pb-2 font-medium">Basis</th>
-                        <th className="pb-2 text-right font-medium">Amount</th>
+                        <th className="pb-2 font-medium">{t("calc.col.item")}</th>
+                        <th className="pb-2 font-medium">{t("calc.col.basis")}</th>
+                        <th className="pb-2 text-right font-medium">{t("calc.col.amount")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr className="border-b">
-                        <td className="py-2.5 font-medium text-brand-800">Seller&apos;s asking price</td>
-                        <td className="py-2.5 text-muted-foreground">Consideration</td>
+                        <td className="py-2.5 font-medium text-brand-800">{t("calc.dealPrice").replace(/ \(₹\)$/, "")}</td>
+                        <td className="py-2.5 text-muted-foreground">{t("calc.consideration")}</td>
                         <td className="num py-2.5 text-right font-medium">{formatINR(dealNum)}</td>
                       </tr>
                       {(["GOVT", "PROFESSIONAL"] as const).map((kind) => (
@@ -346,4 +421,15 @@ function Legend({ className, label }: { className: string; label: string }) {
       <span className={cn("inline-block size-2.5 rounded-sm", className)} /> {label}
     </span>
   );
+}
+
+/** Append the NA / land-use conversion line and recompute the totals. */
+function withNa(base: CostBreakdown, pct: number): CostBreakdown {
+  if (!(pct > 0)) return base;
+  const line = naConversionLine(base.dutiableValue, pct);
+  const lines = [...base.lines.filter((l) => l.id !== line.id), line];
+  const govtTotal = base.govtTotal + line.amount;
+  const totalLandedCost = base.totalLandedCost + line.amount;
+  const deal = base.input.dealPrice;
+  return { ...base, lines, govtTotal, totalLandedCost, overheadPct: deal ? ((totalLandedCost - deal) / deal) * 100 : 0 };
 }
