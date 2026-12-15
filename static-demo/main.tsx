@@ -2,6 +2,8 @@ import * as React from "react";
 import { createRoot } from "react-dom/client";
 import "@/app/globals.css";
 import { installApiShim } from "./api-shim";
+import { bundledLocationSource } from "./location-source";
+import { setLocationSource } from "@/lib/locations/client";
 import { useRoute } from "./router";
 import { RoutePage } from "./pages";
 import { Providers } from "@/components/providers";
@@ -10,6 +12,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { FooterGate } from "@/components/layout/footer-gate";
 
 installApiShim();
+setLocationSource(bundledLocationSource);
 
 function App() {
   const route = useRoute();

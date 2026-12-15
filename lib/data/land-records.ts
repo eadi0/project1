@@ -1,4 +1,4 @@
-import type { LandRecord } from "@/lib/types/domain";
+import type { LandRecord, LgdCodes } from "@/lib/types/domain";
 import { distanceKm, normaliseUlpin } from "@/lib/units";
 
 /**
@@ -271,7 +271,7 @@ const R: LandRecord[] = [
     id: "KA-BLR-BEE-VARTHUR-112-2",
     stateCode: "KA",
     district: "Bengaluru Urban",
-    taluka: "Bengaluru East",
+    taluka: "Bengaluru South",
     village: "Varthur",
     surveyNo: "112",
     hissa: "2",
@@ -377,6 +377,23 @@ const R: LandRecord[] = [
   },
 ];
 
+/**
+ * Official LGD codes (Local Government Directory snapshot 2026-12-08), so a
+ * selection made in the pan-India location picker resolves to these records.
+ */
+const LGD: Record<string, LgdCodes> = {
+  "MH-PUN-HAV-WAGHOLI-1123-2": { stateCode: 27, districtCode: 490, subDistrictCode: 4193, villageCode: 556327, villageName: "Wagholi" },
+  "MH-PUN-MUL-HINJEWADI-245": { stateCode: 27, districtCode: 490, subDistrictCode: 4192, villageCode: 556201, villageName: "Hinjavadi" },
+  "MH-PUN-HAV-KADAMWAKVASTI-88-1A": { stateCode: 27, districtCode: 490, subDistrictCode: 4193, villageCode: 556314, villageName: "Kadamwak Wasti" },
+  "MH-PUN-MAV-KAMSHET-17": { stateCode: 27, districtCode: 490, subDistrictCode: 4191, villageCode: 555934, villageName: "Khamshet" },
+  "MH-PUN-MAV-TALEGAON-302-4": { stateCode: 27, districtCode: 490, subDistrictCode: 4191, villageCode: 556031, villageName: "Talegaon Dabhade" },
+  "KA-BLR-ANE-CHANDAPURA-45-3": { stateCode: 29, districtCode: 525, subDistrictCode: 5545, villageCode: 613261, villageName: "Chandapura" },
+  "KA-BLR-BEE-VARTHUR-112-2": { stateCode: 29, districtCode: 525, subDistrictCode: 5543, villageCode: 612964, villageName: "Varthur" },
+  "KA-BLR-DEV-KUNDANA-78": { stateCode: 29, districtCode: 526, subDistrictCode: 5603, villageCode: 625276, villageName: "Kundana" },
+  "KA-BLR-YEL-JAKKUR-21-4": { stateCode: 29, districtCode: 525, subDistrictCode: 7103, villageCode: 938535, villageName: "Jakkuru" },
+};
+for (const r of R) r.lgd = LGD[r.id];
+
 export const LAND_RECORDS: readonly LandRecord[] = R;
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
@@ -399,6 +416,21 @@ export function findByHierarchy(q: { stateCode: string; district: string; taluka
     const full = normSurvey(r.hissa ? `${r.surveyNo}/${r.hissa}` : r.surveyNo);
     return target === full || target === normSurvey(r.surveyNo);
   });
+}
+
+/** Resolve a pan-India location-picker selection (LGD village code + survey number). */
+export function findByLgd(villageCode: number, surveyNo: string): LandRecord | undefined {
+  const target = normSurvey(surveyNo);
+  return R.find((r) => {
+    if (r.lgd?.villageCode !== villageCode) return false;
+    const full = normSurvey(r.hissa ? `${r.surveyNo}/${r.hissa}` : r.surveyNo);
+    return target === full || target === normSurvey(r.surveyNo);
+  });
+}
+
+/** Sample parcels on file for an LGD village (to suggest when a survey number misses). */
+export function surveysInLgdVillage(villageCode: number) {
+  return R.filter((r) => r.lgd?.villageCode === villageCode).map((r) => ({ id: r.id, survey: r.hissa ? `${r.surveyNo}/${r.hissa}` : r.surveyNo }));
 }
 
 export function findNearest(lat: number, lng: number, maxKm = 4): { record: LandRecord; distanceKm: number } | undefined {

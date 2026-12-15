@@ -8,17 +8,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { NativeSelect } from "@/components/ui/native-select";
 import { Term } from "@/components/glossary/term";
 import { api } from "@/lib/api/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
-import type { GeoNode } from "@/lib/data/land-records";
+import { LocationSelector } from "@/components/locations/location-selector";
+import { LIVE_STATES, QUICK_HUBS, type LocationSelection } from "@/lib/locations";
 import type { RulePackSummary, UpcomingState } from "@/lib/rule-packs/registry";
 import { useI18n } from "@/lib/i18n/context";
 import { isValidUlpin, normaliseUlpin } from "@/lib/units";
 import { cn } from "@/lib/utils";
 
-export function PlotSearch({ packs, upcoming, variant = "wide" }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; variant?: "wide" | "dock" }) {
+export function PlotSearch({ packs, variant = "wide" }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; variant?: "wide" | "dock" }) {
   const { t, L } = useI18n();
   const router = useRouter();
   const go = React.useCallback((r: LookupResponse) => router.push(`/report/quick?id=${encodeURIComponent(r.record.id)}`), [router]);
@@ -48,7 +48,7 @@ export function PlotSearch({ packs, upcoming, variant = "wide" }: { packs: RuleP
         </Link>
       </div>
       <TabsContent value="hierarchy">
-        <HierarchySearch packs={packs} upcoming={upcoming} onFound={go} dock={variant === "dock"} />
+        <LgdSearch onFound={go} dock={variant === "dock"} />
       </TabsContent>
       <TabsContent value="ulpin">
         <UlpinSearch onFound={go} dock={variant === "dock"} />
@@ -61,119 +61,113 @@ export function PlotSearch({ packs, upcoming, variant = "wide" }: { packs: RuleP
   );
 }
 
-function HierarchySearch({ packs, upcoming, onFound, dock }: { packs: RulePackSummary[]; upcoming: UpcomingState[]; onFound: (r: LookupResponse) => void; dock: boolean }) {
-  const { t, L } = useI18n();
-  const [state, setState] = React.useState(packs[0]?.stateCode ?? "MH");
-  const [tree, setTree] = React.useState<GeoNode[]>([]);
-  const [district, setDistrict] = React.useState("");
-  const [taluka, setTaluka] = React.useState("");
-  const [village, setVillage] = React.useState("");
+interface LgdMiss {
+  error: string;
+  coverage?: "LIVE_STATE" | "NOT_YET";
+  villageSurveys?: { id: string; survey: string }[];
+}
+
+/**
+ * Pan-India search on official LGD codes. A hit opens the quick report; a miss
+ * keeps the exact location (codes and all) on screen with honest coverage text.
+ */
+function LgdSearch({ onFound, dock }: { onFound: (r: LookupResponse) => void; dock: boolean }) {
+  const { t } = useI18n();
+  const [selection, setSelection] = React.useState<LocationSelection | null>(null);
   const [survey, setSurvey] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [miss, setMiss] = React.useState<{ sel: LocationSelection; body: LgdMiss } | null>(null);
 
-  React.useEffect(() => {
-    let cancelled = false;
-    setDistrict("");
-    setTaluka("");
-    setVillage("");
-    setSurvey("");
-    api<{ districts: GeoNode[] }>(`/api/lookup?mode=geography&state=${state}`)
-      .then((d) => {
-        if (cancelled) return;
-        setTree(d.districts);
-        if (d.districts.length === 1) setDistrict(d.districts[0].name);
-      })
-      .catch(() => !cancelled && setTree([]));
-    return () => {
-      cancelled = true;
-    };
-  }, [state]);
+  const onSelection = React.useCallback((s: LocationSelection | null) => {
+    setSelection(s);
+    setMiss(null);
+    setError(null);
+  }, []);
 
-  const talukas = tree.find((d) => d.name === district)?.children ?? [];
-  const villages = talukas.find((x) => x.name === taluka)?.children ?? [];
-  const surveys = villages.find((v) => v.name === village)?.children ?? [];
-  const pack = packs.find((p) => p.stateCode === state);
-  const canSubmit = district && taluka && village && survey.trim();
+  const lookup = async (sel: LocationSelection) => {
+    setLoading(true);
+    setError(null);
+    setMiss(null);
+    try {
+      if (sel.villageCode == null) {
+        const live = LIVE_STATES.has(sel.stateCode);
+        const error = live ? "This locality is not in the sample registry yet" : t("loc.notLive").replace(/\{state\}/g, sel.stateName);
+        setMiss({ sel, body: { error, coverage: live ? "LIVE_STATE" : "NOT_YET" } });
+        setLoading(false);
+        return;
+      }
+      const qs = new URLSearchParams({ mode: "lgd", state: String(sel.stateCode), village: String(sel.villageCode), survey: sel.surveyNumber });
+      const res = await fetch(`/api/lookup?${qs}`);
+      const body = await res.json();
+      if (res.ok) {
+        onFound(body as LookupResponse);
+        return; // keep the spinner while the report route loads
+      }
+      if (res.status === 404) setMiss({ sel, body: body as LgdMiss });
+      else setError((body as LgdMiss).error ?? `HTTP ${res.status}`);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+    setLoading(false);
+  };
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) {
-      const missing = [!district && t("home.district"), !taluka && t("home.taluka"), !village && t("home.village"), !survey.trim() && t("home.survey")].filter(Boolean);
+    if (!selection || !selection.surveyNumber) {
+      const missing = !selection ? [t("loc.state"), t("loc.district"), t("loc.village")] : [t("home.survey")];
       setError(`${t("home.fillIn")}: ${missing.join(", ")}`);
       return;
     }
-    setLoading(true);
-    setError(null);
-    try {
-      const qs = new URLSearchParams({ mode: "hierarchy", state, district, taluka, village, survey: survey.trim() });
-      onFound(await api<LookupResponse>(`/api/lookup?${qs}`));
-    } catch (err) {
-      setError((err as Error).message);
-      setLoading(false);
-    }
+    void lookup(selection);
   };
 
+  const hub = miss && QUICK_HUBS.find((h) => h.districtCode === miss.sel.districtCode);
+
   return (
-    <form onSubmit={submit} className="space-y-4">
-      <div className={cn("grid gap-3 sm:grid-cols-2", !dock && "lg:grid-cols-5")}>
-        <Field label={t("home.state")}>
-          <NativeSelect value={state} onChange={(e) => setState(e.target.value)}>
-            {packs.map((p) => (
-              <option key={p.stateCode} value={p.stateCode}>
-                {L(p.stateName)}
-              </option>
-            ))}
-            {upcoming.map((u) => (
-              <option key={u.stateCode} value={u.stateCode} disabled>
-                {L(u.name)} — {t("home.comingSoon")}
-              </option>
-            ))}
-          </NativeSelect>
-        </Field>
-        <Field label={t("home.district")}>
-          <NativeSelect value={district} onChange={(e) => { setDistrict(e.target.value); setTaluka(""); setVillage(""); setSurvey(""); }}>
-            <option value="">{t("home.select")}</option>
-            {tree.map((d) => <option key={d.name}>{d.name}</option>)}
-          </NativeSelect>
-        </Field>
-        <Field label={t("home.taluka")}>
-          <NativeSelect value={taluka} disabled={!district} onChange={(e) => { setTaluka(e.target.value); setVillage(""); setSurvey(""); }}>
-            <option value="">{t("home.select")}</option>
-            {talukas.map((d) => <option key={d.name}>{d.name}</option>)}
-          </NativeSelect>
-        </Field>
-        <Field label={t("home.village")}>
-          <NativeSelect value={village} disabled={!taluka} onChange={(e) => { setVillage(e.target.value); setSurvey(""); }}>
-            <option value="">{t("home.select")}</option>
-            {villages.map((d) => <option key={d.name}>{d.name}</option>)}
-          </NativeSelect>
-        </Field>
-        <Field label={pack ? L(pack.terminology.surveyNumberLabel) : t("home.survey")} className={dock ? "sm:col-span-2" : undefined}>
-          <Input
-            value={survey}
-            disabled={!village}
-            onChange={(e) => setSurvey(e.target.value)}
-            list="survey-options"
-            placeholder={surveys[0]?.name ?? "e.g. 245"}
-            inputMode="text"
-            autoComplete="off"
-            className="num"
-          />
-          <datalist id="survey-options">
-            {surveys.map((s) => <option key={s.name} value={s.name} />)}
-          </datalist>
-        </Field>
-      </div>
-      <div className={cn("flex flex-col gap-3", !dock && "sm:flex-row sm:items-center sm:justify-between")}>
-        <p className="text-xs text-muted-foreground">
-          Same as on the <Term id={state === "KA" ? "rtc" : "seven-twelve"} /> — include the Hissa (e.g. <span className="num">1123/2</span>).
-        </p>
-        <Button type="submit" size="lg" disabled={loading} aria-disabled={!canSubmit} className={dock ? "h-12 w-full bg-brand-800 text-base hover:bg-brand-700" : undefined}>
-          {loading ? <Loader2 className="animate-spin" /> : <Search />} {t("home.search")}
-        </Button>
-      </div>
-      {error && <p className="rounded-md bg-flag-soft px-3 py-2 text-sm text-flag" role="alert">{error}</p>}
+    <form onSubmit={submit} className="space-y-4" noValidate>
+      <LocationSelector onChange={onSelection} survey={survey} onSurveyChange={setSurvey} dense={dock} idPrefix="lgd" />
+      <Button type="submit" size="lg" disabled={loading} aria-disabled={!selection?.surveyNumber} className={cn(dock ? "h-12 w-full bg-brand-800 text-base hover:bg-brand-700" : "sm:float-right")}>
+        {loading ? <Loader2 className="animate-spin" /> : <Search />} {t("loc.check")}
+      </Button>
+      {error && <p className="clear-both rounded-md bg-flag-soft px-3 py-2 text-sm text-flag" role="alert">{error}</p>}
+      {miss && (
+        <div role="status" className="clear-both space-y-2.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
+          <p className="font-medium text-slate-800">{miss.body.error}</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+            <dt className="text-muted-foreground">{t("loc.codes")}</dt>
+            <dd className="num break-words text-slate-700">
+              {miss.sel.stateName} {miss.sel.stateCode} › {miss.sel.districtName} {miss.sel.districtCode}
+              {miss.sel.subDistrictCode != null && <> › {miss.sel.subDistrictName} {miss.sel.subDistrictCode}</>} › {miss.sel.villageName}
+              {miss.sel.villageCode != null && <> {miss.sel.villageCode}</>}
+              {miss.sel.surveyNumber && <> · {miss.sel.surveyNumber}</>}
+            </dd>
+          </dl>
+          {!!miss.body.villageSurveys?.length && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="text-muted-foreground">{t("loc.samplesHere")}</span>
+              {miss.body.villageSurveys.map(({ survey: s }) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => {
+                    setSurvey(s);
+                    void lookup({ ...miss.sel, surveyNumber: s });
+                  }}
+                  className="num rounded border border-brand-200 bg-white px-1.5 py-0.5 font-medium text-brand-700 hover:bg-brand-50"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+          {hub && (
+            <Link href={hub.stateCode === 29 ? "/map?focus=BLR" : "/map"} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 underline underline-offset-2">
+              <MapIcon className="size-3.5" /> {t("loc.openMap").replace("{district}", hub.districtName)}
+            </Link>
+          )}
+        </div>
+      )}
     </form>
   );
 }

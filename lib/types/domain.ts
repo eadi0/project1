@@ -109,6 +109,17 @@ export interface LandRecord {
   polygon: Array<[number, number]>;
   lastFetchedFrom: string;
   lastUpdated: string;
+  /** Official Local Government Directory codes for State → District → Sub-District → Village. */
+  lgd?: LgdCodes;
+}
+
+export interface LgdCodes {
+  stateCode: number;
+  districtCode: number;
+  subDistrictCode: number;
+  villageCode: number;
+  /** Village name exactly as LGD spells it (may differ from the revenue record, e.g. "Hinjavadi"). */
+  villageName: string;
 }
 
 /* ───────────────────────── Orders / Deal tracker ───────────────────────── */

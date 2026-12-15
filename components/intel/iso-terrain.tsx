@@ -160,7 +160,7 @@ export function IsoTerrain({
 
   const dark = tone === "dark";
   const terrainFill = (s: number) =>
-    dark ? `hsl(178 30% ${16 + s * 6}%)` : `hsl(170 22% ${93 + s * 4}%)`;
+    dark ? `hsl(178 30% ${(16 + s * 6).toFixed(2)}%)` : `hsl(170 22% ${(93 + s * 4).toFixed(2)}%)`;
   const terrainStroke = dark ? "rgba(166,208,204,0.22)" : "rgba(15,61,62,0.10)";
   const north = project(0, half * 0.92, h(0, half * 0.92));
   const northBase = project(0, half * 0.72, h(0, half * 0.72));
