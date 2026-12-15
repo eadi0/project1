@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, Calculator, ClipboardCheck, Menu, Search, ShieldCheck, Scale, X } from "lucide-react";
+import { BookOpenText, Calculator, ClipboardCheck, Map as MapIcon, Menu, Search, ShieldCheck, Scale, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { LogoMark } from "@/components/brand/logo";
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 
 const NAV: { href: string; key: DictKey; icon: React.ComponentType<{ className?: string }> }[] = [
   { href: "/", key: "nav.home", icon: Search },
+  { href: "/map", key: "nav.map", icon: MapIcon },
   { href: "/report/quick", key: "nav.quick", icon: ShieldCheck },
   { href: "/calculator", key: "nav.calculator", icon: Calculator },
   { href: "/deal-tracker", key: "nav.tracker", icon: ClipboardCheck },

@@ -10,6 +10,8 @@ import { QuickReport } from "@/components/report/quick-report";
 import { CostCalculator, type CalculatorPrefill } from "@/components/calculator/cost-calculator";
 import { DealTracker } from "@/components/deal/deal-tracker";
 import { PartnerPortal } from "@/components/partner/partner-portal";
+import { LandMapViewer } from "@/components/map/land-map-viewer";
+import { getLandMapData } from "@/lib/geo/datasets";
 import { LAND_RECORDS, getRecordById } from "@/lib/data/land-records";
 import { rulePackSummaries, UPCOMING_STATES } from "@/lib/rule-packs/registry";
 import { buildLookupResponse } from "@/lib/api/lookup-response";
@@ -79,7 +81,18 @@ const TITLES: Record<string, string> = {
   "/calculator": "Total Landed Cost & Stamp Duty Calculator · ZameenCheck",
   "/deal-tracker": "Due Diligence Order & Deal Tracker · ZameenCheck",
   "/partner-portal": "Empanelled Lawyer & Surveyor Workbench · ZameenCheck",
+  "/map": "Land Map Explorer · ZameenCheck",
 };
+
+function LandMap({ focus }: { focus?: string }) {
+  const data = React.useMemo(() => getLandMapData(), []);
+  return (
+    <div className="h-[calc(100dvh-4rem)] w-full">
+      <h1 className="sr-only">Land Map Explorer</h1>
+      <LandMapViewer data={data} focus={focus} />
+    </div>
+  );
+}
 
 export function RoutePage({ route }: { route: Route }) {
   React.useEffect(() => {
@@ -94,6 +107,8 @@ export function RoutePage({ route }: { route: Route }) {
       return <Deal record={route.param} />;
     case "/partner-portal":
       return <PartnerPortal initialOrderId={route.param} />;
+    case "/map":
+      return <LandMap focus={route.param} />;
     default:
       return <Home />;
   }

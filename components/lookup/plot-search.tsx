@@ -1,15 +1,15 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fingerprint, Landmark, Loader2, Map as MapIcon, Search } from "lucide-react";
+import { ArrowUpRight, Fingerprint, Landmark, Loader2, Map as MapIcon, Search } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Term } from "@/components/glossary/term";
-import { MapPinPicker } from "./map-pin-picker";
 import { api } from "@/lib/api/client";
 import type { LookupResponse } from "@/lib/api/lookup-response";
 import type { GeoNode } from "@/lib/data/land-records";
@@ -25,28 +25,33 @@ export function PlotSearch({ packs, upcoming, variant = "wide" }: { packs: RuleP
 
   return (
     <Tabs defaultValue="hierarchy" className="w-full">
-      <TabsList className="grid h-11 w-full grid-cols-3 rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70">
-        <TabsTrigger value="hierarchy" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
-          <Landmark /> <span className="hidden truncate sm:inline">{t("home.mode.hierarchy")}</span>
-          <span className="sm:hidden">Gat No.</span>
-        </TabsTrigger>
-        <TabsTrigger value="ulpin" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
-          <Fingerprint /> <span className="hidden truncate sm:inline">{variant === "dock" ? t("home.ulpinLabel") : t("home.mode.ulpin")}</span>
-          <span className="sm:hidden">ULPIN</span>
-        </TabsTrigger>
-        <TabsTrigger value="map" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+      <div className="grid h-11 w-full grid-cols-3 gap-1 rounded-xl bg-slate-100/80 p-1 ring-1 ring-inset ring-slate-200/70">
+        <TabsList className="col-span-2 grid h-9 grid-cols-2 gap-1 bg-transparent p-0">
+          <TabsTrigger value="hierarchy" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+            <Landmark /> <span className="hidden truncate sm:inline">{t("home.mode.hierarchy")}</span>
+            <span className="sm:hidden">Gat No.</span>
+          </TabsTrigger>
+          <TabsTrigger value="ulpin" className="h-9 min-w-0 rounded-lg px-2 text-[13px] data-[state=active]:font-semibold">
+            <Fingerprint /> <span className="hidden truncate sm:inline">{variant === "dock" ? t("home.ulpinLabel") : t("home.mode.ulpin")}</span>
+            <span className="sm:hidden">ULPIN</span>
+          </TabsTrigger>
+        </TabsList>
+        {/* The map pin opens the full Land Map Explorer in pin-drop mode. */}
+        <Link
+          href="/map?focus=pin"
+          title={t("map.home.blurb")}
+          className="inline-flex h-9 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition hover:bg-white hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0"
+        >
           <MapIcon /> <span className="hidden truncate sm:inline">{t("home.mode.map")}</span>
           <span className="sm:hidden">Map</span>
-        </TabsTrigger>
-      </TabsList>
+          <ArrowUpRight className="hidden !size-3.5 opacity-60 sm:block" />
+        </Link>
+      </div>
       <TabsContent value="hierarchy">
         <HierarchySearch packs={packs} upcoming={upcoming} onFound={go} dock={variant === "dock"} />
       </TabsContent>
       <TabsContent value="ulpin">
         <UlpinSearch onFound={go} dock={variant === "dock"} />
-      </TabsContent>
-      <TabsContent value="map">
-        <MapPinPicker onResult={go} />
       </TabsContent>
       <p className="mt-3 text-center text-xs text-muted-foreground">
         Records are pulled from {packs.map((p) => p.terminology.landRecordsPortal.split(" (")[0]).join(" & ")} — {L(packs[0]?.terminology.recordOfRights)} /{" "}

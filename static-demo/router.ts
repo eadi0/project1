@@ -9,6 +9,7 @@ const ROUTES: { name: string; path: string; param?: string }[] = [
   { name: "partner-portal", path: "/partner-portal", param: "order" },
   { name: "calculator", path: "/calculator", param: "record" },
   { name: "quick", path: "/report/quick", param: "id" },
+  { name: "map", path: "/map", param: "focus" },
   { name: "home", path: "/" },
 ];
 

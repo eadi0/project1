@@ -7,6 +7,7 @@ import { RoutePage } from "./pages";
 import { Providers } from "@/components/providers";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { FooterGate } from "@/components/layout/footer-gate";
 
 installApiShim();
 
@@ -22,7 +23,9 @@ function App() {
       <main id="main">
         <RoutePage key={key} route={route} />
       </main>
-      <SiteFooter />
+      <FooterGate>
+        <SiteFooter />
+      </FooterGate>
     </Providers>
   );
 }
