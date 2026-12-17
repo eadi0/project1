@@ -12,6 +12,10 @@ import { calculatorPrefill, dealPlots } from "@/lib/parcel/page-data";
 import { DealTracker } from "@/components/deal/deal-tracker";
 import { PartnerPortal } from "@/components/partner/partner-portal";
 import { LandMapViewer } from "@/components/map/land-map-viewer";
+import { MobileHome } from "@/components/mobile/mobile-home";
+import { MobileMap } from "@/components/mobile/mobile-map";
+import { MobileRules } from "@/components/mobile/mobile-rules";
+import { MobileTracker } from "@/components/mobile/mobile-tracker";
 import { StateRulesGuide } from "@/components/state-rules/state-rules-guide";
 import { getLandMapData } from "@/lib/geo/datasets";
 import { LAND_RECORDS, getRecordById } from "@/lib/data/land-records";
@@ -50,7 +54,16 @@ const TITLES: Record<string, string> = {
   "/partner-portal": "Empanelled Lawyer & Surveyor Workbench · ZameenCheck",
   "/map": "Land Map Explorer · ZameenCheck",
   "/state-rules": "State Land Rules & Eligibility Guide · ZameenCheck",
+  "/m": "Mobile — Plot Lookup & Quick Shield · ZameenCheck",
+  "/m/map": "Mobile — Land Map · ZameenCheck",
+  "/m/rules": "Mobile — State Rules & Eligibility · ZameenCheck",
+  "/m/tracker": "Mobile — Deal Tracker & Escrow · ZameenCheck",
 };
+
+function MobileLandMap({ layer }: { layer?: string }) {
+  const data = React.useMemo(() => getLandMapData(), []);
+  return <MobileMap data={data} initialLayer={layer === "flood" || layer === "rera" || layer === "grid" ? layer : undefined} />;
+}
 
 function LandMap({ focus }: { focus?: string }) {
   const data = React.useMemo(() => getLandMapData(), []);
@@ -79,6 +92,14 @@ export function RoutePage({ route }: { route: Route }) {
       return <LandMap focus={route.param} />;
     case "/state-rules":
       return <StateRulesGuide initialState={route.param ? Number(route.param) : undefined} />;
+    case "/m":
+      return <MobileHome />;
+    case "/m/map":
+      return <MobileLandMap layer={route.param} />;
+    case "/m/rules":
+      return <MobileRules initialState={route.param ? Number(route.param) || undefined : undefined} />;
+    case "/m/tracker":
+      return <MobileTracker />;
     default:
       return <Home />;
   }

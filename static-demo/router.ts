@@ -11,6 +11,10 @@ const ROUTES: { name: string; path: string; param?: string }[] = [
   { name: "quick", path: "/report/quick", param: "id" },
   { name: "map", path: "/map", param: "focus" },
   { name: "state-rules", path: "/state-rules", param: "state" },
+  { name: "mobile-map", path: "/m/map", param: "layer" },
+  { name: "mobile-rules", path: "/m/rules", param: "state" },
+  { name: "mobile-tracker", path: "/m/tracker" },
+  { name: "mobile", path: "/m" },
   { name: "home", path: "/" },
 ];
 

@@ -26,12 +26,14 @@ function App() {
   }, [key]);
   return (
     <Providers>
-      <SiteHeader />
-      <ActivePlotBar />
+      <FooterGate hideOn={["/m"]}>
+        <SiteHeader />
+        <ActivePlotBar />
+      </FooterGate>
       <main id="main">
         <RoutePage key={key} route={route} />
       </main>
-      <FooterGate>
+      <FooterGate hideOn={["/map", "/m"]}>
         <SiteFooter />
       </FooterGate>
     </Providers>
