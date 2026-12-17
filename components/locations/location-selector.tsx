@@ -61,6 +61,8 @@ export interface LocationSelectorProps {
   onStateChange?: (stateCode: number | null) => void;
   /** Start pre-selected (e.g. handed over from the Land Map). Read on mount only. */
   initial?: { stateCode: number; districtCode?: number | null; subDistrictCode?: number | null; villageCode?: number | null };
+  /** Phone layout: two columns at every width, and no hub chips (the screen shows its own). */
+  compact?: boolean;
 }
 
 /**
@@ -68,7 +70,7 @@ export interface LocationSelectorProps {
  * on official LGD codes. Each tier loads one small shard on demand; changing a
  * parent resets every tier below it.
  */
-export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc", onStateChange, initial }: LocationSelectorProps) {
+export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPrefix = "loc", onStateChange, initial, compact }: LocationSelectorProps) {
   const { t } = useI18n();
   const src = locationSource();
   const [retry, setRetry] = React.useState(0);
@@ -215,6 +217,7 @@ export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPr
   return (
     <div className="space-y-3">
       {/* Quick Select Hubs */}
+      {!compact && (
       <div role="group" aria-label={t("loc.hubs")} className="flex flex-wrap items-center gap-1.5">
         <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
           <Sparkles className="size-3.5 text-brand-500" aria-hidden /> {t("loc.hubs")}
@@ -237,8 +240,9 @@ export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPr
           );
         })}
       </div>
+      )}
 
-      <div className={cn("grid gap-3", dense ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-5")}>
+      <div className={cn("grid gap-3", compact ? "grid-cols-2 gap-x-2.5 [&>*]:min-w-0" : dense ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-5")}>
         <Tier id={`${idPrefix}-state`} label={t("loc.state")}>
           <Combobox
             id={`${idPrefix}-state`}
@@ -302,7 +306,7 @@ export function LocationSelector({ onChange, survey, onSurveyChange, dense, idPr
             />
           )}
         </Tier>
-        <Tier id={`${idPrefix}-survey`} label={state ? surveyTerm(state.c) : t("home.survey")} className={dense ? "sm:col-span-2" : undefined}>
+        <Tier id={`${idPrefix}-survey`} label={state ? surveyTerm(state.c) : t("home.survey")} className={compact ? "col-span-2" : dense ? "sm:col-span-2" : undefined}>
           <Input
             id={`${idPrefix}-survey`}
             value={survey}

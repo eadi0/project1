@@ -14,6 +14,7 @@ const PRODUCT: { href: string; key: DictKey }[] = [
   { href: "/calculator", key: "nav.calculator" },
   { href: "/deal-tracker", key: "nav.tracker" },
   { href: "/partner-portal", key: "nav.partner" },
+  { href: "/m", key: "m.app" },
 ];
 
 export function SiteFooter() {
